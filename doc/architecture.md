@@ -53,6 +53,8 @@ It contains no game rules and never changes the game state directly, only by sen
 2. The game state advances one fixed tick using that command.
 3. The view draws the new state.
 
+Within a tick, players move first, in order, then the cave is updated row by row from the top left. Each object moves at most once per tick.
+
 Drawing may run more often than ticks, so animation can be smooth without affecting the rules.
 
 ## Two players
@@ -69,11 +71,14 @@ The game is published on GitHub Pages. It is also built as a single HTML file th
 
 ## Data and assets
 
-Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. The game state parses level text; it does not load files. Sprites and sounds belong to the view.
+Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. The game state parses level text; it does not load files. Map characters: space empty, `.` dirt, `#` wall, `%` steel wall, `o` boulder, `*` diamond, `E` exit, `1` and `2` players. Sprites and sounds belong to the view.
 
 ## Testing
 
-Game state rules have unit tests: start from a small text map, run some ticks, compare the resulting map. The view is checked by playing the game in the browser.
+- **Unit tests** (`tests/unit/`, Vitest) cover the game state rules: start from a small text map, run some ticks, compare the resulting map.
+- **Integration tests** (`tests/integration/`, Playwright) open the real pages in Chrome and check that the layers work together. Two-player tests connect two pages to each other.
+
+How the game looks and feels is checked by playing it.
 
 ## Decisions
 
@@ -85,6 +90,8 @@ Game state rules have unit tests: start from a small text map, run some ticks, c
 | 2026-12-31 | Classic rules, without copying the original's exact timing | Keeps the feel of the game with less detail to reproduce |
 | 2026-12-31 | Two players cooperate in one cave; browsers connect directly (WebRTC) using copied codes | No server of ours that could be blocked |
 | 2026-12-31 | GitHub Pages plus a single-file build | Free static hosting, with a fallback if `github.io` is blocked |
+| 2026-12-31 | A boulder moves after 3 ticks of pushing | Pushing feels heavy, as in the original, but without its randomness |
+| 2026-12-31 | Integration tests with Playwright in Chrome | Checks the real pages, including connections between two browsers |
 
 ## Open questions
 

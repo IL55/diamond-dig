@@ -18,3 +18,4 @@ Put the game online.
 - [ ] The game runs from the public link in Chrome, Firefox and Safari
 - [ ] The single HTML file works when opened from disk
 - [ ] A failing test stops publishing
+- [ ] Integration tests also run on every push

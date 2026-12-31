@@ -15,3 +15,4 @@ The core game is playable in the browser.
 ## Done when
 
 - [ ] One level can be won and lost in the browser using the keyboard
+- [ ] Integration tests win and lose a level using the keyboard

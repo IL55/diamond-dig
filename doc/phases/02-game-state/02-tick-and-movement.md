@@ -20,6 +20,6 @@ Advance the game one tick at a time and move the players.
 
 ## Acceptance criteria
 
-- [ ] Each direction is tested for empty, dirt and wall cells
-- [ ] Two players moving into the same cell is tested
-- [ ] The same start and commands always give the same result
+- [x] Each direction is tested for empty, dirt and wall cells
+- [x] Two players moving into the same cell is tested
+- [x] The same start and commands always give the same result

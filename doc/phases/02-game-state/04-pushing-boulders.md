@@ -13,5 +13,5 @@ Let the player push boulders sideways.
 
 ## Acceptance criteria
 
-- [ ] Boulders cannot be pushed up, down or into an occupied cell
-- [ ] A falling boulder cannot be pushed
+- [x] Boulders cannot be pushed up, down or into an occupied cell
+- [x] A falling boulder cannot be pushed

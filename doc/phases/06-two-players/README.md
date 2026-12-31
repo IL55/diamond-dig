@@ -15,3 +15,4 @@ Two people cooperate in the same cave from two browsers, connected directly.
 ## Done when
 
 - [ ] Two people in different locations can connect with copied codes and finish a level together
+- [ ] Integration tests play a level with two connected pages

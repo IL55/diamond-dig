@@ -18,5 +18,5 @@ Let falling objects kill the player.
 
 ## Acceptance criteria
 
-- [ ] An object at rest does not kill the player
-- [ ] Explosions leave steel walls intact
+- [x] An object at rest does not kill the player
+- [x] Explosions leave steel walls intact

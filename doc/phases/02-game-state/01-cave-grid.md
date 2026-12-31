@@ -20,5 +20,5 @@ Represent the cave and create it from a text map.
 
 ## Acceptance criteria
 
-- [ ] Parsing then printing gives the same map
-- [ ] Invalid maps give a clear error: unknown character, uneven rows, no player, more than two players
+- [x] Parsing then printing gives the same map
+- [x] Invalid maps give a clear error: unknown character, uneven rows, no player, more than two players

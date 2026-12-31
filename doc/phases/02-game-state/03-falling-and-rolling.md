@@ -19,5 +19,5 @@ Make boulders and diamonds obey gravity.
 
 ## Acceptance criteria
 
-- [ ] Falling, rolling left, rolling right and staying put are tested
-- [ ] A resting boulder directly above the player does not fall
+- [x] Falling, rolling left, rolling right and staying put are tested
+- [x] A resting boulder directly above the player does not fall

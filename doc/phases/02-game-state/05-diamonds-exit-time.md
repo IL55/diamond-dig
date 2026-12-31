@@ -19,6 +19,6 @@ Make a level winnable.
 
 ## Acceptance criteria
 
-- [ ] A closed exit blocks the player
-- [ ] The level is won when every player has entered the open exit
-- [ ] Running out of time loses the level
+- [x] A closed exit blocks the player
+- [x] The level is won when every player has entered the open exit
+- [x] Running out of time loses the level
