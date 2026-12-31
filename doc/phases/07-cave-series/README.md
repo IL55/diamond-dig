@@ -6,8 +6,8 @@ Several series of caves, unlocked one after another, with progress saved in the 
 
 ## Tasks
 
-- [ ] [01 Series and unlocking](01-series-and-unlocking.md)
-- [ ] [02 Saved progress](02-saved-progress.md)
+- [x] [01 Series and unlocking](01-series-and-unlocking.md)
+- [x] [02 Saved progress](02-saved-progress.md)
 - [ ] [03 Cave selection screen](03-cave-selection.md)
 - [ ] [04 Missing elements](04-missing-elements.md)
 - [ ] [05 Series 1](05-series-1.md)

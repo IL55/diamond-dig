@@ -17,5 +17,5 @@ Caves in the spirit of the first game.
 
 ## Acceptance criteria
 
-- [ ] Every cave can be won, checked by a solver
+- [x] Every cave can be won, checked by a solver
 - [ ] Difficulty rises, checked by a person playing the series

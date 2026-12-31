@@ -29,7 +29,7 @@ test('losing a life restarts the level without its score', () => {
   expect(campaign.game.players[0]).toMatchObject({ x: 0 });
 });
 
-test('losing the last life ends the game, and continuing starts a new one', () => {
+test('losing the last life ends the game, and continuing starts again at the same level', () => {
   const campaign = new Campaign(LEVELS);
   win(campaign);
   campaign.continue();
@@ -41,7 +41,21 @@ test('losing the last life ends the game, and continuing starts a new one', () =
   campaign.giveUp();
   expect(campaign).toMatchObject({ status: 'gameOver', lives: 0, score: 10 });
   campaign.continue();
-  expect(campaign).toMatchObject({ status: 'playing', levelNumber: 1, lives: START_LIVES, score: 0 });
+  expect(campaign).toMatchObject({ status: 'playing', levelNumber: 2, lives: START_LIVES, score: 0 });
+});
+
+test('can start at a later level, and reports each win with the score of that level', () => {
+  const wins: number[][] = [];
+  const campaign = new Campaign([...LEVELS, level('1*E')], {
+    startAt: 2,
+    onLevelWon: (...win) => wins.push(win),
+  });
+  expect(campaign.levelNumber).toBe(2);
+  win(campaign);
+  campaign.tick([]);
+  campaign.continue();
+  win(campaign);
+  expect(wins).toEqual([[2, 20], [3, 10]]);
 });
 
 test('one death costs one life, however long the player waits', () => {

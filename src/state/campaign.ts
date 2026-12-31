@@ -3,9 +3,15 @@ import { Game } from './game';
 import { Random } from './random';
 import type { CampaignState, CampaignStatus, Command, Level } from './types';
 
+export interface CampaignOptions {
+  readonly seed?: number;
+  readonly startAt?: number;
+  readonly onLevelWon?: (levelNumber: number, score: number) => void;
+}
+
 export class Campaign implements CampaignState {
   game: Game;
-  levelNumber = 1;
+  levelNumber: number;
   lives = START_LIVES;
   status: CampaignStatus = 'playing';
 
@@ -18,9 +24,10 @@ export class Campaign implements CampaignState {
 
   constructor(
     private readonly levels: readonly Level[],
-    seed = 1,
+    private readonly options: CampaignOptions = {},
   ) {
-    this.random = new Random(seed);
+    this.levelNumber = options.startAt ?? 1;
+    this.random = new Random(options.seed ?? 1);
     this.game = this.createGame();
   }
 
@@ -38,7 +45,10 @@ export class Campaign implements CampaignState {
     if (this.ticksSinceDeath !== undefined) this.ticksSinceDeath++;
     if (this.status !== 'playing') return;
     this.awardExtraLives();
-    if (this.game.status === 'won') this.status = this.levelNumber < this.levelCount ? 'levelWon' : 'completed';
+    if (this.game.status === 'won') {
+      this.status = this.levelNumber < this.levelCount ? 'levelWon' : 'completed';
+      this.options.onLevelWon?.(this.levelNumber, this.game.score);
+    }
     if (this.game.status === 'lost') {
       this.ticksSinceDeath = 0;
       this.loseLife();
@@ -58,17 +68,23 @@ export class Campaign implements CampaignState {
         this.levelNumber++;
         break;
       case 'gameOver':
+        this.startOver(this.levelNumber);
+        break;
       case 'completed':
-        this.completedScore = 0;
-        this.levelNumber = 1;
-        this.lives = START_LIVES;
-        this.nextExtraLifeScore = EXTRA_LIFE_POINTS;
+        this.startOver(1);
         break;
     }
     this.status = 'playing';
     this.ticksSinceExtraLife = undefined;
     this.ticksSinceDeath = undefined;
     this.game = this.createGame();
+  }
+
+  private startOver(levelNumber: number): void {
+    this.levelNumber = levelNumber;
+    this.completedScore = 0;
+    this.lives = START_LIVES;
+    this.nextExtraLifeScore = EXTRA_LIFE_POINTS;
   }
 
   // The next goal is kept after a lost life. Otherwise players could earn lives by repeating a level.

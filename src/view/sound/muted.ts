@@ -1,4 +1,4 @@
-const MUTED_KEY = 'boulder-dash-muted';
+const MUTED_KEY = 'diamond-dig-muted';
 
 export function readMuted(): boolean {
   try {

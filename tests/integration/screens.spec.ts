@@ -9,7 +9,7 @@ async function expectTimeStopped(page: Page): Promise<void> {
 
 test('the title screen shows the controls and time does not run', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#screen-title')).toHaveText('Boulder Dash');
+  await expect(page.locator('#screen-title')).toHaveText('Diamond Dig');
   await expect(page.locator('#controls')).toBeVisible();
   await expectTimeStopped(page);
 });

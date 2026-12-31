@@ -19,5 +19,5 @@ Group caves into series that are played in order.
 
 ## Acceptance criteria
 
-- [ ] A locked cave cannot be started
-- [ ] Losing all lives does not lock caves again
+- [x] A locked cave cannot be started
+- [x] Losing all lives does not lock caves again

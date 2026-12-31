@@ -18,5 +18,5 @@ html = await replaceAsync(html, /<script type="module"[^>]*src="([^"]+)"[^>]*><\
 });
 if (/(src|href)="\.?\/?assets\//.test(html)) throw new Error('The single file still refers to other files');
 
-await writeFile(new URL('boulder-dash.html', dist), html);
+await writeFile(new URL('diamond-dig.html', dist), html);
 await copyFile(new URL('../tools/connection-test.html', import.meta.url), new URL('connection-test.html', dist));

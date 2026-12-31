@@ -18,6 +18,6 @@ Keep progress when the browser is closed.
 
 ## Acceptance criteria
 
-- [ ] Progress is still there after a reload
-- [ ] Damaged saved data never stops the game from starting
-- [ ] The game works when storage is blocked
+- [x] Progress is still there after a reload
+- [x] Damaged saved data never stops the game from starting
+- [x] The game works when storage is blocked

@@ -2,7 +2,7 @@
 
 ## Overview
 
-A Boulder Dash style game that runs in the browser, played with the keyboard. There is no server: the game is a set of static files.
+Diamond Dig is a game about digging for diamonds under falling boulders. It runs in the browser and is played with the keyboard. There is no server: the game is a set of static files.
 
 ## Tech stack
 
@@ -23,10 +23,12 @@ src/
     types.ts       what the view can see and send
     cave/          cells, and reading and printing maps
     rules/         one file per rule or enemy
+    series/        order of caves, and which are unlocked
     levels/        one file per level, two-player caves in coop/
   view/            view
     drawing/       canvas, camera, cells
     input/         keyboard
+    progress/      saved progress
     screens/       title, pause and end screens
     sound/         generated sounds
 tests/
@@ -92,7 +94,7 @@ The game is published on GitHub Pages. It is also built as a single HTML file th
 
 ## Data and assets
 
-Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. The game state parses level text; it does not load files. Map characters: space empty, `.` dirt, `#` wall, `%` steel wall, `o` boulder, `*` diamond, `E` exit, `m` magic wall, `a` amoeba, `f` firefly, `b` butterfly, `1` and `2` players. Any level can be opened by name, for example `?level=fireflies`. Sprites and sounds belong to the view. Sounds are generated in code with Web Audio, so there are no sound files.
+Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. The game state parses level text; it does not load files. Map characters: space empty, `.` dirt, `#` wall, `%` steel wall, `o` boulder, `*` diamond, `E` exit, `m` magic wall, `a` amoeba, `f` firefly, `b` butterfly, `1` and `2` players. With the dev server, any level can be opened by name, for example `?level=fireflies`. Sprites and sounds belong to the view. Sounds are generated in code with Web Audio, so there are no sound files.
 
 ## Testing
 
@@ -119,6 +121,7 @@ How the game looks and feels is checked by playing it.
 | 2026-12-31 | Loose boulders shake for 3 ticks before they move | Without a delay, players had no time to get away |
 | 2026-12-31 | An extra life every 200 points (20 diamonds) | Rewards collecting more than the exit needs |
 | 2026-12-31 | Two players can also share one keyboard, with a split screen in large caves | Useful on its own, and prepares the online mode |
+| 2026-12-31 | Progress is saved in local storage; after game over the player restarts at the same cave | Unlocked caves are never lost |
 
 ## Open questions
 

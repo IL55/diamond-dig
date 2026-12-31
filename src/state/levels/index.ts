@@ -5,6 +5,7 @@ import { finale } from './finale';
 import { fireflies } from './fireflies';
 import { first } from './first';
 import { magicWall } from './magicWall';
+import { OLD_MINE_LEVELS } from './oldMine';
 import { test } from './test';
 import { testCoop } from './testCoop';
 import { testExtraLife } from './testExtraLife';
@@ -16,12 +17,11 @@ export const LEVELS = {
   magicWall,
   amoeba,
   finale,
+  ...OLD_MINE_LEVELS,
   test,
   testCoop,
   testExtraLife,
 } satisfies Record<string, Level>;
-
-export const CAMPAIGN_LEVELS: readonly Level[] = [first, fireflies, butterflies, magicWall, amoeba, finale];
 
 export type LevelName = keyof typeof LEVELS;
 
