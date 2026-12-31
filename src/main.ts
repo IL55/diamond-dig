@@ -59,6 +59,8 @@ const actions = {
   KeyC: () => flow.chooseCave(),
   KeyE: () => flow.askToErase(),
   KeyY: () => flow.confirmErase(),
+  Digit0: () => flow.quit(),
+  Numpad0: () => flow.quit(),
   KeyR: () => flow.giveUp(),
   KeyM: () => sound.toggleMute(),
 };

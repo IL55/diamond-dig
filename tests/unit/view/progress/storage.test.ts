@@ -17,3 +17,9 @@ test('drops damaged scores and keeps the others', () => {
   const text = '{"version":1,"bestScores":{"first":120,"fireflies":"lots","amoeba":-5}}';
   expect(parseProgress(text)).toEqual({ bestScores: { first: 120 } });
 });
+
+test('reads the cave won last, unless it is damaged', () => {
+  const saved = (lastWon: unknown) => JSON.stringify({ version: 1, bestScores: { first: 1 }, lastWon });
+  expect(parseProgress(saved('first'))).toEqual({ bestScores: { first: 1 }, lastWon: 'first' });
+  expect(parseProgress(saved(5))).toEqual({ bestScores: { first: 1 } });
+});

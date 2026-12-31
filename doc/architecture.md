@@ -122,6 +122,7 @@ How the game looks and feels is checked by playing it.
 | 2026-12-31 | An extra life every 200 points (20 diamonds) | Rewards collecting more than the exit needs |
 | 2026-12-31 | Two players can also share one keyboard, with a split screen in large caves | Useful on its own, and prepares the online mode |
 | 2026-12-31 | Progress is saved in local storage; after game over the player restarts at the same cave | Unlocked caves are never lost |
+| 2026-12-31 | The first cave of every series is open from the start | Players can choose a series, but its caves still open one after another |
 
 ## Open questions
 
