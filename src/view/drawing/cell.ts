@@ -8,7 +8,8 @@ import { drawExit, exitLook } from './cells/exit';
 import { drawExplosion } from './cells/explosion';
 import { drawPlayer } from './cells/player/player';
 import { drawSlime } from './cells/slime';
-import { drawDirt, drawGrowingWall, drawMagicWall, drawSteel, drawWall } from './cells/terrain';
+import { drawMagicWall } from './cells/terrain';
+import { THEMES } from './cells/themes';
 import type { Motion } from './motion';
 
 export interface Scene {
@@ -18,31 +19,32 @@ export interface Scene {
 }
 
 export function drawCell(ctx: CanvasRenderingContext2D, cell: Cell, { game, timeInTicks: time, motion }: Scene): void {
+  const look = THEMES[game.theme];
   switch (cell.kind) {
     case 'empty':
       return;
     case 'dirt':
-      return drawDirt(ctx);
+      return look.dirt(ctx);
     case 'wall':
-      return drawWall(ctx);
+      return look.wall(ctx);
     case 'steel':
-      return drawSteel(ctx);
+      return look.steel(ctx);
     case 'magicWall':
       return drawMagicWall(ctx, game.magicWallActive, time);
     case 'growingWall':
-      return drawGrowingWall(ctx);
+      return look.growingWall(ctx);
     case 'slime':
       return drawSlime(ctx, motion, time);
     case 'exit':
       return drawExit(ctx, exitLook(game));
     case 'boulder':
       shake(ctx, cell.looseTicks);
-      return drawBoulder(ctx, motion);
+      return drawBoulder(ctx, motion, look.boulder);
     case 'diamond':
       shake(ctx, cell.looseTicks);
       return drawDiamond(ctx, motion, time);
     case 'player':
-      return drawPlayer(ctx, cell.player, motion, time);
+      return drawPlayer(ctx, cell.player, game.theme, motion, time);
     case 'firefly':
       return drawFirefly(ctx, time);
     case 'butterfly':

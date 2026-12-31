@@ -1,4 +1,6 @@
 import type { Page } from '@playwright/test';
+import { TILE } from '../../../src/view/drawing/tile';
+import { zoomFor } from '../../../src/view/drawing/zoom';
 
 export const TICK_MS = 125;
 
@@ -6,21 +8,26 @@ export async function pauseClock(page: Page): Promise<void> {
   await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
 }
 
+export async function zoomOf(page: Page): Promise<number> {
+  return zoomFor(
+    await page.locator('#game').evaluate(({ clientWidth, clientHeight }) => ({ width: clientWidth, height: clientHeight })),
+  );
+}
+
 /** Only for caves that fit on the screen. */
-export function cellColour(
+export async function cellColour(
   page: Page,
   cell: { x: number; y: number },
   cave: { width: number; height: number },
 ): Promise<string> {
   return page.locator('#game').evaluate(
-    (canvas: HTMLCanvasElement, { cell, cave }) => {
-      const tile = 32;
+    (canvas: HTMLCanvasElement, { cell, cave, tile }) => {
       const x = (canvas.clientWidth - cave.width * tile) / 2 + (cell.x + 0.5) * tile;
       const y = (canvas.clientHeight - cave.height * tile) / 2 + (cell.y + 0.5) * tile;
       const ctx = canvas.getContext('2d')!;
       return ctx.getImageData(x * devicePixelRatio, y * devicePixelRatio, 1, 1).data.join();
     },
-    { cell, cave },
+    { cell, cave, tile: TILE * (await zoomOf(page)) },
   );
 }
 

@@ -19,12 +19,15 @@ export type GameEvent =
   | 'lost';
 export type PlayerStatus = 'playing' | 'exited' | 'dead';
 
+export type CaveTheme = 'mine' | 'space';
+
 export interface Level {
   readonly map: string;
   readonly timeLimitTicks: number;
   readonly diamondsNeeded: number;
   readonly pointsPerDiamond: number;
   readonly settings?: Partial<CaveSettings>;
+  readonly theme?: CaveTheme;
 }
 
 export interface PlayerState extends Position {
@@ -32,6 +35,7 @@ export interface PlayerState extends Position {
 }
 
 export interface GameState {
+  readonly theme: CaveTheme;
   readonly width: number;
   readonly height: number;
   readonly ticks: number;
