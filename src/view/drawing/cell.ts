@@ -1,9 +1,10 @@
 import type { Cell } from '../../state/cave/cell';
 import type { GameState } from '../../state/types';
 import { drawAmoeba, drawButterfly, drawFirefly } from './cells/enemies';
+import { drawExit, exitLook } from './cells/exit';
 import { drawBoulder, drawDiamond, drawExplosion } from './cells/objects';
 import { drawPlayer } from './cells/player';
-import { drawDirt, drawExit, drawMagicWall, drawSteel, drawWall } from './cells/terrain';
+import { drawDirt, drawMagicWall, drawSteel, drawWall } from './cells/terrain';
 
 export function drawCell(ctx: CanvasRenderingContext2D, cell: Cell, state: GameState): void {
   switch (cell.kind) {
@@ -18,7 +19,7 @@ export function drawCell(ctx: CanvasRenderingContext2D, cell: Cell, state: GameS
     case 'magicWall':
       return drawMagicWall(ctx, state.magicWallActive);
     case 'exit':
-      return drawExit(ctx, state.exitOpen);
+      return drawExit(ctx, exitLook(state));
     case 'boulder':
       shake(ctx, cell.looseTicks);
       return drawBoulder(ctx);

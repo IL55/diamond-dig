@@ -17,5 +17,6 @@ Draw the current game state on the canvas.
 
 ## Acceptance criteria
 
+- [x] The open exit blinks, so the player can see where to go
 - [x] Every cell type can be told apart
 - [x] Drawing does not change the game state

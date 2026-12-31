@@ -24,12 +24,6 @@ export function drawSteel(ctx: CanvasRenderingContext2D): void {
   ctx.fillRect(3, 3, TILE - 6, TILE - 6);
 }
 
-export function drawExit(ctx: CanvasRenderingContext2D, open: boolean): void {
-  fill(ctx, open ? '#2ecc71' : '#4a5560');
-  ctx.fillStyle = open ? '#eafff2' : '#20262b';
-  ctx.fillRect(8, 6, 16, 26);
-}
-
 function drawBricks(ctx: CanvasRenderingContext2D, brick: string, mortar: string): void {
   fill(ctx, mortar);
   ctx.fillStyle = brick;
