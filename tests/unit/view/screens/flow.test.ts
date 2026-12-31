@@ -131,6 +131,23 @@ test('escape leaves the menu, which cannot be opened during a game', () => {
   expect(flow.mode).toBe('playing');
 });
 
+test('quits to the title when paused or after a level ends, but not while playing', () => {
+  const { flow } = setup();
+  flow.start(2);
+  flow.quit();
+  expect(flow.mode).toBe('playing');
+  flow.pause();
+  flow.quit();
+  expect(flow.mode).toBe('title');
+
+  flow.start(1);
+  flow.giveUp();
+  expect(flow.campaign.status).toBe('lifeLost');
+  flow.quit();
+  expect(flow.mode).toBe('title');
+  expect(flow.campaign.lives).toBe(START_LIVES);
+});
+
 test('erasing progress needs a confirmation and is only possible at the title', () => {
   const { flow, erased } = setup();
   flow.confirmErase();

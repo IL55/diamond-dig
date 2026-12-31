@@ -10,7 +10,7 @@ Group caves into series that are played in order.
 
 - A series has a name and an ordered list of caves
 - Winning a cave unlocks the next one
-- Finishing a series unlocks the next series
+- The first cave of every series is always open
 - The six current caves become the first, introductory series
 
 ## Out of scope

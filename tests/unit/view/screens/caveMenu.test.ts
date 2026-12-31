@@ -40,8 +40,8 @@ test('shows locked caves and best scores', () => {
   ]);
 });
 
-test('locked caves cannot be selected', () => {
-  expect(path(menuAfter(1), 'right', 'down', 'left', 'left', 'up')).toEqual(['a2', 'a2', 'a1', 'a1', 'a1']);
+test('skips locked caves', () => {
+  expect(path(menuAfter(1), 'right', 'down', 'left', 'left', 'up')).toEqual(['b1', 'b1', 'a2', 'a1', 'a1']);
 });
 
 test('left and right continue in the neighbouring series', () => {

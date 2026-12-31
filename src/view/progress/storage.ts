@@ -11,9 +11,9 @@ export function loadProgress(): Progress {
   }
 }
 
-export function saveProgress({ bestScores }: Progress): void {
+export function saveProgress(progress: Progress): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ version: VERSION, bestScores }));
+    localStorage.setItem(KEY, JSON.stringify({ version: VERSION, ...progress }));
   } catch {
     // Storage can be blocked. Progress then lasts until the page is closed.
   }
@@ -26,7 +26,8 @@ export function parseProgress(text: string | null): Progress {
   const valid = Object.entries(data.bestScores).filter(
     (entry): entry is [string, number] => typeof entry[1] === 'number' && entry[1] >= 0,
   );
-  return { bestScores: Object.fromEntries(valid) };
+  const lastWon = typeof data.lastWon === 'string' ? data.lastWon : undefined;
+  return { bestScores: Object.fromEntries(valid), lastWon };
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {

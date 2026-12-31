@@ -63,6 +63,11 @@ export class ScreenFlow {
     else this.pause();
   }
 
+  quit(): void {
+    const ended = this.mode === 'playing' && this.campaign.status !== 'playing';
+    if (this.mode === 'paused' || ended) this.showTitle();
+  }
+
   askToErase(): void {
     if (this.mode === 'title') this.mode = 'confirmErase';
   }

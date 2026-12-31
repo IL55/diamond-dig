@@ -10,17 +10,24 @@ const series: Series[] = [
 ];
 const unlocked = (progress = NO_PROGRESS) => ['a', 'b', 'c', 'd'].filter((id) => isUnlocked(series, progress, id));
 
-test('only the first cave is open at the start', () => {
-  expect(unlocked()).toEqual(['a']);
+test('only the first cave of each series is open at the start', () => {
+  expect(unlocked()).toEqual(['a', 'c']);
   expect(nextCave(series, NO_PROGRESS)?.id).toBe('a');
 });
 
-test('winning a cave opens the next one, also in the next series', () => {
+test('winning a cave opens the next one', () => {
   const afterA = withWin(NO_PROGRESS, 'a', 10);
-  expect(unlocked(afterA)).toEqual(['a', 'b']);
+  expect(unlocked(afterA)).toEqual(['a', 'b', 'c']);
   const afterB = withWin(afterA, 'b', 10);
   expect(unlocked(afterB)).toEqual(['a', 'b', 'c']);
   expect(nextCave(series, afterB)?.id).toBe('c');
+});
+
+test('continues in the series played last, then returns to caves left out', () => {
+  const afterC = withWin(NO_PROGRESS, 'c', 10);
+  expect(unlocked(afterC)).toEqual(['a', 'c', 'd']);
+  expect(nextCave(series, afterC)?.id).toBe('d');
+  expect(nextCave(series, withWin(afterC, 'd', 10))?.id).toBe('a');
 });
 
 test('there is no next cave when all are completed', () => {
