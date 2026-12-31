@@ -1,26 +1,16 @@
 import type { Direction } from '../../state/directions';
 import type { Command } from '../../state/types';
-
-const DIRECTIONS: Readonly<Record<string, Direction>> = {
-  ArrowUp: 'up',
-  ArrowDown: 'down',
-  ArrowLeft: 'left',
-  ArrowRight: 'right',
-  KeyW: 'up',
-  KeyS: 'down',
-  KeyA: 'left',
-  KeyD: 'right',
-};
-
-const GRAB_KEYS = ['ShiftLeft', 'ShiftRight'];
+import type { KeySet } from './keys';
 
 export class Keyboard {
   private held: string[] = [];
   private tapped: { direction: Direction; grab: boolean } | undefined;
 
+  constructor(private readonly keys: KeySet) {}
+
   press(code: string): boolean {
-    const direction = DIRECTIONS[code];
-    if (!direction && !GRAB_KEYS.includes(code)) return false;
+    const direction = this.keys.directions[code];
+    if (!direction && !this.keys.grab.includes(code)) return false;
     if (!this.held.includes(code)) {
       this.held.push(code);
       if (direction) this.tapped = { direction, grab: this.grabHeld };
@@ -38,8 +28,9 @@ export class Keyboard {
   }
 
   next(): Command {
-    const latestHeld = this.held.filter((code) => code in DIRECTIONS).at(-1);
-    const direction = this.tapped?.direction ?? DIRECTIONS[latestHeld ?? ''];
+    const { directions } = this.keys;
+    const latestHeld = this.held.filter((code) => code in directions).at(-1);
+    const direction = this.tapped?.direction ?? directions[latestHeld ?? ''];
     const grab = this.tapped?.grab || this.grabHeld;
     this.tapped = undefined;
     if (!direction) return 'none';
@@ -47,6 +38,6 @@ export class Keyboard {
   }
 
   private get grabHeld(): boolean {
-    return this.held.some((code) => GRAB_KEYS.includes(code));
+    return this.held.some((code) => this.keys.grab.includes(code));
   }
 }

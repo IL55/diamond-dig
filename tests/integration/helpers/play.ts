@@ -1,9 +1,9 @@
 import { expect, type Page } from '@playwright/test';
 
-export async function startLevel(page: Page, level?: string): Promise<void> {
+export async function startLevel(page: Page, level?: string, playerCount = 1): Promise<void> {
   await page.goto(level ? `/?level=${level}` : '/');
-  await expect(page.locator('#screen')).toContainText('Press Space to start');
-  await page.keyboard.press('Space');
+  await expect(page.locator('#screen')).toContainText('Press 1 for one player');
+  await page.keyboard.press(String(playerCount));
   await expect(page.locator('#screen')).toBeHidden();
 }
 

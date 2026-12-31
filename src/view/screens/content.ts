@@ -10,7 +10,7 @@ export interface ScreenContent {
 }
 
 export function screenContent(mode: ScreenFlow['mode'], campaign: CampaignState): ScreenContent | undefined {
-  if (mode === 'title') return { title: 'Boulder Dash', message: 'Press Space to start.', showControls: true };
+  if (mode === 'title') return { title: 'Boulder Dash', message: 'Press 1 for one player or 2 for two players.', showControls: true };
   if (mode === 'paused') return { title: 'Paused', message: 'Press Space to continue.', showControls: true };
   if (campaign.ticksSinceDeath !== undefined && campaign.ticksSinceDeath < DEATH_SCREEN_DELAY_TICKS) return undefined;
   const ending = levelEnding(campaign);
@@ -29,9 +29,9 @@ function levelEnding(campaign: CampaignState): Pick<ScreenContent, 'title' | 'me
     case 'gameOver':
       return {
         title: 'Game over',
-        message: `Score: ${score}. You reached level ${levelNumber} of ${levelCount}. Press Space to start again.`,
+        message: `Score: ${score}. You reached level ${levelNumber} of ${levelCount}. Press Space to start again or Esc for the title.`,
       };
     case 'completed':
-      return { title: 'You won!', message: `Score: ${score}. Press Space to play again.` };
+      return { title: 'You won!', message: `Score: ${score}. Press Space to play again or Esc for the title.` };
   }
 }

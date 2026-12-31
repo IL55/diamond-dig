@@ -38,7 +38,7 @@ canvas {
   max-width: 95%;
   max-height: 95%;
   overflow: auto;
-  padding: 1.5rem 2.5rem;
+  padding: 1rem 1.5rem;
   background: #000e;
   border: 2px solid #ffd23f;
   border-radius: 8px;
@@ -51,13 +51,22 @@ h1 {
 }
 
 #controls {
+  font-size: 14px;
   margin: 0 auto;
   text-align: left;
 }
 
-#controls th {
-  padding-right: 1.5rem;
-  color: #5ce1e6;
+#controls th,
+#controls td {
+  padding: 0.15rem 0.75rem;
+}
+
+#controls .yellow {
+  color: #ffd23f;
+}
+
+#controls .blue {
+  color: #4fc3f7;
 }
 
 [hidden] {

@@ -6,7 +6,7 @@ test('the single-file version plays from disk without other files', async ({ pag
   const file = new URL('../../dist/boulder-dash.html', import.meta.url).href;
 
   await page.goto(`${file}?level=test`);
-  await expect(page.locator('#screen')).toContainText('Press Space to start');
+  await expect(page.locator('#screen')).toContainText('Press 1 for one player');
   await page.keyboard.press('Space');
   await page.keyboard.down('ArrowRight');
   await expect(page.locator('#screen')).toContainText('You won');

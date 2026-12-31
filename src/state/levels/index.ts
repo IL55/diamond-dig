@@ -6,6 +6,7 @@ import { fireflies } from './fireflies';
 import { first } from './first';
 import { magicWall } from './magicWall';
 import { test } from './test';
+import { testCoop } from './testCoop';
 import { testExtraLife } from './testExtraLife';
 
 export const LEVELS = {
@@ -16,6 +17,7 @@ export const LEVELS = {
   amoeba,
   finale,
   test,
+  testCoop,
   testExtraLife,
 } satisfies Record<string, Level>;
 

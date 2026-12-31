@@ -23,7 +23,7 @@ src/
     types.ts       what the view can see and send
     cave/          cells, and reading and printing maps
     rules/         one file per rule or enemy
-    levels/        one file per level
+    levels/        one file per level, two-player caves in coop/
   view/            view
     drawing/       canvas, camera, cells
     input/         keyboard
@@ -118,6 +118,7 @@ How the game looks and feels is checked by playing it.
 | 2026-12-31 | 3 lives; giving up a level costs one | Lives matter, and a stuck player can still continue |
 | 2026-12-31 | Loose boulders shake for 3 ticks before they move | Without a delay, players had no time to get away |
 | 2026-12-31 | An extra life every 200 points (20 diamonds) | Rewards collecting more than the exit needs |
+| 2026-12-31 | Two players can also share one keyboard, with a split screen in large caves | Useful on its own, and prepares the online mode |
 
 ## Open questions
 
