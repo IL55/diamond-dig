@@ -37,3 +37,9 @@ test('starts from the first series again when every cave is completed', () => {
   const campaign = progress.createCampaign(1);
   expect([campaign.levelNumber, campaign.levelCount]).toEqual([1, 2]);
 });
+
+test('can start at a chosen cave', () => {
+  const { progress } = setup({ bestScores: { a: 0, b: 0, c: 0 } });
+  const campaign = progress.createCampaign(1, 'b');
+  expect([campaign.levelNumber, campaign.levelCount]).toEqual([2, 2]);
+});

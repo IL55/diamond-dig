@@ -17,6 +17,10 @@ export class PlayerProgress {
     this.progress = storage.load();
   }
 
+  get current(): Progress {
+    return this.progress;
+  }
+
   get summary(): string {
     if (Object.keys(this.progress.bestScores).length === 0) return '';
     const cave = nextCave(this.series, this.progress);
@@ -25,14 +29,14 @@ export class PlayerProgress {
     return `Continue with cave ${current.caves.indexOf(cave) + 1} of ${current.caves.length}: ${current.name}.`;
   }
 
-  createCampaign(seed: number): Campaign {
-    const { caves } = this.seriesWith(nextCave(this.series, this.progress)?.id);
-    const next = caves.findIndex(({ id }) => id === nextCave(this.series, this.progress)?.id);
+  createCampaign(seed: number, caveId = nextCave(this.series, this.progress)?.id): Campaign {
+    const { caves } = this.seriesWith(caveId);
+    const index = caves.findIndex(({ id }) => id === caveId);
     return new Campaign(
       caves.map(({ level }) => level),
       {
         seed,
-        startAt: Math.max(next, 0) + 1,
+        startAt: Math.max(index, 0) + 1,
         onLevelWon: (levelNumber, score) => this.recordWin(caves[levelNumber - 1]!.id, score),
       },
     );

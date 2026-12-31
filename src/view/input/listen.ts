@@ -4,12 +4,17 @@ export function listen(
   controls: Controls,
   actions: Readonly<Record<string, () => void>>,
   onAnyKey: () => void,
+  navigate: (code: string) => boolean,
 ): void {
   window.addEventListener('keydown', (event) => {
     onAnyKey();
     // Leave browser shortcuts alone. Browsers may also not report keys released during one.
     if (event.ctrlKey || event.metaKey || event.altKey) {
       controls.releaseAll();
+      return;
+    }
+    if (navigate(event.code)) {
+      event.preventDefault();
       return;
     }
     const action = actions[event.code];

@@ -1,32 +1,55 @@
 import type { Campaign } from '../../state/campaign';
+import type { Direction } from '../../state/directions';
+import type { CaveMenu } from './caveMenu';
 
 export type PlayerCount = 1 | 2;
 
+interface Actions {
+  createCampaign(playerCount: PlayerCount, caveId?: string): Campaign;
+  createMenu(): CaveMenu;
+  eraseProgress(): void;
+}
+
 export class ScreenFlow {
-  mode: 'title' | 'confirmErase' | 'playing' | 'paused' = 'title';
+  mode: 'title' | 'choosingCave' | 'confirmErase' | 'playing' | 'paused' = 'title';
   campaign: Campaign;
+  menu: CaveMenu | undefined;
   private playerCount: PlayerCount = 1;
 
-  constructor(
-    private readonly createCampaign: (playerCount: PlayerCount) => Campaign,
-    private readonly eraseProgress: () => void,
-  ) {
-    this.campaign = createCampaign(1);
+  constructor(private readonly actions: Actions) {
+    this.campaign = actions.createCampaign(1);
   }
 
   start(playerCount: PlayerCount): void {
-    if (this.mode !== 'title') return;
-    this.playerCount = playerCount;
-    this.campaign = this.createCampaign(playerCount);
-    this.mode = 'playing';
+    if (this.mode === 'title') this.play(playerCount);
   }
 
   confirm(): void {
-    if (this.mode === 'title') this.start(1);
-    else if (this.mode === 'paused') this.mode = 'playing';
-    else if (this.mode === 'playing' && this.campaign.status === 'completed') {
-      this.campaign = this.createCampaign(this.playerCount);
-    } else if (this.mode === 'playing') this.campaign.continue();
+    switch (this.mode) {
+      case 'title':
+        this.play(1);
+        break;
+      case 'choosingCave':
+        this.play(1, this.menu?.selectedId);
+        break;
+      case 'paused':
+        this.mode = 'playing';
+        break;
+      case 'playing':
+        if (this.campaign.status === 'completed') this.play(this.playerCount);
+        else this.campaign.continue();
+        break;
+    }
+  }
+
+  chooseCave(): void {
+    if (this.mode !== 'title') return;
+    this.menu = this.actions.createMenu();
+    this.mode = 'choosingCave';
+  }
+
+  moveSelection(direction: Direction): void {
+    this.menu?.move(direction);
   }
 
   pause(): void {
@@ -35,7 +58,7 @@ export class ScreenFlow {
 
   escape(): void {
     if (this.mode === 'paused') this.mode = 'playing';
-    else if (this.mode === 'confirmErase') this.mode = 'title';
+    else if (this.mode === 'confirmErase' || this.mode === 'choosingCave') this.showTitle();
     else if (['gameOver', 'completed'].includes(this.campaign.status)) this.showTitle();
     else this.pause();
   }
@@ -46,7 +69,7 @@ export class ScreenFlow {
 
   confirmErase(): void {
     if (this.mode !== 'confirmErase') return;
-    this.eraseProgress();
+    this.actions.eraseProgress();
     this.showTitle();
   }
 
@@ -54,8 +77,16 @@ export class ScreenFlow {
     if (this.mode === 'playing') this.campaign.giveUp();
   }
 
+  private play(playerCount: PlayerCount, caveId?: string): void {
+    this.playerCount = playerCount;
+    this.campaign = this.actions.createCampaign(playerCount, caveId);
+    this.menu = undefined;
+    this.mode = 'playing';
+  }
+
   private showTitle(): void {
     this.mode = 'title';
-    this.campaign = this.createCampaign(1);
+    this.menu = undefined;
+    this.campaign = this.actions.createCampaign(1);
   }
 }

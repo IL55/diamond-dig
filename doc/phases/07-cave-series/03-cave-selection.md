@@ -14,5 +14,5 @@ Let the player choose any unlocked cave.
 
 ## Acceptance criteria
 
-- [ ] Locked caves are visible but cannot be chosen
-- [ ] The next cave to play is selected at first
+- [x] Locked caves are visible but cannot be chosen
+- [x] The next cave to play is selected at first

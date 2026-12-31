@@ -29,7 +29,7 @@ src/
     drawing/       canvas, camera, cells
     input/         keyboard
     progress/      saved progress
-    screens/       title, pause and end screens
+    screens/       title, cave selection, pause and end screens
     sound/         generated sounds
 tests/
   unit/            same folders as src/

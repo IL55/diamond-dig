@@ -1,16 +1,27 @@
 import { expect, test } from 'vitest';
 import { Campaign } from '../../../../src/state/campaign';
 import { START_LIVES } from '../../../../src/state/constants';
+import { CaveMenu } from '../../../../src/view/screens/caveMenu';
 import { ScreenFlow } from '../../../../src/view/screens/flow';
+
+const level = { map: '1 ', timeLimitTicks: 100, diamondsNeeded: 1, pointsPerDiamond: 10 };
+const series = [{ name: 'One', caves: ['a', 'b', 'c'].map((id) => ({ id, level })) }];
+const createMenu = () => new CaveMenu(series, { bestScores: { a: 0 } });
 
 function setup() {
   const requested: number[] = [];
+  const requestedCaves: (string | undefined)[] = [];
   const erased: boolean[] = [];
-  const flow = new ScreenFlow((playerCount) => {
-    requested.push(playerCount);
-    return new Campaign([{ map: '1 ', timeLimitTicks: 100, diamondsNeeded: 1, pointsPerDiamond: 10 }]);
-  }, () => erased.push(true));
-  return { flow, requested, erased };
+  const flow = new ScreenFlow({
+    createCampaign: (playerCount, caveId) => {
+      requested.push(playerCount);
+      requestedCaves.push(caveId);
+      return new Campaign([level]);
+    },
+    createMenu,
+    eraseProgress: () => erased.push(true),
+  });
+  return { flow, requested, requestedCaves, erased };
 }
 
 test('starts at the title, where pausing and giving up do nothing', () => {
@@ -78,11 +89,14 @@ test('escape leads to the title only when the game is over', () => {
 
 test('confirming after the last level starts a new campaign for the same number of players', () => {
   const requested: number[] = [];
-  const map = '1E';
-  const flow = new ScreenFlow((playerCount) => {
-    requested.push(playerCount);
-    return new Campaign([{ map, timeLimitTicks: 100, diamondsNeeded: 0, pointsPerDiamond: 10 }]);
-  }, () => {});
+  const flow = new ScreenFlow({
+    createCampaign: (playerCount) => {
+      requested.push(playerCount);
+      return new Campaign([{ ...level, map: '1E', diamondsNeeded: 0 }]);
+    },
+    createMenu,
+    eraseProgress: () => {},
+  });
   flow.start(2);
   const finished = flow.campaign;
   finished.tick(['right']);
@@ -91,6 +105,30 @@ test('confirming after the last level starts a new campaign for the same number 
   expect(flow.campaign).not.toBe(finished);
   expect(flow.campaign.status).toBe('playing');
   expect(requested).toEqual([1, 2, 2]);
+});
+
+test('plays the cave chosen in the menu', () => {
+  const { flow, requestedCaves } = setup();
+  flow.chooseCave();
+  expect(flow.mode).toBe('choosingCave');
+  flow.start(2);
+  expect(flow.mode).toBe('choosingCave');
+  flow.moveSelection('left');
+  flow.confirm();
+  expect(flow.mode).toBe('playing');
+  expect(flow.menu).toBeUndefined();
+  expect(requestedCaves).toEqual([undefined, 'a']);
+});
+
+test('escape leaves the menu, which cannot be opened during a game', () => {
+  const { flow } = setup();
+  flow.chooseCave();
+  flow.escape();
+  expect(flow.mode).toBe('title');
+  expect(flow.menu).toBeUndefined();
+  flow.start(1);
+  flow.chooseCave();
+  expect(flow.mode).toBe('playing');
 });
 
 test('erasing progress needs a confirmation and is only possible at the title', () => {

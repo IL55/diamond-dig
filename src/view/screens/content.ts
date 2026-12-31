@@ -17,6 +17,12 @@ export function screenContent(
   switch (mode) {
     case 'title':
       return { title: 'Diamond Dig', message: titleMessage(progressSummary), showControls: true };
+    case 'choosingCave':
+      return {
+        title: 'Choose a cave',
+        message: 'Arrows to select, Space to play, Esc to go back.',
+        showControls: false,
+      };
     case 'confirmErase':
       return {
         title: 'Erase progress?',
@@ -31,7 +37,7 @@ export function screenContent(
 }
 
 function titleMessage(progressSummary: string): string {
-  const start = 'Press 1 for one player or 2 for two players.';
+  const start = 'Press 1 for one player or 2 for two players.\nPress C to choose a cave.';
   return progressSummary ? `${progressSummary}\n${start}\nPress E to erase progress.` : start;
 }
 

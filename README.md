@@ -18,6 +18,6 @@ Install dependencies once with `npm install`, then:
 
 Every push runs all tests. Pushes to `main` then publish to GitHub Pages:
 
-- Game: https://il55.github.io/boulder_dash/
-- Game as one file to download and send: https://il55.github.io/boulder_dash/diamond-dig.html
-- Connection test: https://il55.github.io/boulder_dash/connection-test.html
+- Game: https://il55.github.io/diamond-dig/
+- Game as one file to download and send: https://il55.github.io/diamond-dig/diamond-dig.html
+- Connection test: https://il55.github.io/diamond-dig/connection-test.html
