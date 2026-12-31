@@ -12,10 +12,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('shows all caves and selects the next one to play', async ({ page }) => {
-  await expect(page.locator('#caves li')).toHaveCount(26);
+  await expect(page.locator('#caves li')).toHaveCount(46);
   await expect(page.locator('#caves .completed')).toHaveText(['1✓ 120', '2✓ 40']);
   await expect(page.locator('#caves .open')).toHaveText(['3new']);
-  await expect(page.locator('#caves .locked')).toHaveCount(23);
+  await expect(page.locator('#caves .locked')).toHaveCount(43);
   await expect(page.locator('#caves [aria-current]')).toHaveText('3new');
 });
 

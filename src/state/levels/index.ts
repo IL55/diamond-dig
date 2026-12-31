@@ -6,6 +6,7 @@ import { fireflies } from './fireflies';
 import { first } from './first';
 import { magicWall } from './magicWall';
 import { OLD_MINE_LEVELS } from './oldMine';
+import { SLIME_WORKS_LEVELS } from './slimeWorks';
 import { test } from './test';
 import { testCoop } from './testCoop';
 import { testElements } from './testElements';
@@ -19,6 +20,7 @@ export const LEVELS = {
   amoeba,
   finale,
   ...OLD_MINE_LEVELS,
+  ...SLIME_WORKS_LEVELS,
   test,
   testCoop,
   testElements,

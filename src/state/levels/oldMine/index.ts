@@ -20,6 +20,7 @@ import { swarm } from './swarm';
 import { switchbacks } from './switchbacks';
 import { tunnels } from './tunnels';
 
+// In playing order.
 export const OLD_MINE_LEVELS = {
   shallowDig,
   rockfall,
