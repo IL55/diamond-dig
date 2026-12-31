@@ -1,17 +1,18 @@
 import { expect, type Page, test } from '@playwright/test';
-import { TICK_MS, pauseClock } from './helpers/canvas';
+import { TILE } from '../../src/view/drawing/tile';
+import { TICK_MS, pauseClock, zoomOf } from './helpers/canvas';
 import { startLevel } from './helpers/play';
 
 const FRAME_MS = 16;
-const TILE = 32;
 
-function playerX(page: Page): Promise<number> {
-  return page.locator('#game').evaluate((canvas: HTMLCanvasElement) => {
+/** In pixels before zooming. */
+async function playerX(page: Page): Promise<number> {
+  const x = await page.locator('#game').evaluate((canvas: HTMLCanvasElement) => {
     const { data, width } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
     let left = Infinity;
     let right = -Infinity;
     for (let i = 0; i < data.length; i += 4) {
-      // The colour of the player's clothes.
+      // The colour of the player's helmet.
       if (data[i] !== 255 || data[i + 1] !== 210 || data[i + 2] !== 63) continue;
       const x = (i / 4) % width;
       left = Math.min(left, x);
@@ -19,6 +20,7 @@ function playerX(page: Page): Promise<number> {
     }
     return (left + right) / 2 / devicePixelRatio;
   });
+  return x / (await zoomOf(page));
 }
 
 test.beforeEach(async ({ page }) => {

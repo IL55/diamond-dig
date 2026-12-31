@@ -18,6 +18,7 @@ export function render(ctx: CanvasRenderingContext2D, campaign: CampaignState, p
     ctx.translate(viewport.x, viewport.y);
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, viewport.width, viewport.height);
+    ctx.scale(viewport.zoom, viewport.zoom);
     drawView(ctx, campaign, viewport, progress);
     ctx.restore();
   }

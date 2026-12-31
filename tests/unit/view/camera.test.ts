@@ -9,3 +9,7 @@ test.each([
 ])('camera %s', (_, target, screen, cave, offset) => {
   expect(cameraOffset(target, screen, cave)).toBe(offset);
 });
+
+test('stops at whole pixels of the zoomed picture', () => {
+  expect(cameraOffset(500.3, 200, 1000, 1.25) * 1.25).toBeCloseTo(500);
+});

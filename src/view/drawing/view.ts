@@ -46,10 +46,13 @@ export function drawView(
   drawExitArrow(ctx, game, screen);
 }
 
-function screenAround({ width, height }: Viewport, game: GameState, centre: Position): Screen {
+function screenAround(viewport: Viewport, game: GameState, centre: Position): Screen {
+  const { zoom } = viewport;
+  const width = viewport.width / zoom;
+  const height = viewport.height / zoom;
   return {
-    left: cameraOffset((centre.x + 0.5) * TILE, width, game.width * TILE),
-    top: cameraOffset((centre.y + 0.5) * TILE, height, game.height * TILE),
+    left: cameraOffset((centre.x + 0.5) * TILE, width, game.width * TILE, zoom),
+    top: cameraOffset((centre.y + 0.5) * TILE, height, game.height * TILE, zoom),
     width,
     height,
   };

@@ -1,5 +1,6 @@
 import type { Level } from '../types';
 import { amoeba } from './amoeba';
+import { BUILDERS_CAVES_LEVELS } from './buildersCaves';
 import { butterflies } from './butterflies';
 import { finale } from './finale';
 import { fireflies } from './fireflies';
@@ -7,6 +8,7 @@ import { first } from './first';
 import { magicWall } from './magicWall';
 import { OLD_MINE_LEVELS } from './oldMine';
 import { SLIME_WORKS_LEVELS } from './slimeWorks';
+import { STAR_MINE_LEVELS } from './starMine';
 import { test } from './test';
 import { testCoop } from './testCoop';
 import { testElements } from './testElements';
@@ -21,6 +23,8 @@ export const LEVELS = {
   finale,
   ...OLD_MINE_LEVELS,
   ...SLIME_WORKS_LEVELS,
+  ...STAR_MINE_LEVELS,
+  ...BUILDERS_CAVES_LEVELS,
   test,
   testCoop,
   testElements,

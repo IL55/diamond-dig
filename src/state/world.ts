@@ -2,7 +2,7 @@ import { type Cell, EMPTY, type Position, STEEL } from './cave/cell';
 import { parseCave } from './cave/parse';
 import { Random } from './random';
 import { type CaveSettings, DEFAULT_SETTINGS } from './settings';
-import type { Command, GameEvent, GameState, Level, LevelStatus, PlayerStatus } from './types';
+import type { CaveTheme, Command, GameEvent, GameState, Level, LevelStatus, PlayerStatus } from './types';
 
 export interface Player {
   x: number;
@@ -14,6 +14,7 @@ export interface Player {
 export const noPush = (): Player['push'] => ({ direction: 'none', ticks: 0 });
 
 export class World implements GameState {
+  readonly theme: CaveTheme;
   readonly width: number;
   readonly height: number;
   readonly diamondsNeeded: number;
@@ -35,6 +36,7 @@ export class World implements GameState {
 
   constructor(level: Level, seed = 1) {
     const cave = parseCave(level.map);
+    this.theme = level.theme ?? 'mine';
     this.width = cave.width;
     this.height = cave.height;
     this.cells = cave.cells;

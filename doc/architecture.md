@@ -94,7 +94,7 @@ The game is published on GitHub Pages. It is also built as a single HTML file th
 
 ## Data and assets
 
-Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. A cave can also have its own amoeba growth and size, magic wall time and slime speed. The game state parses level text; it does not load files. Map characters: space empty, `.` dirt, `#` wall, `%` steel wall, `o` boulder, `*` diamond, `E` exit, `m` magic wall, `w` growing wall, `s` slime, `a` amoeba, `f` firefly, `b` butterfly, `1` and `2` players. With the dev server, any level can be opened by name, for example `?level=fireflies`. Sprites and sounds belong to the view. Sounds are generated in code with Web Audio, so there are no sound files.
+Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. A cave can also have its own amoeba growth and size, magic wall time and slime speed, and a theme, which the view uses to choose the graphics. The game state parses level text; it does not load files. Map characters: space empty, `.` dirt, `#` wall, `%` steel wall, `o` boulder, `*` diamond, `E` exit, `m` magic wall, `w` growing wall, `s` slime, `a` amoeba, `f` firefly, `b` butterfly, `1` and `2` players. With the dev server, any level can be opened by name, for example `?level=fireflies`. Sprites and sounds belong to the view. Sounds are generated in code with Web Audio, so there are no sound files.
 
 ## Testing
 
@@ -123,6 +123,7 @@ How the game looks and feels is checked by playing it.
 | 2026-12-31 | Two players can also share one keyboard, with a split screen in large caves | Useful on its own, and prepares the online mode |
 | 2026-12-31 | Progress is saved in local storage; after game over the player restarts at the same cave | Unlocked caves are never lost |
 | 2026-12-31 | The first cave of every series is open from the start | Players can choose a series, but its caves still open one after another |
+| 2026-12-31 | The view shows about 20 by 12 cells and scrolls with the player | As in the original; on large screens the whole cave was visible, and very small |
 
 ## Open questions
 

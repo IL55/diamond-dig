@@ -1,27 +1,26 @@
 import type { GameState } from '../../state/types';
-import { TILE } from './tile';
+import { type Size, zoomFor, zoomToFit } from './zoom';
 
 const GAP = 6;
-
-interface Size {
-  readonly width: number;
-  readonly height: number;
-}
 
 export interface Viewport extends Size {
   readonly x: number;
   readonly y: number;
   readonly player: number;
+  readonly zoom: number;
 }
 
 export function viewportsFor(screen: Size, game: Pick<GameState, 'width' | 'height' | 'players'>): Viewport[] {
-  const caveFits = game.width * TILE <= screen.width && game.height * TILE <= screen.height;
-  if (game.players.length < 2 || caveFits) return [{ x: 0, y: 0, ...screen, player: 0 }];
+  const whole = { x: 0, y: 0, ...screen, player: 0, zoom: zoomFor(screen) };
+  if (game.players.length < 2) return [whole];
+
+  const fitting = zoomToFit(screen, game);
+  if (fitting >= 1) return [{ ...whole, zoom: Math.min(whole.zoom, fitting) }];
 
   if (screen.width >= screen.height) {
-    const width = (screen.width - GAP) / 2;
-    return [0, 1].map((player) => ({ x: player * (width + GAP), y: 0, width, height: screen.height, player }));
+    const half = { width: (screen.width - GAP) / 2, height: screen.height };
+    return [0, 1].map((player) => ({ x: player * (half.width + GAP), y: 0, ...half, player, zoom: zoomFor(half) }));
   }
-  const height = (screen.height - GAP) / 2;
-  return [0, 1].map((player) => ({ x: 0, y: player * (height + GAP), width: screen.width, height, player }));
+  const half = { width: screen.width, height: (screen.height - GAP) / 2 };
+  return [0, 1].map((player) => ({ x: 0, y: player * (half.height + GAP), ...half, player, zoom: zoomFor(half) }));
 }
