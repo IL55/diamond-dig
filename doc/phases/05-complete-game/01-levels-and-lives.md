@@ -18,5 +18,6 @@ Turn single levels into a full game.
 
 ## Acceptance criteria
 
-- [ ] Losing a life restarts the level; losing the last ends the game
+- [x] Losing a life restarts the level; losing the last ends the game
+- [x] Every level can be won, checked by a solver
 - [ ] Every level has been completed by a person

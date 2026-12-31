@@ -1,11 +1,6 @@
 import { TICKS_PER_SECOND } from '../state/constants';
-import type { GameState } from '../state/types';
-
-const MESSAGES = {
-  playing: '',
-  won: 'You won! Press R to play again.',
-  lost: 'You lost. Press R to try again.',
-};
+import type { CampaignState } from '../state/types';
+import { messageFor } from './messages';
 
 function setText(id: string, text: string): void {
   const element = document.getElementById(id);
@@ -13,10 +8,13 @@ function setText(id: string, text: string): void {
   if (element.textContent !== text) element.textContent = text;
 }
 
-export function updateHud(state: GameState, muted: boolean): void {
-  setText('diamonds', `${state.diamondsCollected}/${state.diamondsNeeded}`);
-  setText('score', String(state.score));
-  setText('time', String(Math.ceil(state.timeLeft / TICKS_PER_SECOND)));
+export function updateHud(campaign: CampaignState, muted: boolean): void {
+  const { game } = campaign;
+  setText('level', `${campaign.levelNumber}/${campaign.levelCount}`);
+  setText('lives', String(campaign.lives));
+  setText('diamonds', `${game.diamondsCollected}/${game.diamondsNeeded}`);
+  setText('score', String(campaign.score));
+  setText('time', String(Math.ceil(game.timeLeft / TICKS_PER_SECOND)));
   setText('sound', muted ? 'off' : 'on');
-  setText('message', MESSAGES[state.status]);
+  setText('message', messageFor(campaign));
 }

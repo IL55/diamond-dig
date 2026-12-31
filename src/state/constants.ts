@@ -1,4 +1,5 @@
 export const TICKS_PER_SECOND = 8;
+export const START_LIVES = 3;
 export const PUSH_TICKS = 3;
 export const EXPLOSION_TICKS = 4;
 export const AMOEBA_GROWTH_CHANCE = 1 / 32;

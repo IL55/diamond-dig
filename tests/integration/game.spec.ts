@@ -23,14 +23,14 @@ test('the game page loads without errors and draws the cave', async ({ page }) =
   expect(errors).toEqual([]);
 });
 
-test('win a level with the keyboard, then restart', async ({ page }) => {
+test('win a level with the keyboard, then play again', async ({ page }) => {
   await page.goto('/?level=test');
   await expect(page.locator('#diamonds')).toHaveText('0/1');
   await winTestLevel(page);
   await expect(page.locator('#diamonds')).toHaveText('1/1');
   await expect(page.locator('#score')).toHaveText('10');
 
-  await page.keyboard.press('r');
+  await page.keyboard.press('Space');
   await expect(message(page)).toBeEmpty();
   await expect(page.locator('#diamonds')).toHaveText('0/1');
   await expect(page.locator('#score')).toHaveText('0');

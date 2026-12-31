@@ -18,6 +18,7 @@ src/
   main.ts          connects the two layers
   state/           game state
     game.ts        order in which rules run in each tick
+    campaign.ts    level order, lives and total score
     world.ts       data of a running level
     types.ts       what the view can see and send
     cave/          cells, and reading and printing maps
@@ -113,6 +114,7 @@ How the game looks and feels is checked by playing it.
 | 2026-12-31 | Integration tests with Playwright in Chrome | Checks the real pages, including connections between two browsers |
 | 2026-12-31 | 8 ticks per second | Starting speed; adjust after playing |
 | 2026-12-31 | Sounds are generated in code | Retro style, no files or licences, small single-file build |
+| 2026-12-31 | 3 lives; giving up a level costs one | Lives matter, and a stuck player can still continue |
 
 ## Open questions
 

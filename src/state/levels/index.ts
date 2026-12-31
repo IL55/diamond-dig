@@ -1,12 +1,23 @@
 import type { Level } from '../types';
 import { amoeba } from './amoeba';
 import { butterflies } from './butterflies';
+import { finale } from './finale';
 import { fireflies } from './fireflies';
 import { first } from './first';
 import { magicWall } from './magicWall';
 import { test } from './test';
 
-export const LEVELS = { first, fireflies, butterflies, amoeba, magicWall, test } satisfies Record<string, Level>;
+export const LEVELS = {
+  first,
+  fireflies,
+  butterflies,
+  magicWall,
+  amoeba,
+  finale,
+  test,
+} satisfies Record<string, Level>;
+
+export const CAMPAIGN_LEVELS: readonly Level[] = [first, fireflies, butterflies, magicWall, amoeba, finale];
 
 export type LevelName = keyof typeof LEVELS;
 
