@@ -1,8 +1,8 @@
-import { type Level, TICKS_PER_SECOND } from './game';
+import { TICKS_PER_SECOND } from '../constants';
+import type { Level } from '../types';
 
-export const LEVELS = {
-  first: {
-    map: `
+export const first: Level = {
+  map: `
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % ...o...o. ... ..... oo.o... .. ......%
 %.1..*..*.*...o. .o.o.o..*...oo........%
@@ -26,27 +26,7 @@ export const LEVELS = {
 %. ... ........o....oo.o***o..... ..o..%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 `,
-    timeLimit: 150 * TICKS_PER_SECOND,
-    diamondsNeeded: 12,
-    pointsPerDiamond: 10,
-  },
-  /** Used by the integration tests. */
-  test: {
-    map: `
-%%%%%%%%
-%  o   %
-%  .   %
-%  1*E.%
-%%%%%%%%
-`,
-    timeLimit: 60 * TICKS_PER_SECOND,
-    diamondsNeeded: 1,
-    pointsPerDiamond: 10,
-  },
-} as const satisfies Record<string, Level>;
-
-export type LevelName = keyof typeof LEVELS;
-
-export function isLevelName(name: string): name is LevelName {
-  return Object.hasOwn(LEVELS, name);
-}
+  timeLimit: 150 * TICKS_PER_SECOND,
+  diamondsNeeded: 12,
+  pointsPerDiamond: 10,
+};

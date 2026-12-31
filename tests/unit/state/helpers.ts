@@ -1,5 +1,6 @@
-import { formatCave } from '../../src/state/cave';
-import { type Command, Game, type Level } from '../../src/state/game';
+import { formatCave } from '../../../src/state/cave/format';
+import { Game } from '../../../src/state/game';
+import type { Command, Level } from '../../../src/state/types';
 
 export function game(rows: string[], settings: Partial<Omit<Level, 'map'>> = {}): Game {
   return new Game({
@@ -18,3 +19,5 @@ export function play(g: Game, ...commands: Command[]): Game {
 }
 
 export const rows = (g: Game): string[] => formatCave(g).split('\n');
+
+export const repeat = (command: Command, times: number): Command[] => Array(times).fill(command);

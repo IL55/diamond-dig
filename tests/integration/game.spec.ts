@@ -1,12 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
+import { winTestLevel } from './helpers/play';
 
 const message = (page: Page) => page.locator('#message');
-
-async function winTestLevel(page: Page): Promise<void> {
-  await page.keyboard.down('ArrowRight');
-  await expect(message(page)).toContainText('You won');
-  await page.keyboard.up('ArrowRight');
-}
 
 test('the game page loads without errors and draws the cave', async ({ page }) => {
   const errors: string[] = [];

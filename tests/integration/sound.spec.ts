@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { winTestLevel } from './helpers/play';
 
 declare global {
   interface Window {
@@ -28,12 +29,6 @@ async function countSounds(page: Page): Promise<void> {
   });
 }
 
-async function winTestLevel(page: Page): Promise<void> {
-  await page.keyboard.down('ArrowRight');
-  await expect(page.locator('#message')).toContainText('You won');
-  await page.keyboard.up('ArrowRight');
-}
-
 test('sound starts with the first key press', async ({ page }) => {
   await countSounds(page);
   await page.goto('/?level=test');
@@ -60,7 +55,7 @@ test('mute silences the game and is remembered', async ({ page }) => {
 test('every sound can be heard and is not distorted', async ({ page }) => {
   await page.goto('/');
   const peaks = await page.evaluate(async () => {
-    const path = '/src/view/sound.ts';
+    const path = '/src/view/sound/play.ts';
     const { playSound } = await import(path);
     const result: Record<string, number> = {};
     for (const event of ['dig', 'collect', 'push', 'land', 'explode', 'exitOpen', 'won', 'lost']) {

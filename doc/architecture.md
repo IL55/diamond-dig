@@ -11,7 +11,26 @@ A Boulder Dash style game that runs in the browser, played with the keyboard. Th
 - **Vite** for the dev server and build
 - **Vitest** for tests
 
-Code layout: `src/state/` for the game state, `src/view/` for the view, `src/main.ts` to connect them.
+Code layout, with small files that each do one thing:
+
+```
+src/
+  main.ts          connects the two layers
+  state/           game state
+    game.ts        order in which rules run in each tick
+    world.ts       data of a running level
+    types.ts       what the view can see and send
+    cave/          cells, and reading and printing maps
+    rules/         one file per rule or enemy
+    levels/        one file per level
+  view/            view
+    drawing/       canvas, camera, cells
+    input/         keyboard
+    sound/         generated sounds
+tests/
+  unit/            same folders as src/
+  integration/     whole pages in Chrome
+```
 
 ## Layers
 

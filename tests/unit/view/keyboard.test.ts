@@ -1,25 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { cameraOffset } from '../../src/view/camera';
-import { TickClock } from '../../src/view/clock';
-import { Keyboard } from '../../src/view/keyboard';
-
-describe('clock', () => {
-  test.each([60, 120, 144])('runs the same number of ticks at %d Hz', (hz) => {
-    const clock = new TickClock(125);
-    let ticks = 0;
-    for (let frame = 0; frame <= hz * 10; frame++) ticks += clock.advance((frame * 1000) / hz);
-    // Rounding may leave the very last tick for the next frame.
-    expect(ticks).toBeGreaterThanOrEqual(79);
-    expect(ticks).toBeLessThanOrEqual(80);
-  });
-
-  test('does not jump ahead after a long pause', () => {
-    const clock = new TickClock(125);
-    clock.advance(0);
-    expect(clock.advance(60_000)).toBe(2);
-    expect(clock.advance(60_016)).toBe(0);
-  });
-});
+import { Keyboard } from '../../../src/view/input/keyboard';
 
 describe('keyboard', () => {
   test('a held key repeats until released', () => {
@@ -57,13 +37,4 @@ describe('keyboard', () => {
   test('ignores other keys', () => {
     expect(new Keyboard().press('KeyQ')).toBe(false);
   });
-});
-
-test.each([
-  ['centres the target', 500, 200, 1000, 400],
-  ['stops at the start', 50, 200, 1000, 0],
-  ['stops at the end', 990, 200, 1000, 800],
-  ['centres a small cave', 50, 300, 100, -100],
-])('camera %s', (_, target, screen, cave, offset) => {
-  expect(cameraOffset(target, screen, cave)).toBe(offset);
 });

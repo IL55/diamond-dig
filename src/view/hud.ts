@@ -1,4 +1,5 @@
-import { type GameState, TICKS_PER_SECOND } from '../state/game';
+import { TICKS_PER_SECOND } from '../state/constants';
+import type { GameState } from '../state/types';
 
 const MESSAGES = {
   playing: '',

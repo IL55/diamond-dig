@@ -1,10 +1,13 @@
-import { Game, TICKS_PER_SECOND } from './state/game';
+import { TICKS_PER_SECOND } from './state/constants';
+import { Game } from './state/game';
 import { LEVELS, isLevelName } from './state/levels';
 import { TickClock } from './view/clock';
+import { resize } from './view/drawing/canvas';
+import { render } from './view/drawing/render';
 import { updateHud } from './view/hud';
-import { Keyboard, listen } from './view/keyboard';
-import { render, resize } from './view/render';
-import { Sound } from './view/sound';
+import { Keyboard } from './view/input/keyboard';
+import { listen } from './view/input/listen';
+import { Sound } from './view/sound/sound';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#game');
 const ctx = canvas?.getContext('2d');
