@@ -1,7 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
+import { TICK_MS } from './helpers/canvas';
 import { startLevel } from './helpers/play';
-
-const TICK_MS = 125;
 
 async function loosenBoulderAbovePlayer(page: Page): Promise<void> {
   await page.clock.install();

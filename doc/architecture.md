@@ -115,7 +115,7 @@ How the game looks and feels is checked by playing it.
 | 2026-12-31 | GitHub Pages plus a single-file build | Free static hosting, with a fallback if `github.io` is blocked |
 | 2026-12-31 | A boulder moves after 3 ticks of pushing | Pushing feels heavy, as in the original, but without its randomness |
 | 2026-12-31 | Integration tests with Playwright in Chrome | Checks the real pages, including connections between two browsers |
-| 2026-12-31 | 8 ticks per second | Starting speed; adjust after playing |
+| 2026-12-31 | 7 ticks per second | 8 felt too fast once the view was zoomed in |
 | 2026-12-31 | Sounds are generated in code | Retro style, no files or licences, small single-file build |
 | 2026-12-31 | 3 lives; giving up a level costs one | Lives matter, and a stuck player can still continue |
 | 2026-12-31 | Loose boulders shake for 3 ticks before they move | Without a delay, players had no time to get away |
