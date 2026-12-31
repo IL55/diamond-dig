@@ -18,5 +18,5 @@ Add sound effects.
 
 ## Acceptance criteria
 
-- [ ] Sound starts after the first key press, as browsers require
-- [ ] The game state contains no sound code
+- [x] Sound starts after the first key press, as browsers require
+- [x] The game state contains no sound code

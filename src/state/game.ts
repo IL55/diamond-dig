@@ -2,6 +2,8 @@ import { type Cell, EMPTY, type Position, STEEL, parseCave } from './cave';
 
 export type Command = 'up' | 'down' | 'left' | 'right' | 'none';
 export type LevelStatus = 'playing' | 'won' | 'lost';
+/** Something that happened during a tick, so the view can react to it, for example with sound. */
+export type GameEvent = 'dig' | 'collect' | 'push' | 'land' | 'explode' | 'exitOpen' | 'won' | 'lost';
 export type PlayerStatus = 'playing' | 'exited' | 'dead';
 
 export interface Level {
@@ -28,6 +30,8 @@ export interface GameState {
   readonly exitOpen: boolean;
   readonly status: LevelStatus;
   readonly players: readonly PlayerState[];
+  /** What happened in the latest tick. */
+  readonly events: readonly GameEvent[];
   /** Anything outside the cave is steel wall. */
   cellAt(x: number, y: number): Cell;
 }
@@ -64,6 +68,7 @@ export class Game implements GameState {
   diamondsCollected = 0;
   status: LevelStatus = 'playing';
   readonly players: Player[];
+  events: GameEvent[] = [];
 
   private readonly cells: Cell[];
   private readonly pointsPerDiamond: number;
@@ -96,6 +101,7 @@ export class Game implements GameState {
    * After a loss the cave keeps moving, so explosions can finish, but players do not.
    */
   tick(commands: readonly Command[]): void {
+    this.events = [];
     if (this.status === 'won') return;
     this.ticks++;
     this.done.clear();
@@ -103,7 +109,7 @@ export class Game implements GameState {
     if (this.status === 'playing') {
       this.players.forEach((player, i) => this.movePlayer(player, i, commands[i] ?? 'none'));
       if (this.players.every((p) => p.status === 'exited')) {
-        this.status = 'won';
+        this.finish('won');
         return;
       }
     }
@@ -114,8 +120,14 @@ export class Game implements GameState {
 
     if (this.status === 'playing') {
       this.timeLeft--;
-      if (this.timeLeft <= 0) this.status = 'lost';
+      if (this.timeLeft <= 0) this.finish('lost');
     }
+  }
+
+  private finish(status: 'won' | 'lost'): void {
+    if (this.status !== 'playing') return;
+    this.status = status;
+    this.events.push(status);
   }
 
   private set(x: number, y: number, cell: Cell): void {
@@ -135,11 +147,15 @@ export class Game implements GameState {
 
     switch (target.kind) {
       case 'empty':
+        break;
       case 'dirt':
+        this.events.push('dig');
         break;
       case 'diamond':
         this.diamondsCollected++;
         this.score += this.pointsPerDiamond;
+        this.events.push('collect');
+        if (this.diamondsCollected === this.diamondsNeeded) this.events.push('exitOpen');
         break;
       case 'exit':
         if (!this.exitOpen) return;
@@ -157,6 +173,7 @@ export class Game implements GameState {
           return;
         }
         this.cells[y * this.width + x + step.x] = target;
+        this.events.push('push');
         break;
       }
       default:
@@ -195,6 +212,7 @@ export class Game implements GameState {
       this.drop(x, y, x + 1, y, kind);
     } else if (falling) {
       this.set(x, y, { kind, falling: false });
+      this.events.push('land');
     }
   }
 
@@ -209,6 +227,7 @@ export class Game implements GameState {
 
   /** Destroys 3x3 cells, except steel walls and the exit. */
   private explode(centreX: number, centreY: number): void {
+    this.events.push('explode');
     for (let y = centreY - 1; y <= centreY + 1; y++) {
       for (let x = centreX - 1; x <= centreX + 1; x++) {
         const cell = this.cellAt(x, y);
@@ -216,7 +235,7 @@ export class Game implements GameState {
         if (cell.kind === 'player') {
           const player = this.players[cell.player];
           if (player) player.status = 'dead';
-          this.status = 'lost';
+          this.finish('lost');
         }
         this.set(x, y, { kind: 'explosion', ticksLeft: EXPLOSION_TICKS });
       }

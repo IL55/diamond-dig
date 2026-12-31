@@ -45,7 +45,7 @@ It contains no game rules and never changes the game state directly, only by sen
 ### Boundary
 
 - **View to game state:** a command for the next tick, and the call to advance one tick.
-- **Game state to view:** read-only access to the current state.
+- **Game state to view:** read-only access to the current state, and a list of what happened in the latest tick, such as "diamond collected". The view uses the list to play sounds.
 
 ## Game loop
 
@@ -71,7 +71,7 @@ The game is published on GitHub Pages. It is also built as a single HTML file th
 
 ## Data and assets
 
-Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. The game state parses level text; it does not load files. Map characters: space empty, `.` dirt, `#` wall, `%` steel wall, `o` boulder, `*` diamond, `E` exit, `1` and `2` players. Sprites and sounds belong to the view.
+Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. The game state parses level text; it does not load files. Map characters: space empty, `.` dirt, `#` wall, `%` steel wall, `o` boulder, `*` diamond, `E` exit, `1` and `2` players. Sprites and sounds belong to the view. Sounds are generated in code with Web Audio, so there are no sound files.
 
 ## Testing
 
@@ -93,6 +93,7 @@ How the game looks and feels is checked by playing it.
 | 2026-12-31 | A boulder moves after 3 ticks of pushing | Pushing feels heavy, as in the original, but without its randomness |
 | 2026-12-31 | Integration tests with Playwright in Chrome | Checks the real pages, including connections between two browsers |
 | 2026-12-31 | 8 ticks per second | Starting speed; adjust after playing |
+| 2026-12-31 | Sounds are generated in code | Retro style, no files or licences, small single-file build |
 
 ## Open questions
 
