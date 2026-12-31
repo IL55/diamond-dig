@@ -26,7 +26,7 @@ doc/
 
 ## Phases
 
-Phases are done in order. "Depends on" in a task refers to tasks in the same phase.
+Phases 06 and 07 do not depend on each other; the others are done in order. "Depends on" in a task refers to tasks in the same phase.
 
 1. [Project setup](phases/01-project-setup/README.md)
 2. [Game state](phases/02-game-state/README.md)
@@ -34,3 +34,4 @@ Phases are done in order. "Depends on" in a task refers to tasks in the same pha
 4. [Enemies and hazards](phases/04-enemies-and-hazards/README.md)
 5. [Complete game](phases/05-complete-game/README.md)
 6. [Two players](phases/06-two-players/README.md)
+7. [Cave series](phases/07-cave-series/README.md)
