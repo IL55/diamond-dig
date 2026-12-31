@@ -15,8 +15,9 @@ test.each([
   [{ dx: -1, dy: 0 }, 'left'],
   [{ dx: 0, dy: 1 }, 'down'],
   [{ dx: 0, dy: -1 }, 'up'],
-])('faces the way it moves, with two steps per cell: %o', (motion, direction) => {
-  expect([poseFor(motion, 5), poseFor(motion, 5.5)]).toEqual([`${direction}1`, `${direction}2`]);
+])('faces the way it moves, with one step per cell: %o', (motion, direction) => {
+  const poses = [4, 4.9, 5, 5.9, 6].map((time) => poseFor(motion, time));
+  expect(poses).toEqual([1, 1, 2, 2, 1].map((step) => `${direction}${step}`));
 });
 
 test('blinks and taps a foot while waiting', () => {

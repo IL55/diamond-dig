@@ -1,4 +1,4 @@
-export const TICKS_PER_SECOND = 8;
+export const TICKS_PER_SECOND = 7;
 export const START_LIVES = 3;
 export const EXTRA_LIFE_POINTS = 200;
 // Gives a player who loosened a boulder time to get out of the way.

@@ -1,8 +1,9 @@
 import type { Page } from '@playwright/test';
+import { TICKS_PER_SECOND } from '../../../src/state/constants';
 import { TILE } from '../../../src/view/drawing/tile';
 import { zoomFor } from '../../../src/view/drawing/zoom';
 
-export const TICK_MS = 125;
+export const TICK_MS = Math.ceil(1000 / TICKS_PER_SECOND);
 
 export async function pauseClock(page: Page): Promise<void> {
   await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
