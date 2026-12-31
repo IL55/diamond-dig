@@ -14,5 +14,6 @@ Follow the player when the cave is larger than the screen.
 
 ## Acceptance criteria
 
+- [x] An arrow points to the open exit while it is off screen
 - [x] The player is always visible
 - [x] Nothing outside the cave is shown when the cave is larger than the screen

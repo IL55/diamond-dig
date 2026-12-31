@@ -48,7 +48,7 @@ function tick(): void {
 function frame(now: number): void {
   for (let ticks = clock.advance(now); ticks > 0; ticks--) tick();
   resize(canvas!);
-  render(ctx!, campaign.game, 0);
+  render(ctx!, campaign, 0);
   updateHud(campaign, sound.muted);
   showScreen(screenContent(flow.mode, campaign));
   requestAnimationFrame(frame);

@@ -12,6 +12,7 @@ export type GameEvent =
   | 'explode'
   | 'magic'
   | 'exitOpen'
+  | 'extraLife'
   | 'won'
   | 'lost';
 export type PlayerStatus = 'playing' | 'exited' | 'dead';
@@ -51,5 +52,6 @@ export interface CampaignState {
   readonly levelNumber: number;
   readonly levelCount: number;
   readonly lives: number;
+  readonly ticksSinceExtraLife: number | undefined;
   readonly score: number;
 }

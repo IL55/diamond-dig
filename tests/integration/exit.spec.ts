@@ -1,29 +1,14 @@
 import { expect, type Page, test } from '@playwright/test';
+import { TICK_MS, cellColour, countPixels, pauseClock } from './helpers/canvas';
 import { startLevel } from './helpers/play';
 
-const TICK_MS = 125;
-const TILE = 32;
-const EXIT = { x: 5, y: 3 };
-const CAVE = { width: 8, height: 5 };
-
-function exitColour(page: Page): Promise<string> {
-  return page.locator('#game').evaluate(
-    (canvas: HTMLCanvasElement, { TILE, EXIT, CAVE }) => {
-      const left = (canvas.clientWidth - CAVE.width * TILE) / 2;
-      const top = (canvas.clientHeight - CAVE.height * TILE) / 2;
-      const x = (left + (EXIT.x + 0.5) * TILE) * devicePixelRatio;
-      const y = (top + (EXIT.y + 0.5) * TILE) * devicePixelRatio;
-      return canvas.getContext('2d')!.getImageData(x, y, 1, 1).data.join();
-    },
-    { TILE, EXIT, CAVE },
-  );
-}
+const LIT_GREEN: [number, number, number] = [46, 204, 113];
 
 async function coloursDuring(page: Page, ticks: number): Promise<Set<string>> {
   const colours = new Set<string>();
   for (let tick = 0; tick < ticks; tick++) {
     await page.clock.runFor(TICK_MS);
-    colours.add(await exitColour(page));
+    colours.add(await cellColour(page, { x: 5, y: 3 }, { width: 8, height: 5 }));
   }
   return colours;
 }
@@ -31,7 +16,7 @@ async function coloursDuring(page: Page, ticks: number): Promise<Set<string>> {
 test('the exit starts blinking when it opens', async ({ page }) => {
   await page.clock.install();
   await startLevel(page, 'test');
-  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
+  await pauseClock(page);
 
   const closed = await coloursDuring(page, 10);
   expect(closed.size).toBe(1);
@@ -43,4 +28,21 @@ test('the exit starts blinking when it opens', async ({ page }) => {
   const open = await coloursDuring(page, 10);
   expect(open.size).toBe(2);
   expect(open).not.toContain([...closed][0]);
+});
+
+test('a blinking arrow points to an open exit that is off screen', async ({ page }) => {
+  await page.setViewportSize({ width: 260, height: 400 });
+  await page.clock.install();
+  await startLevel(page, 'testExtraLife');
+  await pauseClock(page);
+  expect(await countPixels(page, LIT_GREEN)).toBe(0);
+
+  await page.keyboard.press('Shift+ArrowRight');
+  const counts: number[] = [];
+  for (let tick = 0; tick < 10; tick++) {
+    await page.clock.runFor(TICK_MS);
+    counts.push(await countPixels(page, LIT_GREEN));
+  }
+  expect(Math.max(...counts)).toBeGreaterThan(100);
+  expect(counts.slice(1)).toContain(0);
 });

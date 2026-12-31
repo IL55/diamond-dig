@@ -36,6 +36,7 @@ export const SOUNDS: Readonly<Record<GameEvent, readonly (Tone | Noise)[]>> = {
   ],
   magic: [{ type: 'sine', from: 600, to: 1800, length: 0.18, volume: 0.2 }],
   exitOpen: [{ type: 'square', from: 330, to: 1320, start: 0.15, length: 0.35, volume: 0.12 }],
+  extraLife: melody([784, 988, 1175, 1568, 1175, 1568], 0.08),
   won: melody([523, 659, 784, 1047], 0.12),
   lost: melody([392, 330, 262, 196], 0.18),
 };

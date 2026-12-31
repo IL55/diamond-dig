@@ -1,4 +1,4 @@
-import { START_LIVES } from './constants';
+import { EXTRA_LIFE_POINTS, START_LIVES } from './constants';
 import { Game } from './game';
 import { Random } from './random';
 import type { CampaignState, CampaignStatus, Command, Level } from './types';
@@ -9,7 +9,10 @@ export class Campaign implements CampaignState {
   lives = START_LIVES;
   status: CampaignStatus = 'playing';
 
+  ticksSinceExtraLife: number | undefined;
+
   private completedScore = 0;
+  private nextExtraLifeScore = EXTRA_LIFE_POINTS;
   private readonly random: Random;
 
   constructor(
@@ -30,7 +33,9 @@ export class Campaign implements CampaignState {
 
   tick(commands: readonly Command[]): void {
     this.game.tick(commands);
+    if (this.ticksSinceExtraLife !== undefined) this.ticksSinceExtraLife++;
     if (this.status !== 'playing') return;
+    this.awardExtraLives();
     if (this.game.status === 'won') this.status = this.levelNumber < this.levelCount ? 'levelWon' : 'completed';
     if (this.game.status === 'lost') this.loseLife();
   }
@@ -52,10 +57,22 @@ export class Campaign implements CampaignState {
         this.completedScore = 0;
         this.levelNumber = 1;
         this.lives = START_LIVES;
+        this.nextExtraLifeScore = EXTRA_LIFE_POINTS;
         break;
     }
     this.status = 'playing';
+    this.ticksSinceExtraLife = undefined;
     this.game = this.createGame();
+  }
+
+  // The next goal is kept after a lost life. Otherwise players could earn lives by repeating a level.
+  private awardExtraLives(): void {
+    while (this.score >= this.nextExtraLifeScore) {
+      this.lives++;
+      this.nextExtraLifeScore += EXTRA_LIFE_POINTS;
+      this.ticksSinceExtraLife = 0;
+      this.game.events.push('extraLife');
+    }
   }
 
   private loseLife(): void {

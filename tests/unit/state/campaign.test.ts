@@ -1,6 +1,6 @@
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import { Campaign } from '../../../src/state/campaign';
-import { START_LIVES } from '../../../src/state/constants';
+import { EXTRA_LIFE_POINTS, START_LIVES } from '../../../src/state/constants';
 import type { Level } from '../../../src/state/types';
 
 const level = (map: string): Level => ({ map, timeLimitTicks: 100, diamondsNeeded: 1, pointsPerDiamond: 10 });
@@ -63,4 +63,45 @@ test('continuing while playing does nothing', () => {
   const { game } = campaign;
   campaign.continue();
   expect(campaign.game).toBe(game);
+});
+
+describe('extra lives', () => {
+  const halfway = { ...level('1* %'), pointsPerDiamond: EXTRA_LIFE_POINTS / 2 };
+  const rich = { ...level('1*E'), pointsPerDiamond: EXTRA_LIFE_POINTS };
+
+  test('are earned at each points goal', () => {
+    const campaign = new Campaign([rich, rich]);
+    campaign.tick(['right']);
+    expect(campaign).toMatchObject({ lives: START_LIVES + 1, ticksSinceExtraLife: 0 });
+    expect(campaign.game.events).toContain('extraLife');
+    win(campaign);
+    campaign.continue();
+    expect(campaign.ticksSinceExtraLife).toBeUndefined();
+    win(campaign);
+    expect(campaign.lives).toBe(START_LIVES + 2);
+  });
+
+  test('are not earned before the goal', () => {
+    const campaign = new Campaign([halfway]);
+    campaign.tick(['right']);
+    expect(campaign.lives).toBe(START_LIVES);
+  });
+
+  test('cannot be earned twice by repeating a level', () => {
+    const campaign = new Campaign([rich]);
+    campaign.tick(['right']);
+    campaign.giveUp();
+    campaign.continue();
+    campaign.tick(['right']);
+    expect(campaign.lives).toBe(START_LIVES);
+  });
+
+  test('can be earned again in a new game', () => {
+    const campaign = new Campaign([rich]);
+    win(campaign);
+    campaign.continue();
+    expect(campaign.lives).toBe(START_LIVES);
+    campaign.tick(['right']);
+    expect(campaign.lives).toBe(START_LIVES + 1);
+  });
 });

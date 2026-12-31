@@ -6,6 +6,7 @@ import { fireflies } from './fireflies';
 import { first } from './first';
 import { magicWall } from './magicWall';
 import { test } from './test';
+import { testExtraLife } from './testExtraLife';
 
 export const LEVELS = {
   first,
@@ -15,6 +16,7 @@ export const LEVELS = {
   amoeba,
   finale,
   test,
+  testExtraLife,
 } satisfies Record<string, Level>;
 
 export const CAMPAIGN_LEVELS: readonly Level[] = [first, fireflies, butterflies, magicWall, amoeba, finale];

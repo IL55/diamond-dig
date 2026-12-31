@@ -117,6 +117,7 @@ How the game looks and feels is checked by playing it.
 | 2026-12-31 | Sounds are generated in code | Retro style, no files or licences, small single-file build |
 | 2026-12-31 | 3 lives; giving up a level costs one | Lives matter, and a stuck player can still continue |
 | 2026-12-31 | Loose boulders shake for 3 ticks before they move | Without a delay, players had no time to get away |
+| 2026-12-31 | An extra life every 200 points (20 diamonds) | Rewards collecting more than the exit needs |
 
 ## Open questions
 
