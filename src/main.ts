@@ -16,6 +16,7 @@ import { CaveMenu } from './view/screens/caveMenu';
 import { screenContent } from './view/screens/content';
 import { type PlayerCount, ScreenFlow } from './view/screens/flow';
 import { showScreen } from './view/screens/show';
+import { SavedSwitch } from './view/savedSwitch';
 import { showCaveMenu } from './view/screens/showCaveMenu';
 import { Sound } from './view/sound/sound';
 
@@ -46,6 +47,7 @@ const flow = new ScreenFlow({
 });
 const controls = new Controls();
 const sound = new Sound();
+const wholeCave = new SavedSwitch('diamond-dig-whole-cave');
 const clock = new TickClock(1000 / TICKS_PER_SECOND);
 
 const actions = {
@@ -62,6 +64,7 @@ const actions = {
   Digit0: () => flow.quit(),
   Numpad0: () => flow.quit(),
   KeyR: () => flow.giveUp(),
+  KeyV: () => wholeCave.toggle(),
   KeyM: () => sound.toggleMute(),
 };
 listen(controls, actions, () => sound.unlock(), navigateMenu);
@@ -95,7 +98,7 @@ function frame(now: number): void {
   advance(now);
   const { campaign } = flow;
   resize(canvas!);
-  render(ctx!, campaign, clock.progress);
+  render(ctx!, campaign, clock.progress, wholeCave.on);
   updateHud(campaign, sound.muted);
   showScreen(screenContent(flow.mode, campaign, progress.summary));
   showCaveMenu(flow.menu);

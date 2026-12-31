@@ -15,5 +15,5 @@ export function zoomFor(screen: Size): number {
 
 // Whole pixels per cell, because fractions would leave thin gaps between cells.
 export function zoomToFit(screen: Size, cells: Size): number {
-  return Math.floor(Math.min(screen.width / cells.width, screen.height / cells.height)) / TILE;
+  return Math.max(1, Math.floor(Math.min(screen.width / cells.width, screen.height / cells.height))) / TILE;
 }

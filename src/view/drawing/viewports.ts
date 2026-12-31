@@ -10,11 +10,16 @@ export interface Viewport extends Size {
   readonly zoom: number;
 }
 
-export function viewportsFor(screen: Size, game: Pick<GameState, 'width' | 'height' | 'players'>): Viewport[] {
+export function viewportsFor(
+  screen: Size,
+  game: Pick<GameState, 'width' | 'height' | 'players'>,
+  wholeCave = false,
+): Viewport[] {
   const whole = { x: 0, y: 0, ...screen, player: 0, zoom: zoomFor(screen) };
+  const fitting = zoomToFit(screen, game);
+  if (wholeCave) return [{ ...whole, zoom: Math.min(whole.zoom, fitting) }];
   if (game.players.length < 2) return [whole];
 
-  const fitting = zoomToFit(screen, game);
   if (fitting >= 1) return [{ ...whole, zoom: Math.min(whole.zoom, fitting) }];
 
   if (screen.width >= screen.height) {
