@@ -2,6 +2,7 @@ import { updateAmoeba } from './rules/amoeba';
 import { updateEnemy } from './rules/enemy';
 import { updateExplosion } from './rules/explosion';
 import { updateFalling } from './rules/falling';
+import { updateGrowingWall } from './rules/growingWall';
 import { updateMagicWalls } from './rules/magicWall';
 import { movePlayer } from './rules/player';
 import type { Command } from './types';
@@ -45,6 +46,8 @@ export class Game extends World {
       case 'firefly':
       case 'butterfly':
         return updateEnemy(this, x, y, cell);
+      case 'growingWall':
+        return updateGrowingWall(this, x, y);
       case 'explosion':
         return updateExplosion(this, x, y, cell);
     }

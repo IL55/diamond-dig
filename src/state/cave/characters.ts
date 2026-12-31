@@ -9,6 +9,8 @@ export const CELLS: ReadonlyMap<string, Cell> = new Map<string, Cell>([
   ['*', { kind: 'diamond', falling: false, looseTicks: 0 }],
   ['E', { kind: 'exit' }],
   ['m', { kind: 'magicWall' }],
+  ['w', { kind: 'growingWall' }],
+  ['s', { kind: 'slime' }],
   ['a', { kind: 'amoeba' }],
   ['f', { kind: 'firefly', direction: 'left' }],
   ['b', { kind: 'butterfly', direction: 'down' }],

@@ -1,5 +1,6 @@
 import type { Cell, Position } from './cave/cell';
 import type { Direction } from './directions';
+import type { CaveSettings } from './settings';
 
 export type GrabCommand = `grab-${Direction}`;
 export type Command = Direction | GrabCommand | 'none';
@@ -11,6 +12,7 @@ export type GameEvent =
   | 'land'
   | 'explode'
   | 'magic'
+  | 'grow'
   | 'exitOpen'
   | 'extraLife'
   | 'won'
@@ -22,6 +24,7 @@ export interface Level {
   readonly timeLimitTicks: number;
   readonly diamondsNeeded: number;
   readonly pointsPerDiamond: number;
+  readonly settings?: Partial<CaveSettings>;
 }
 
 export interface PlayerState extends Position {

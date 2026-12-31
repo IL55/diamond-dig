@@ -1,7 +1,7 @@
 import type { Direction } from '../directions';
 
 export type Cell =
-  | { readonly kind: 'empty' | 'dirt' | 'wall' | 'steel' | 'exit' | 'magicWall' | 'amoeba' }
+  | { readonly kind: 'empty' | 'dirt' | 'wall' | 'steel' | 'exit' | 'magicWall' | 'growingWall' | 'amoeba' | 'slime' }
   | { readonly kind: 'boulder'; readonly falling: boolean; readonly looseTicks: number }
   | { readonly kind: 'diamond'; readonly falling: boolean; readonly looseTicks: number }
   | { readonly kind: 'player'; readonly player: number }

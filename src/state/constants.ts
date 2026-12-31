@@ -7,4 +7,5 @@ export const PUSH_TICKS = 3;
 export const EXPLOSION_TICKS = 4;
 export const AMOEBA_GROWTH_CHANCE = 1 / 32;
 export const AMOEBA_MAX_CELLS = 200;
+export const SLIME_CHANCE = 1 / 16;
 export const MAGIC_WALL_TICKS = 20 * TICKS_PER_SECOND;

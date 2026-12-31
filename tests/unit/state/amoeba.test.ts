@@ -40,3 +40,11 @@ test('turns into boulders when too large', () => {
 test.each(['f', 'b'])('enemy %s explodes on contact', (enemy) => {
   expect(play(game(['%%%%%1', `%${enemy}a %%`, '%%%%%%']), 'none').events).toEqual(['explode']);
 });
+
+test('a cave can have its own size limit and growth', () => {
+  const small = game(['1%%', '%a%', '%a%', '% %'], { settings: { amoebaMaxCells: 2 } });
+  expect(find(play(small, 'none'), 'boulder')).toHaveLength(2);
+
+  const still = game(room, { settings: { amoebaGrowthChance: 0 } });
+  expect(find(play(still, ...repeat('none', 100)), 'amoeba')).toHaveLength(1);
+});

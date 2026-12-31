@@ -8,6 +8,7 @@ import { magicWall } from './magicWall';
 import { OLD_MINE_LEVELS } from './oldMine';
 import { test } from './test';
 import { testCoop } from './testCoop';
+import { testElements } from './testElements';
 import { testExtraLife } from './testExtraLife';
 
 export const LEVELS = {
@@ -20,6 +21,7 @@ export const LEVELS = {
   ...OLD_MINE_LEVELS,
   test,
   testCoop,
+  testElements,
   testExtraLife,
 } satisfies Record<string, Level>;
 

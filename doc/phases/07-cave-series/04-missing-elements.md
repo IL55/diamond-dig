@@ -14,4 +14,4 @@ Add the rules that caves in the style of the second game need.
 
 ## Acceptance criteria
 
-- [ ] Each element has unit tests and a test level
+- [x] Each element has unit tests and a test level

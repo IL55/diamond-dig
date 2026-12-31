@@ -1,6 +1,7 @@
 import { type Cell, EMPTY, type Position, STEEL } from './cave/cell';
 import { parseCave } from './cave/parse';
 import { Random } from './random';
+import { type CaveSettings, DEFAULT_SETTINGS } from './settings';
 import type { Command, GameEvent, GameState, Level, LevelStatus, PlayerStatus } from './types';
 
 export interface Player {
@@ -17,6 +18,7 @@ export class World implements GameState {
   readonly height: number;
   readonly diamondsNeeded: number;
   readonly pointsPerDiamond: number;
+  readonly settings: CaveSettings;
   readonly players: Player[];
   readonly random: Random;
   ticks = 0;
@@ -41,6 +43,7 @@ export class World implements GameState {
     this.timeLeft = level.timeLimitTicks;
     this.diamondsNeeded = level.diamondsNeeded;
     this.pointsPerDiamond = level.pointsPerDiamond;
+    this.settings = { ...DEFAULT_SETTINGS, ...level.settings };
   }
 
   get exitOpen(): boolean {

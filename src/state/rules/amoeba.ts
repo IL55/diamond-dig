@@ -1,5 +1,4 @@
 import type { Cell, Position } from '../cave/cell';
-import { AMOEBA_GROWTH_CHANCE, AMOEBA_MAX_CELLS } from '../constants';
 import { STEPS } from '../directions';
 import type { World } from '../world';
 
@@ -7,13 +6,14 @@ export function updateAmoeba(world: World): void {
   const amoeba = findAmoeba(world);
   if (amoeba.length === 0) return;
 
-  if (amoeba.length >= AMOEBA_MAX_CELLS) {
+  const { amoebaGrowthChance, amoebaMaxCells } = world.settings;
+  if (amoeba.length >= amoebaMaxCells) {
     replaceAll(world, amoeba, { kind: 'boulder', falling: false, looseTicks: 0 });
   } else if (amoeba.every((cell) => freeNeighbours(world, cell).length === 0)) {
     replaceAll(world, amoeba, { kind: 'diamond', falling: false, looseTicks: 0 });
   } else {
     for (const cell of amoeba) {
-      if (!world.random.chance(AMOEBA_GROWTH_CHANCE)) continue;
+      if (!world.random.chance(amoebaGrowthChance)) continue;
       const target = world.random.pick(freeNeighbours(world, cell));
       if (target) world.set(target.x, target.y, { kind: 'amoeba' });
     }

@@ -7,7 +7,8 @@ import { drawButterfly, drawFirefly } from './cells/enemies';
 import { drawExit, exitLook } from './cells/exit';
 import { drawExplosion } from './cells/explosion';
 import { drawPlayer } from './cells/player';
-import { drawDirt, drawMagicWall, drawSteel, drawWall } from './cells/terrain';
+import { drawSlime } from './cells/slime';
+import { drawDirt, drawGrowingWall, drawMagicWall, drawSteel, drawWall } from './cells/terrain';
 import type { Motion } from './motion';
 
 export interface Scene {
@@ -28,6 +29,10 @@ export function drawCell(ctx: CanvasRenderingContext2D, cell: Cell, { game, time
       return drawSteel(ctx);
     case 'magicWall':
       return drawMagicWall(ctx, game.magicWallActive, time);
+    case 'growingWall':
+      return drawGrowingWall(ctx);
+    case 'slime':
+      return drawSlime(ctx, motion, time);
     case 'exit':
       return drawExit(ctx, exitLook(game));
     case 'boulder':

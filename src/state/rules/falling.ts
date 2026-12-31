@@ -4,6 +4,7 @@ import type { World } from '../world';
 import { explodeEnemy } from './enemy';
 import { explode } from './explosion';
 import { enterMagicWall } from './magicWall';
+import { passThroughSlime } from './slime';
 
 type Falling = CellOf<'boulder' | 'diamond'>;
 
@@ -14,6 +15,8 @@ export function updateFalling(world: World, x: number, y: number, cell: Falling)
     else world.setUpdated(x, y, { ...cell, looseTicks: cell.looseTicks + 1 });
   } else if (cell.falling) {
     hit(world, x, y, cell);
+  } else if (world.cellAt(x, y + 1).kind === 'slime') {
+    passThroughSlime(world, x, y, cell);
   } else if (cell.looseTicks > 0) {
     world.setUpdated(x, y, { ...cell, looseTicks: 0 });
   }

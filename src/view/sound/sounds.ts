@@ -35,6 +35,7 @@ export const SOUNDS: Readonly<Record<GameEvent, readonly (Tone | Noise)[]>> = {
     { type: 'sawtooth', from: 160, to: 30, length: 0.5, volume: 0.25 },
   ],
   magic: [{ type: 'sine', from: 600, to: 1800, length: 0.18, volume: 0.2 }],
+  grow: [{ type: 'triangle', from: 90, to: 130, length: 0.08, volume: 0.25 }],
   exitOpen: [{ type: 'square', from: 330, to: 1320, start: 0.15, length: 0.35, volume: 0.12 }],
   extraLife: melody([784, 988, 1175, 1568, 1175, 1568], 0.08),
   won: melody([523, 659, 784, 1047], 0.12),

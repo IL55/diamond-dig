@@ -94,7 +94,7 @@ The game is published on GitHub Pages. It is also built as a single HTML file th
 
 ## Data and assets
 
-Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. The game state parses level text; it does not load files. Map characters: space empty, `.` dirt, `#` wall, `%` steel wall, `o` boulder, `*` diamond, `E` exit, `m` magic wall, `a` amoeba, `f` firefly, `b` butterfly, `1` and `2` players. With the dev server, any level can be opened by name, for example `?level=fireflies`. Sprites and sounds belong to the view. Sounds are generated in code with Web Audio, so there are no sound files.
+Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. A cave can also have its own amoeba growth and size, magic wall time and slime speed. The game state parses level text; it does not load files. Map characters: space empty, `.` dirt, `#` wall, `%` steel wall, `o` boulder, `*` diamond, `E` exit, `m` magic wall, `w` growing wall, `s` slime, `a` amoeba, `f` firefly, `b` butterfly, `1` and `2` players. With the dev server, any level can be opened by name, for example `?level=fireflies`. Sprites and sounds belong to the view. Sounds are generated in code with Web Audio, so there are no sound files.
 
 ## Testing
 

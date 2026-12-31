@@ -33,3 +33,10 @@ test('nothing comes out after the time has run out', () => {
   play(g, 'left', 'right', ...untilLooseObjectsMove, 'none', 'none');
   expect(rows(g)).toEqual(['% % %%', '% % 1%', '%m% %%', '%*%m%%', '%%% %%', '%%%%%%']);
 });
+
+test('a cave can set how long the wall works', () => {
+  const g = game(cave('o'), { settings: { magicWallTicks: 2 } });
+  play(g, ...untilLooseObjectsMove, 'none', 'none');
+  expect(g.magicWallActive).toBe(true);
+  expect(play(g, 'none').magicWallActive).toBe(false);
+});
