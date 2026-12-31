@@ -123,7 +123,7 @@ How the game looks and feels is checked by playing it.
 | 2026-12-31 | Two players can also share one keyboard, with a split screen in large caves | Useful on its own, and prepares the online mode |
 | 2026-12-31 | Progress is saved in local storage; after game over the player restarts at the same cave | Unlocked caves are never lost |
 | 2026-12-31 | The first cave of every series is open from the start | Players can choose a series, but its caves still open one after another |
-| 2026-12-31 | The view shows about 20 by 12 cells and scrolls with the player | As in the original; on large screens the whole cave was visible, and very small |
+| 2026-12-31 | The view shows about 20 by 12 cells, and scrolls only when the player gets near an edge | As in the original; on large screens the whole cave was visible, and very small |
 
 ## Open questions
 

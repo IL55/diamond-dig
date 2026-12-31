@@ -1,12 +1,16 @@
 import type { Position } from '../../state/cave/cell';
 import type { CampaignState, GameState } from '../../state/types';
-import { cameraOffset } from './camera';
+import { Camera } from './camera';
 import { drawCell } from './cell';
 import { type Screen, drawExitArrow } from './exitArrow';
 import { drawFlood, floodStrength } from './flood';
 import { type Motion, isMoving, motionAt } from './motion';
 import { TILE } from './tile';
 import type { Viewport } from './viewports';
+import type { Size } from './zoom';
+
+// A new game starts with a new camera, already in place.
+const cameras = new WeakMap<GameState, Map<number, Camera>>();
 
 export function drawView(
   ctx: CanvasRenderingContext2D,
@@ -16,8 +20,8 @@ export function drawView(
 ): void {
   const { game, ticksSinceExtraLife } = campaign;
   const player = game.players[viewport.player] ?? { x: 0, y: 0 };
-  const screen = screenAround(viewport, game, motionAt(game, player.x, player.y, progress));
   const timeInTicks = game.ticks + progress;
+  const screen = screenAround(viewport, game, motionAt(game, player.x, player.y, progress), timeInTicks);
 
   const drawAt = (position: Position, draw: () => void) => {
     ctx.save();
@@ -46,16 +50,23 @@ export function drawView(
   drawExitArrow(ctx, game, screen);
 }
 
-function screenAround(viewport: Viewport, game: GameState, centre: Position): Screen {
+function screenAround(viewport: Viewport, game: GameState, player: Position, time: number): Screen {
   const { zoom } = viewport;
-  const width = viewport.width / zoom;
-  const height = viewport.height / zoom;
-  return {
-    left: cameraOffset((centre.x + 0.5) * TILE, width, game.width * TILE, zoom),
-    top: cameraOffset((centre.y + 0.5) * TILE, height, game.height * TILE, zoom),
-    width,
-    height,
-  };
+  const size = { width: viewport.width / zoom, height: viewport.height / zoom };
+  const centre = { x: (player.x + 0.5) * TILE, y: (player.y + 0.5) * TILE };
+  const { x, y } = cameraFor(game, viewport.player, centre, size, time).follow(centre, time);
+  // Whole pixels, because fractions would leave thin gaps between cells.
+  return { left: Math.round(x * zoom) / zoom, top: Math.round(y * zoom) / zoom, ...size };
+}
+
+function cameraFor(game: GameState, player: number, centre: Position, size: Size, time: number): Camera {
+  const ofGame = cameras.get(game) ?? new Map<number, Camera>();
+  cameras.set(game, ofGame);
+  const existing = ofGame.get(player);
+  if (existing?.shows(size)) return existing;
+  const camera = new Camera(centre, size, { width: game.width * TILE, height: game.height * TILE }, time);
+  ofGame.set(player, camera);
+  return camera;
 }
 
 function visibleCells(game: GameState, { left, top, width, height }: Screen): Position[] {
