@@ -19,5 +19,6 @@ Make boulders and diamonds obey gravity.
 
 ## Acceptance criteria
 
+- [x] A resting object waits a moment before it moves, so the player can react
 - [x] Falling, rolling left, rolling right and staying put are tested
 - [x] A resting boulder directly above the player does not fall

@@ -116,6 +116,7 @@ How the game looks and feels is checked by playing it.
 | 2026-12-31 | 8 ticks per second | Starting speed; adjust after playing |
 | 2026-12-31 | Sounds are generated in code | Retro style, no files or licences, small single-file build |
 | 2026-12-31 | 3 lives; giving up a level costs one | Lives matter, and a stuck player can still continue |
+| 2026-12-31 | Loose boulders shake for 3 ticks before they move | Without a delay, players had no time to get away |
 
 ## Open questions
 

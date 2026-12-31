@@ -8,9 +8,9 @@ export function updateAmoeba(world: World): void {
   if (amoeba.length === 0) return;
 
   if (amoeba.length >= AMOEBA_MAX_CELLS) {
-    replaceAll(world, amoeba, { kind: 'boulder', falling: false });
+    replaceAll(world, amoeba, { kind: 'boulder', falling: false, looseTicks: 0 });
   } else if (amoeba.every((cell) => freeNeighbours(world, cell).length === 0)) {
-    replaceAll(world, amoeba, { kind: 'diamond', falling: false });
+    replaceAll(world, amoeba, { kind: 'diamond', falling: false, looseTicks: 0 });
   } else {
     for (const cell of amoeba) {
       if (!world.random.chance(AMOEBA_GROWTH_CHANCE)) continue;

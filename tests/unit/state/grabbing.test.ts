@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Command } from '../../../src/state/types';
-import { game, play, repeat, rows } from './helpers';
+import { game, play, repeat, rows, untilLooseObjectsMove } from './helpers';
 
 test.each([
   ['grab-up', ['. .', '.1.', '...']],
@@ -28,7 +28,7 @@ test.each([' ', '#', '%', 'o', 'E', '2'])('grabbing "%s" does nothing', (char) =
 });
 
 test('digging away the support from the side makes a boulder fall', () => {
-  const g = play(game(['%o%', '1.%', '% %', '%%%']), 'grab-right', 'none');
+  const g = play(game(['%o%', '1.%', '% %', '%%%']), 'grab-right', ...untilLooseObjectsMove, 'none');
   expect(rows(g)).toEqual(['% %', '1 %', '%o%', '%%%']);
   expect(g.status).toBe('playing');
 });

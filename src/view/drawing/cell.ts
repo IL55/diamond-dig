@@ -20,8 +20,10 @@ export function drawCell(ctx: CanvasRenderingContext2D, cell: Cell, state: GameS
     case 'exit':
       return drawExit(ctx, state.exitOpen);
     case 'boulder':
+      shake(ctx, cell.looseTicks);
       return drawBoulder(ctx);
     case 'diamond':
+      shake(ctx, cell.looseTicks);
       return drawDiamond(ctx);
     case 'player':
       return drawPlayer(ctx, cell.player);
@@ -34,4 +36,8 @@ export function drawCell(ctx: CanvasRenderingContext2D, cell: Cell, state: GameS
     case 'explosion':
       return drawExplosion(ctx, cell.ticksLeft);
   }
+}
+
+function shake(ctx: CanvasRenderingContext2D, looseTicks: number): void {
+  if (looseTicks > 0) ctx.translate(looseTicks % 2 === 0 ? -2 : 2, 0);
 }

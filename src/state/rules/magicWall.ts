@@ -7,7 +7,7 @@ export function enterMagicWall(world: World, x: number, y: number, object: CellO
   world.events.push('magic');
   world.clear(x, y);
   if (world.magicWallActive && world.cellAt(x, y + 2).kind === 'empty') {
-    world.setUpdated(x, y + 2, { kind: object.kind === 'boulder' ? 'diamond' : 'boulder', falling: true });
+    world.setUpdated(x, y + 2, { kind: object.kind === 'boulder' ? 'diamond' : 'boulder', falling: true, looseTicks: 0 });
   }
 }
 

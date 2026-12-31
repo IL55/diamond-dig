@@ -2,6 +2,8 @@ import { describe, expect, test } from 'vitest';
 import { EXPLOSION_TICKS } from '../../../src/state/constants';
 import { find, game, play, repeat, rows } from './helpers';
 
+const FALLING_BOULDER = { kind: 'boulder', falling: true, looseTicks: 0 } as const;
+
 describe.each([
   ['firefly', 'f'],
   ['butterfly', 'b'],
@@ -40,7 +42,9 @@ describe.each([
   });
 
   test('explodes when an object falls on it', () => {
-    const g = play(game(['%%o%%%', '%   %%', `%%${char}%%%`, '%...%%', '%%%%%1']), 'none', 'none');
+    const g = game(['%%%%%%', '%% %%%', `%%${char}%%%`, '%...%%', '%%%%%1']);
+    g.set(2, 1, FALLING_BOULDER);
+    play(g, 'none');
     expect(g.events).toContain('explode');
     expect(find(g, kind)).toEqual([]);
     expect(g.status).toBe('playing');
@@ -48,12 +52,16 @@ describe.each([
 });
 
 test('a firefly explosion leaves nothing', () => {
-  const g = play(game(['%%o%%%', '%   %%', '%%f%%%', '%...%%', '%%%%%1']), 'none', 'none', ...repeat('none', EXPLOSION_TICKS));
-  expect(rows(g)).toEqual(['%% %%%', '%   %%', '%% %%%', '%   %%', '%%%%%1']);
+  const g = game(['%%%%%%', '%% %%%', '%%f%%%', '%...%%', '%%%%%1']);
+  g.set(2, 1, FALLING_BOULDER);
+  play(g, 'none', ...repeat('none', EXPLOSION_TICKS));
+  expect(rows(g)).toEqual(['%%%%%%', '%% %%%', '%% %%%', '%   %%', '%%%%%1']);
 });
 
 test('a butterfly explosion leaves diamonds that can be collected', () => {
-  const g = play(game(['%%o%%%', '%   %%', '%%b%%%', '%...1%', '%%%%%%']), 'none', 'none', ...repeat('none', EXPLOSION_TICKS));
+  const g = game(['%%%%%%', '%% %%%', '%%b%%%', '%...1%', '%%%%%%']);
+  g.set(2, 1, FALLING_BOULDER);
+  play(g, 'none', ...repeat('none', EXPLOSION_TICKS));
   expect(rows(g).slice(2)).toEqual(['%%*%%%', '%***1%', '%%%%%%']);
   expect(play(g, 'left').diamondsCollected).toBe(1);
 });

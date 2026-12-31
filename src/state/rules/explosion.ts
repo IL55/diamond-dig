@@ -24,5 +24,5 @@ export function updateExplosion(world: World, x: number, y: number, cell: CellOf
 }
 
 function remains(leaves: ExplosionLeaves): Cell {
-  return leaves === 'diamond' ? { kind: 'diamond', falling: false } : EMPTY;
+  return leaves === 'diamond' ? { kind: 'diamond', falling: false, looseTicks: 0 } : EMPTY;
 }

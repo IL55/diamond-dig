@@ -1,5 +1,6 @@
 import type { Cell, Position } from '../../../src/state/cave/cell';
 import { formatCave } from '../../../src/state/cave/format';
+import { FALL_DELAY_TICKS } from '../../../src/state/constants';
 import { Game } from '../../../src/state/game';
 import type { Command, Level } from '../../../src/state/types';
 
@@ -29,3 +30,5 @@ export function find(g: Game, kind: Cell['kind']): Position[] {
   }
   return found;
 }
+
+export const untilLooseObjectsMove = repeat('none', FALL_DELAY_TICKS);

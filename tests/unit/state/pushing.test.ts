@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { PUSH_TICKS } from '../../../src/state/constants';
-import { game, play, repeat, rows } from './helpers';
+import { game, play, repeat, rows, untilLooseObjectsMove } from './helpers';
 
 describe('pushing', () => {
   test('a boulder moves after enough ticks of pushing', () => {
@@ -29,7 +29,7 @@ describe('pushing', () => {
 
   test('cannot push a falling boulder', () => {
     const g = game(['%o %', '1  %', '%  %', '%  %', '%  %']);
-    play(g, 'none'); // The boulder is now beside the player and falling.
+    play(g, ...untilLooseObjectsMove, 'none'); // The boulder is now beside the player and falling.
     expect(g.cellAt(1, 1)).toMatchObject({ kind: 'boulder', falling: true });
     play(g, 'right');
     expect(g.players[0]).toMatchObject({ x: 0, y: 1 });
