@@ -1,13 +1,18 @@
-import type { Controls } from './controls';
+interface KeyReceiver {
+  press(code: string): boolean;
+  release(code: string): void;
+  releaseAll(): void;
+}
 
 export function listen(
-  controls: Controls,
+  controls: KeyReceiver,
   actions: Readonly<Record<string, () => void>>,
   onAnyKey: () => void,
   navigate: (code: string) => boolean,
 ): void {
   window.addEventListener('keydown', (event) => {
     onAnyKey();
+    if (isTypingIn(event.target) && event.code !== 'Escape') return;
     // Leave browser shortcuts alone. Browsers may also not report keys released during one.
     if (event.ctrlKey || event.metaKey || event.altKey) {
       controls.releaseAll();
@@ -23,4 +28,8 @@ export function listen(
   });
   window.addEventListener('keyup', (event) => controls.release(event.code));
   window.addEventListener('blur', () => controls.releaseAll());
+}
+
+function isTypingIn(target: EventTarget | null): boolean {
+  return target instanceof HTMLTextAreaElement || target instanceof HTMLButtonElement;
 }

@@ -14,5 +14,5 @@ Let players connect without help.
 
 ## Acceptance criteria
 
-- [ ] Clear message when a direct connection is not possible
-- [ ] Both players can start again with new codes
+- [x] Clear message when a direct connection is not possible
+- [x] Both players can start again with new codes

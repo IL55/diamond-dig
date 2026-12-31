@@ -1,8 +1,11 @@
+import type { GuestAction } from './net/messages';
+import { Online } from './online/online';
 import { Campaign } from './state/campaign';
 import { TICKS_PER_SECOND } from './state/constants';
 import { LEVELS, type LevelName, isLevelName } from './state/levels';
 import { CO_OP_LEVELS } from './state/levels/coop';
 import { SERIES } from './state/series';
+import type { Command } from './state/types';
 import { TickClock } from './view/clock';
 import { resize } from './view/drawing/canvas';
 import { render } from './view/drawing/render';
@@ -13,7 +16,8 @@ import { listen } from './view/input/listen';
 import { PlayerProgress } from './view/progress/player';
 import { loadProgress, saveProgress } from './view/progress/storage';
 import { CaveMenu } from './view/screens/caveMenu';
-import { screenContent } from './view/screens/content';
+import { ConnectScreen } from './view/screens/connectScreen';
+import { type ScreenContent, connectionContent, screenContent } from './view/screens/content';
 import { type PlayerCount, ScreenFlow } from './view/screens/flow';
 import { showScreen } from './view/screens/show';
 import { SavedSwitch } from './view/savedSwitch';
@@ -50,27 +54,65 @@ const sound = new Sound();
 const wholeCave = new SavedSwitch('diamond-dig-whole-cave');
 const clock = new TickClock(1000 / TICKS_PER_SECOND);
 
+const online = new Online(flow);
+const connectScreen = new ConnectScreen((role, channel) => online.start(role, channel));
+
+const offline = (action: () => void) => () => {
+  if (!online.active && !connectScreen.isOpen) action();
+};
+
 const actions = {
-  Digit1: () => flow.start(1),
-  Digit2: () => flow.start(2),
-  Numpad1: () => flow.start(1),
-  Numpad2: () => flow.start(2),
-  Space: () => flow.confirm(),
-  KeyP: () => flow.escape(),
-  Escape: () => flow.escape(),
-  KeyC: () => flow.chooseCave(),
-  KeyE: () => flow.askToErase(),
-  KeyY: () => flow.confirmErase(),
-  Digit0: () => flow.quit(),
-  Numpad0: () => flow.quit(),
-  KeyR: () => flow.giveUp(),
+  Digit1: offline(() => flow.start(1)),
+  Digit2: offline(() => flow.start(2)),
+  Numpad1: offline(() => flow.start(1)),
+  Numpad2: offline(() => flow.start(2)),
+  KeyO: offline(() => flow.mode === 'title' && connectScreen.open()),
+  KeyC: offline(() => flow.chooseCave()),
+  KeyE: offline(() => flow.askToErase()),
+  KeyY: offline(() => flow.confirmErase()),
+  Space: () => perform('confirm'),
+  KeyP: () => perform('escape'),
+  Escape: () => perform('escape'),
+  KeyR: () => perform('giveUp'),
+  Digit0: quit,
+  Numpad0: quit,
   KeyV: () => wholeCave.toggle(),
   KeyM: () => sound.toggleMute(),
 };
-listen(controls, actions, () => sound.unlock(), navigateMenu);
+const receiver = {
+  press: (code: string) => (online.guest ?? controls).press(code),
+  release: (code: string) => (online.guest ?? controls).release(code),
+  releaseAll: () => (online.guest ?? controls).releaseAll(),
+};
+listen(receiver, actions, () => sound.unlock(), navigateMenu);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) flow.pause();
+  if (document.hidden && !connectScreen.isOpen) perform('pause');
 });
+
+function perform(action: GuestAction): void {
+  if (connectScreen.isOpen) {
+    if (action === 'escape') connectScreen.back();
+  } else if (online.status === 'lost') {
+    if (action === 'confirm') connectScreen.open();
+  } else if (online.guest) {
+    online.guest.act(action);
+  } else {
+    flow[action]();
+    if (online.host && flow.mode === 'title') online.leave();
+    online.host?.publish();
+  }
+}
+
+function quit(): void {
+  if (connectScreen.isOpen) return;
+  const { guest, status } = online;
+  const guestMayLeave = guest && (guest.mode === 'paused' || guest.campaign?.status !== 'playing');
+  if (guestMayLeave || (status && status !== 'open')) online.leave();
+  else if (!guest) {
+    flow.quit();
+    if (online.host && flow.mode === 'title') online.leave();
+  }
+}
 
 function navigateMenu(code: string): boolean {
   const direction = SINGLE_PLAYER_KEYS.directions[code];
@@ -80,27 +122,46 @@ function navigateMenu(code: string): boolean {
 }
 
 function advance(now: number): void {
+  online.host?.checkConnection();
   const { campaign } = flow;
   const playerCount = campaign.game.players.length;
   if (flow.mode !== 'playing') {
     clock.skip(now);
     // Without this, a key tapped during a pause would move a player afterwards.
-    controls.next(playerCount);
+    nextCommands(playerCount);
     return;
   }
   for (let ticks = clock.advance(now); ticks > 0; ticks--) {
-    campaign.tick(controls.next(playerCount));
+    campaign.tick(nextCommands(playerCount));
     sound.play(campaign.game.events);
+    online.host?.publish();
   }
 }
 
+function nextCommands(playerCount: number): Command[] {
+  return online.host ? [...controls.next(1), online.host.nextGuestCommand()] : controls.next(playerCount);
+}
+
+function content(): ScreenContent | undefined {
+  if (connectScreen.isOpen) return undefined;
+  const { guest, status } = online;
+  const problem = status && connectionContent(status, !guest || guest.campaign !== undefined);
+  if (problem) return problem;
+  if (guest?.campaign) return screenContent(guest.mode, guest.campaign);
+  return screenContent(flow.mode, flow.campaign, progress.summary);
+}
+
 function frame(now: number): void {
-  advance(now);
-  const { campaign } = flow;
+  const { guest, host } = online;
+  if (guest) sound.play(guest.advance(now));
+  else advance(now);
+
+  const campaign = guest?.campaign ?? flow.campaign;
+  const onlyPlayer = guest ? 1 : host ? 0 : undefined;
   resize(canvas!);
-  render(ctx!, campaign, clock.progress, wholeCave.on);
+  render(ctx!, campaign, guest ? guest.progress(now) : clock.progress, { wholeCave: wholeCave.on, onlyPlayer });
   updateHud(campaign, sound.muted);
-  showScreen(screenContent(flow.mode, campaign, progress.summary));
+  showScreen(content());
   showCaveMenu(flow.menu);
   requestAnimationFrame(frame);
 }

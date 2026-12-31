@@ -1,3 +1,4 @@
+import type { ConnectionStatus } from '../../net/connection';
 import type { CampaignState } from '../../state/types';
 import type { ScreenFlow } from './flow';
 
@@ -36,8 +37,26 @@ export function screenContent(
   }
 }
 
+export function connectionContent(status: ConnectionStatus, started: boolean): ScreenContent | undefined {
+  if (status === 'lost') {
+    return {
+      title: 'Connection lost',
+      message: 'Your friend left, or the connection broke.\nPress Space to connect again with new codes, or 0 for the main menu.\nIf the player who sent the invite does so again, the game continues where it stopped.',
+      showControls: false,
+    };
+  }
+  if (status === 'silent') {
+    return {
+      title: 'Waiting for your friend',
+      message: 'The connection is not responding at the moment.\nPress 0 to stop waiting and go to the main menu.',
+      showControls: false,
+    };
+  }
+  return started ? undefined : { title: 'Connected', message: 'Waiting for the game to start...', showControls: false };
+}
+
 function titleMessage(progressSummary: string): string {
-  const start = 'Press 1 for one player or 2 for two players.\nPress C to choose a cave.';
+  const start = 'Press 1 for one player or 2 for two players.\nPress O to play online with a friend.\nPress C to choose a cave.';
   return progressSummary ? `${progressSummary}\n${start}\nPress E to erase progress.` : start;
 }
 

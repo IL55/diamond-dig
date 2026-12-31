@@ -89,7 +89,7 @@ export class ScreenFlow {
     this.mode = 'playing';
   }
 
-  private showTitle(): void {
+  showTitle(): void {
     this.mode = 'title';
     this.menu = undefined;
     this.campaign = this.actions.createCampaign(1);
