@@ -1,13 +1,13 @@
 import type { GameEvent } from '../../state/types';
-import { readMuted, saveMuted } from './muted';
+import { SavedSwitch } from '../savedSwitch';
 import { playSound } from './play';
 
 export class Sound {
   private audio: AudioContext | undefined;
-  private isMuted = readMuted();
+  private readonly mute = new SavedSwitch('diamond-dig-muted');
 
   get muted(): boolean {
-    return this.isMuted;
+    return this.mute.on;
   }
 
   // Browsers block sound until a key is pressed.
@@ -17,12 +17,11 @@ export class Sound {
   }
 
   toggleMute(): void {
-    this.isMuted = !this.isMuted;
-    saveMuted(this.isMuted);
+    this.mute.toggle();
   }
 
   play(events: readonly GameEvent[]): void {
-    if (this.isMuted || !this.audio) return;
+    if (this.muted || !this.audio) return;
     for (const event of new Set(events)) playSound(this.audio, event);
   }
 }

@@ -28,3 +28,20 @@ test('a wide screen is split side by side, a tall one from top to bottom', () =>
   expect(top).toMatchObject({ y: 0, height: 400, player: 0 });
   expect(bottom).toMatchObject({ y: 406, height: 400, player: 1 });
 });
+
+test.each([1, 2])('the whole cave fits in one picture for %i players, even on a small screen', (count) => {
+  const screen = { width: 640, height: 400 };
+  const cave = { width: 40, height: 22, players: Array(count).fill(player) };
+  const [view, ...others] = viewportsFor(screen, cave, true);
+  expect(others).toEqual([]);
+  const tile = view!.zoom * 32;
+  expect(Number.isInteger(tile)).toBe(true);
+  expect(tile * cave.width).toBeLessThanOrEqual(screen.width);
+  expect(tile * cave.height).toBeLessThanOrEqual(screen.height);
+});
+
+test('showing the whole of a small cave does not enlarge it further', () => {
+  const screen = { width: 1300, height: 720 };
+  const smallCave = { width: 8, height: 5, players: [player] };
+  expect(viewportsFor(screen, smallCave, true)).toEqual(viewportsFor(screen, smallCave));
+});
