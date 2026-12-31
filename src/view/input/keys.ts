@@ -22,3 +22,7 @@ export const SINGLE_PLAYER_KEYS: KeySet = {
 
 // The first player starts on the left of the cave, and WASD is on the left of the keyboard.
 export const TWO_PLAYER_KEYS: readonly KeySet[] = [WASD, ARROWS];
+
+export function isKeyOf({ directions, grab }: KeySet, code: string): boolean {
+  return Object.hasOwn(directions, code) || grab.includes(code);
+}

@@ -1,15 +1,15 @@
 import type { CampaignState } from '../../state/types';
 import { drawView } from './view';
-import { viewportsFor } from './viewports';
+import { type ViewOptions, viewportsFor } from './viewports';
 
 export function render(
   ctx: CanvasRenderingContext2D,
   campaign: CampaignState,
   progress: number,
-  wholeCave: boolean,
+  options: ViewOptions,
 ): void {
   const screen = { width: ctx.canvas.clientWidth, height: ctx.canvas.clientHeight };
-  const viewports = viewportsFor(screen, campaign.game, wholeCave);
+  const viewports = viewportsFor(screen, campaign.game, options);
 
   ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
   ctx.fillStyle = viewports.length > 1 ? '#eee' : '#000';

@@ -14,5 +14,5 @@ Play one cave from two browsers.
 
 ## Acceptance criteria
 
-- [ ] Both players see the same cave
-- [ ] The guest never runs the game rules
+- [x] Both players see the same cave
+- [x] The guest never runs the game rules

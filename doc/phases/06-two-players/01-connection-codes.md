@@ -20,5 +20,5 @@ Connect two browsers using copied codes.
 
 ## Acceptance criteria
 
-- [ ] Two browsers connect using only the two codes
-- [ ] A damaged or incomplete code gives a clear error
+- [x] Two browsers connect using only the two codes
+- [x] A damaged or incomplete code gives a clear error

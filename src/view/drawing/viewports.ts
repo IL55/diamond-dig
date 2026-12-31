@@ -10,15 +10,21 @@ export interface Viewport extends Size {
   readonly zoom: number;
 }
 
+export interface ViewOptions {
+  readonly wholeCave?: boolean;
+  /** Set when each player has their own screen. */
+  readonly onlyPlayer?: number | undefined;
+}
+
 export function viewportsFor(
   screen: Size,
   game: Pick<GameState, 'width' | 'height' | 'players'>,
-  wholeCave = false,
+  { wholeCave = false, onlyPlayer }: ViewOptions = {},
 ): Viewport[] {
-  const whole = { x: 0, y: 0, ...screen, player: 0, zoom: zoomFor(screen) };
+  const whole = { x: 0, y: 0, ...screen, player: onlyPlayer ?? 0, zoom: zoomFor(screen) };
   const fitting = zoomToFit(screen, game);
   if (wholeCave) return [{ ...whole, zoom: Math.min(whole.zoom, fitting) }];
-  if (game.players.length < 2) return [whole];
+  if (game.players.length < 2 || onlyPlayer !== undefined) return [whole];
 
   if (fitting >= 1) return [{ ...whole, zoom: Math.min(whole.zoom, fitting) }];
 

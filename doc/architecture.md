@@ -25,6 +25,8 @@ src/
     rules/         one file per rule or enemy
     series/        order of caves, and which are unlocked
     levels/        one file per level, two-player caves in coop/
+  net/             connection between two browsers
+  online/          host and guest of an online game
   view/            view
     drawing/       canvas, camera, cells
     input/         keyboard
@@ -84,7 +86,11 @@ Drawing may run more often than ticks, so animation can be smooth without affect
 
 Both players cooperate in the same cave, with a shared score and diamond goal. The level is won when both reach the exit, and lost if either dies.
 
-One browser is the host and runs the game state. The guest sends commands and draws the updates it receives. A small connection module, `src/net/`, carries these messages; the game state does not know about it.
+One browser is the host and runs the game state. The guest sends key presses and draws the state it receives after every tick, about 3 KB each. `src/net/` connects the browsers and carries these messages, and `src/online/` ties them to the screens; the game state does not know about either.
+
+Codes hold only the parts of the WebRTC description that differ, with a version number and a checksum. Raise the version in `src/net/codes.ts` whenever codes or messages change.
+
+The game pauses when the other side has not answered for 3 seconds. After 30 seconds, or when a browser is closed, the connection is lost. The host keeps the game, so it can continue with new codes.
 
 Several public STUN services are listed, without relying on Google's, because some may be blocked. There is no relay server, so some networks may not be able to connect.
 
@@ -127,4 +133,4 @@ How the game looks and feels is checked by playing it.
 
 ## Open questions
 
-- Can the two real locations connect directly? Both use home internet. See the connection test in phase 01.
+- None at the moment.

@@ -14,4 +14,4 @@ Handle an unreliable connection.
 
 ## Acceptance criteria
 
-- [ ] Closing either browser never leaves the other stuck
+- [x] Closing either browser never leaves the other stuck

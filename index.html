@@ -17,7 +17,7 @@
     </header>
     <main>
       <canvas id="game"></canvas>
-      <section id="screen" role="status" hidden>
+      <section id="screen" class="panel" role="status" hidden>
         <h1 id="screen-title"></h1>
         <p id="screen-message"></p>
         <div id="caves" hidden></div>
@@ -31,6 +31,33 @@
           <tr><th>Whole cave or close-up</th><td colspan="3">V</td></tr>
           <tr><th>Sound on or off</th><td colspan="3">M</td></tr>
         </table>
+      </section>
+      <section id="connect" class="panel" hidden>
+        <h1>Play online</h1>
+        <div id="connect-choose">
+          <p>You connect directly to each other by swapping two codes, for example in a chat.</p>
+          <p>The codes contain your internet address, so send them only to your friend. Turn off any VPN first.</p>
+          <button id="connect-as-host">Invite a friend</button>
+          <button id="connect-as-guest">I have an invite code</button>
+        </div>
+        <div id="connect-host">
+          <label for="host-code">1. Send this invite code to your friend:</label>
+          <textarea id="host-code" readonly></textarea>
+          <button id="host-copy">Copy</button>
+          <label for="host-input">2. Paste the reply code from your friend:</label>
+          <textarea id="host-input"></textarea>
+          <button id="connect-accept">Connect</button>
+        </div>
+        <div id="connect-guest">
+          <label for="guest-input">1. Paste the invite code from your friend:</label>
+          <textarea id="guest-input"></textarea>
+          <button id="connect-reply">Create reply code</button>
+          <label for="guest-code">2. Send this reply code back within 5 minutes:</label>
+          <textarea id="guest-code" readonly></textarea>
+          <button id="guest-copy">Copy</button>
+        </div>
+        <p id="connect-status" role="status"></p>
+        <button id="connect-back">Back</button>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
