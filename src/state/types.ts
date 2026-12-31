@@ -1,0 +1,62 @@
+import type { Cell, Position } from './cave/cell';
+import type { Direction } from './directions';
+import type { CaveSettings } from './settings';
+
+export type GrabCommand = `grab-${Direction}`;
+export type Command = Direction | GrabCommand | 'none';
+export type LevelStatus = 'playing' | 'won' | 'lost';
+export type GameEvent =
+  | 'dig'
+  | 'collect'
+  | 'push'
+  | 'land'
+  | 'explode'
+  | 'magic'
+  | 'grow'
+  | 'exitOpen'
+  | 'extraLife'
+  | 'won'
+  | 'lost';
+export type PlayerStatus = 'playing' | 'exited' | 'dead';
+
+export interface Level {
+  readonly map: string;
+  readonly timeLimitTicks: number;
+  readonly diamondsNeeded: number;
+  readonly pointsPerDiamond: number;
+  readonly settings?: Partial<CaveSettings>;
+}
+
+export interface PlayerState extends Position {
+  readonly status: PlayerStatus;
+}
+
+export interface GameState {
+  readonly width: number;
+  readonly height: number;
+  readonly ticks: number;
+  readonly timeLeft: number;
+  readonly score: number;
+  readonly diamondsCollected: number;
+  readonly diamondsNeeded: number;
+  readonly exitOpen: boolean;
+  readonly magicWallActive: boolean;
+  readonly status: LevelStatus;
+  readonly players: readonly PlayerState[];
+  readonly events: readonly GameEvent[];
+  cellAt(x: number, y: number): Cell;
+  movedFrom(x: number, y: number): Position | undefined;
+}
+
+export type CampaignStatus = 'playing' | 'levelWon' | 'lifeLost' | 'gameOver' | 'completed';
+
+export interface CampaignState {
+  readonly game: GameState;
+  readonly status: CampaignStatus;
+  readonly levelNumber: number;
+  readonly levelCount: number;
+  readonly lives: number;
+  readonly ticksSinceExtraLife: number | undefined;
+  readonly ticksSinceDeath: number | undefined;
+  readonly score: number;
+}

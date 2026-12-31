@@ -1,0 +1,10 @@
+{
+  // Enforces the layer boundary: no browser types, and no imports from outside this folder.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": [],
+    "rootDir": "."
+  },
+  "include": ["."]
+}

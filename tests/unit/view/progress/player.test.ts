@@ -1,0 +1,45 @@
+import { expect, test } from 'vitest';
+import { type Progress, NO_PROGRESS } from '../../../../src/state/series/progress';
+import type { Cave } from '../../../../src/state/series/types';
+import { PlayerProgress } from '../../../../src/view/progress/player';
+
+const cave = (id: string): Cave => ({
+  id,
+  level: { map: '1E', timeLimitTicks: 100, diamondsNeeded: 0, pointsPerDiamond: 10 },
+});
+const series = [
+  { name: 'One', caves: [cave('a'), cave('b')] },
+  { name: 'Two', caves: [cave('c'), cave('d'), cave('e')] },
+];
+
+function setup(saved: Progress = NO_PROGRESS) {
+  const saves: Progress[] = [];
+  return { saves, progress: new PlayerProgress(series, { load: () => saved, save: (value) => saves.push(value) }) };
+}
+
+test('finishing a series leads to the first cave of the next one', () => {
+  const { progress, saves } = setup({ bestScores: { a: 0 } });
+  const campaign = progress.createCampaign(1);
+  expect([campaign.levelNumber, campaign.levelCount]).toEqual([2, 2]);
+
+  campaign.tick(['right']);
+  expect(campaign.status).toBe('completed');
+  expect(Object.keys(saves.at(-1)!.bestScores)).toEqual(['a', 'b']);
+  expect(progress.summary).toBe('Continue with cave 1 of 3: Two.');
+
+  const next = progress.createCampaign(1);
+  expect([next.levelNumber, next.levelCount]).toEqual([1, 3]);
+});
+
+test('starts from the first series again when every cave is completed', () => {
+  const { progress } = setup({ bestScores: { a: 0, b: 0, c: 0, d: 0, e: 0 } });
+  expect(progress.summary).toBe('You have completed every cave.');
+  const campaign = progress.createCampaign(1);
+  expect([campaign.levelNumber, campaign.levelCount]).toEqual([1, 2]);
+});
+
+test('can start at a chosen cave', () => {
+  const { progress } = setup({ bestScores: { a: 0, b: 0, c: 0 } });
+  const campaign = progress.createCampaign(1, 'b');
+  expect([campaign.levelNumber, campaign.levelCount]).toEqual([2, 2]);
+});

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diamond Dig</title>
+    <link rel="stylesheet" href="/src/view/style.css" />
+  </head>
+  <body>
+    <header>
+      <span>Level <b id="level"></b></span>
+      <span>Lives <b id="lives"></b></span>
+      <span>Diamonds <b id="diamonds"></b></span>
+      <span>Score <b id="score"></b></span>
+      <span>Time <b id="time"></b></span>
+      <span>Sound <b id="sound"></b></span>
+    </header>
+    <main>
+      <canvas id="game"></canvas>
+      <section id="screen" role="status" hidden>
+        <h1 id="screen-title"></h1>
+        <p id="screen-message"></p>
+        <div id="caves" hidden></div>
+        <table id="controls">
+          <tr><th></th><th>One player</th><th class="yellow">Yellow</th><th class="blue">Blue</th></tr>
+          <tr><th>Move and dig</th><td>Arrows, WASD</td><td>WASD</td><td>Arrows</td></tr>
+          <tr><th>Grab without moving</th><td>Shift + move</td><td>Left Shift + move</td><td>Right Shift + move</td></tr>
+          <tr><th>Pause</th><td colspan="3">P or Esc</td></tr>
+          <tr><th>Give up, costs a life</th><td colspan="3">R</td></tr>
+          <tr><th>Sound on or off</th><td colspan="3">M</td></tr>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

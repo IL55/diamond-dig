@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/test-results
+/playwright-report
 
 # next.js
 /.next/
@@ -19,6 +21,7 @@
 
 # production
 /build
+/dist
 
 # misc
 .DS_Store
@@ -46,3 +49,6 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# editor
+.idea/

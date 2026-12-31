@@ -1,0 +1,19 @@
+import { expect, test } from 'vitest';
+import { NO_PROGRESS } from '../../../../src/state/series/progress';
+import { parseProgress } from '../../../../src/view/progress/storage';
+
+test('reads saved scores', () => {
+  expect(parseProgress('{"version":1,"bestScores":{"first":120}}')).toEqual({ bestScores: { first: 120 } });
+});
+
+test.each([null, '', '[]', '5', 'null', '{}', '{"version":99,"bestScores":{"first":1}}', '{"version":1,"bestScores":[1]}'])(
+  'treats %j as no progress',
+  (text) => {
+    expect(parseProgress(text)).toEqual(NO_PROGRESS);
+  },
+);
+
+test('drops damaged scores and keeps the others', () => {
+  const text = '{"version":1,"bestScores":{"first":120,"fireflies":"lots","amoeba":-5}}';
+  expect(parseProgress(text)).toEqual({ bestScores: { first: 120 } });
+});

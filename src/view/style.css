@@ -1,0 +1,130 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #111;
+  color: #eee;
+  font: 18px ui-monospace, monospace;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  padding: 0.5rem 1rem;
+}
+
+main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+#screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 95%;
+  max-height: 95%;
+  overflow: auto;
+  padding: 1rem 1.5rem;
+  background: #000e;
+  border: 2px solid #ffd23f;
+  border-radius: 8px;
+  text-align: center;
+}
+
+#screen-message {
+  white-space: pre-line;
+}
+
+h1 {
+  margin: 0;
+  color: #ffd23f;
+}
+
+#caves {
+  text-align: left;
+}
+
+#caves h2 {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+#caves ol {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 4rem));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#caves li {
+  padding: 0.3rem 0;
+  border: 2px solid #777;
+  border-radius: 4px;
+  text-align: center;
+}
+
+#caves small {
+  display: block;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  #caves small {
+    font-size: 9px;
+  }
+}
+
+#caves .completed {
+  border-color: #4caf50;
+}
+
+#caves .locked {
+  border-style: dashed;
+  border-color: #555;
+  color: #999;
+}
+
+#caves [aria-current] {
+  border-color: #ffd23f;
+  background: #ffd23f;
+  color: #111;
+}
+
+#controls {
+  font-size: 14px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+#controls th,
+#controls td {
+  padding: 0.15rem 0.75rem;
+}
+
+#controls .yellow {
+  color: #ffd23f;
+}
+
+#controls .blue {
+  color: #4fc3f7;
+}
+
+[hidden] {
+  display: none !important;
+}

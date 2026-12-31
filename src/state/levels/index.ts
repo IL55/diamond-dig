@@ -1,0 +1,34 @@
+import type { Level } from '../types';
+import { amoeba } from './amoeba';
+import { butterflies } from './butterflies';
+import { finale } from './finale';
+import { fireflies } from './fireflies';
+import { first } from './first';
+import { magicWall } from './magicWall';
+import { OLD_MINE_LEVELS } from './oldMine';
+import { SLIME_WORKS_LEVELS } from './slimeWorks';
+import { test } from './test';
+import { testCoop } from './testCoop';
+import { testElements } from './testElements';
+import { testExtraLife } from './testExtraLife';
+
+export const LEVELS = {
+  first,
+  fireflies,
+  butterflies,
+  magicWall,
+  amoeba,
+  finale,
+  ...OLD_MINE_LEVELS,
+  ...SLIME_WORKS_LEVELS,
+  test,
+  testCoop,
+  testElements,
+  testExtraLife,
+} satisfies Record<string, Level>;
+
+export type LevelName = keyof typeof LEVELS;
+
+export function isLevelName(name: string): name is LevelName {
+  return Object.hasOwn(LEVELS, name);
+}

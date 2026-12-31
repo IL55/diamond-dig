@@ -1,0 +1,128 @@
+# Architecture
+
+## Overview
+
+Diamond Dig is a game about digging for diamonds under falling boulders. It runs in the browser and is played with the keyboard. There is no server: the game is a set of static files.
+
+## Tech stack
+
+- **TypeScript** for both layers
+- **Canvas 2D** for drawing, with no game engine: the game is a simple tile grid
+- **Vite** for the dev server and build
+- **Vitest** for tests
+
+Code layout, with small files that each do one thing:
+
+```
+src/
+  main.ts          connects the two layers
+  state/           game state
+    game.ts        order in which rules run in each tick
+    campaign.ts    level order, lives and total score
+    world.ts       data of a running level
+    types.ts       what the view can see and send
+    cave/          cells, and reading and printing maps
+    rules/         one file per rule or enemy
+    series/        order of caves, and which are unlocked
+    levels/        one file per level, two-player caves in coop/
+  view/            view
+    drawing/       canvas, camera, cells
+    input/         keyboard
+    progress/      saved progress
+    screens/       title, cave selection, pause and end screens
+    sound/         generated sounds
+tests/
+  unit/            same folders as src/
+  integration/     whole pages in Chrome
+```
+
+## Layers
+
+The game has two layers. The view depends on the game state; the game state knows nothing about the view.
+
+```
+player input --> View -- commands --> Game state
+                 View <-- reads ----- Game state
+```
+
+### Game state
+
+Holds all the data and rules of the game:
+
+- the cave grid and what is in each cell (dirt, wall, boulder, diamond, player, enemy, exit)
+- the rules: movement, digging, falling and rolling, collecting, collisions, explosions
+- score, diamonds collected, time left, lives, and whether the level is won or lost
+
+It has no drawing, sound, keyboard or real-time clock code, so it can run and be tested without a screen.
+
+### View
+
+Handles everything the player sees, hears and presses:
+
+- draws the current game state, including the score and time display
+- plays animations and sound
+- turns key presses into commands such as "move left" or "grab left"
+
+It contains no game rules and never changes the game state directly, only by sending commands.
+
+### Boundary
+
+- **View to game state:** a command for the next tick, and the call to advance one tick.
+- **Game state to view:** read-only access to the current state, and a list of what happened in the latest tick, such as "diamond collected". The view uses the list to play sounds. The state also tells where each moving thing came from, so the view can slide it between cells.
+
+## Game loop
+
+1. The view collects input and turns it into a command.
+2. The game state advances one fixed tick using that command.
+3. The view draws the new state.
+
+Within a tick, players move first, in order, then the cave is updated row by row from the top left, then the amoeba and magic walls. Each object moves at most once per tick.
+
+Drawing may run more often than ticks, so animation can be smooth without affecting the rules.
+
+## Two players
+
+Both players cooperate in the same cave, with a shared score and diamond goal. The level is won when both reach the exit, and lost if either dies.
+
+One browser is the host and runs the game state. The guest sends commands and draws the updates it receives. A small connection module, `src/net/`, carries these messages; the game state does not know about it.
+
+Several public STUN services are listed, without relying on Google's, because some may be blocked. There is no relay server, so some networks may not be able to connect.
+
+## Publishing
+
+The game is published on GitHub Pages. It is also built as a single HTML file that can be sent directly to a player who cannot open `github.io`.
+
+## Data and assets
+
+Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. A cave can also have its own amoeba growth and size, magic wall time and slime speed. The game state parses level text; it does not load files. Map characters: space empty, `.` dirt, `#` wall, `%` steel wall, `o` boulder, `*` diamond, `E` exit, `m` magic wall, `w` growing wall, `s` slime, `a` amoeba, `f` firefly, `b` butterfly, `1` and `2` players. With the dev server, any level can be opened by name, for example `?level=fireflies`. Sprites and sounds belong to the view. Sounds are generated in code with Web Audio, so there are no sound files.
+
+## Testing
+
+- **Unit tests** (`tests/unit/`, Vitest) cover the game state rules: start from a small text map, run some ticks, compare the resulting map.
+- **Integration tests** (`tests/integration/`, Playwright) open the real pages in Chrome and check that the layers work together. Two-player tests connect two pages to each other.
+
+How the game looks and feels is checked by playing it.
+
+## Decisions
+
+| Date | Decision | Reason |
+|------|----------|--------|
+| 2026-12-31 | Two layers: view and game state | Keeps the rules separate from drawing and input, so they can be tested on their own |
+| 2026-12-31 | Browser game | Project requirement |
+| 2026-12-31 | TypeScript, Canvas 2D, Vite, Vitest | A simple tile grid does not need a game engine |
+| 2026-12-31 | Classic rules, without copying the original's exact timing | Keeps the feel of the game with less detail to reproduce |
+| 2026-12-31 | Two players cooperate in one cave; browsers connect directly (WebRTC) using copied codes | No server of ours that could be blocked |
+| 2026-12-31 | GitHub Pages plus a single-file build | Free static hosting, with a fallback if `github.io` is blocked |
+| 2026-12-31 | A boulder moves after 3 ticks of pushing | Pushing feels heavy, as in the original, but without its randomness |
+| 2026-12-31 | Integration tests with Playwright in Chrome | Checks the real pages, including connections between two browsers |
+| 2026-12-31 | 8 ticks per second | Starting speed; adjust after playing |
+| 2026-12-31 | Sounds are generated in code | Retro style, no files or licences, small single-file build |
+| 2026-12-31 | 3 lives; giving up a level costs one | Lives matter, and a stuck player can still continue |
+| 2026-12-31 | Loose boulders shake for 3 ticks before they move | Without a delay, players had no time to get away |
+| 2026-12-31 | An extra life every 200 points (20 diamonds) | Rewards collecting more than the exit needs |
+| 2026-12-31 | Two players can also share one keyboard, with a split screen in large caves | Useful on its own, and prepares the online mode |
+| 2026-12-31 | Progress is saved in local storage; after game over the player restarts at the same cave | Unlocked caves are never lost |
+
+## Open questions
+
+- Can the two real locations connect directly? Both use home internet. See the connection test in phase 01.
