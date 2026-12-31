@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { winTestLevel } from './helpers/play';
+import { startLevel, winTestLevel } from './helpers/play';
 
 declare global {
   interface Window {
@@ -33,6 +33,7 @@ test('sound starts with the first key press', async ({ page }) => {
   await page.goto('/?level=test');
   await expect(page.locator('#sound')).toHaveText('on');
   expect(await page.evaluate(() => window.audioContexts)).toBe(0);
+  await page.keyboard.press('Space');
   await winTestLevel(page);
   expect(await page.evaluate(() => window.audioContexts)).toBe(1);
   expect(await page.evaluate(() => window.soundsStarted)).toBeGreaterThan(0);
@@ -40,10 +41,10 @@ test('sound starts with the first key press', async ({ page }) => {
 
 test('mute silences the game and is remembered', async ({ page }) => {
   await countSounds(page);
-  await page.goto('/?level=test');
+  await startLevel(page, 'test');
   await page.keyboard.press('m');
   await expect(page.locator('#sound')).toHaveText('off');
-  await page.reload();
+  await startLevel(page, 'test');
   await expect(page.locator('#sound')).toHaveText('off');
   await winTestLevel(page);
   expect(await page.evaluate(() => window.soundsStarted)).toBe(0);

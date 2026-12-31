@@ -14,5 +14,5 @@ Add the screens around the game.
 
 ## Acceptance criteria
 
-- [ ] No ticks run while paused
-- [ ] The whole game can be used with the keyboard
+- [x] No ticks run while paused
+- [x] The whole game can be used with the keyboard

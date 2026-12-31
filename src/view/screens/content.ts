@@ -1,0 +1,34 @@
+import type { CampaignState } from '../../state/types';
+import type { ScreenFlow } from './flow';
+
+export interface ScreenContent {
+  readonly title: string;
+  readonly message: string;
+  readonly showControls: boolean;
+}
+
+export function screenContent(mode: ScreenFlow['mode'], campaign: CampaignState): ScreenContent | undefined {
+  if (mode === 'title') return { title: 'Boulder Dash', message: 'Press Space to start.', showControls: true };
+  if (mode === 'paused') return { title: 'Paused', message: 'Press Space to continue.', showControls: true };
+  const ending = levelEnding(campaign);
+  return ending && { ...ending, showControls: false };
+}
+
+function levelEnding(campaign: CampaignState): Pick<ScreenContent, 'title' | 'message'> | undefined {
+  const { status, lives, score, levelNumber, levelCount } = campaign;
+  switch (status) {
+    case 'playing':
+      return undefined;
+    case 'levelWon':
+      return { title: 'Level complete!', message: 'Press Space for the next level.' };
+    case 'lifeLost':
+      return { title: 'You lost a life', message: `${lives} left. Press Space to try again.` };
+    case 'gameOver':
+      return {
+        title: 'Game over',
+        message: `Score: ${score}. You reached level ${levelNumber} of ${levelCount}. Press Space to start again.`,
+      };
+    case 'completed':
+      return { title: 'You won!', message: `Score: ${score}. Press Space to play again.` };
+  }
+}

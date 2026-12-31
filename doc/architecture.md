@@ -27,6 +27,7 @@ src/
   view/            view
     drawing/       canvas, camera, cells
     input/         keyboard
+    screens/       title, pause and end screens
     sound/         generated sounds
 tests/
   unit/            same folders as src/

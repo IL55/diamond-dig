@@ -4,15 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Boulder Dash</title>
-    <style>
-      body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: #111; color: #eee; font: 18px ui-monospace, monospace; }
-      header { display: flex; flex-wrap: wrap; gap: 0 2rem; padding: 0.5rem 1rem; }
-      header small { margin-left: auto; color: #999; }
-      main { position: relative; flex: 1; min-height: 0; }
-      canvas { position: absolute; width: 100%; height: 100%; background: #000; }
-      #message { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); padding: 1rem 2rem; background: #000d; border: 2px solid #eee; border-radius: 8px; font-size: 24px; text-align: center; }
-      #message:empty { display: none; }
-    </style>
+    <link rel="stylesheet" href="/src/view/style.css" />
   </head>
   <body>
     <header>
@@ -22,11 +14,20 @@
       <span>Score <b id="score"></b></span>
       <span>Time <b id="time"></b></span>
       <span>Sound <b id="sound"></b></span>
-      <small>Arrows or WASD to move, Shift to grab, R to give up, M to mute</small>
     </header>
     <main>
       <canvas id="game"></canvas>
-      <div id="message" role="status"></div>
+      <section id="screen" role="status" hidden>
+        <h1 id="screen-title"></h1>
+        <p id="screen-message"></p>
+        <table id="controls">
+          <tr><th>Arrows, WASD</th><td>Move and dig</td></tr>
+          <tr><th>Shift + move</th><td>Grab without moving</td></tr>
+          <tr><th>P, Esc</th><td>Pause</td></tr>
+          <tr><th>R</th><td>Give up, costs a life</td></tr>
+          <tr><th>M</th><td>Sound on or off</td></tr>
+        </table>
+      </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
