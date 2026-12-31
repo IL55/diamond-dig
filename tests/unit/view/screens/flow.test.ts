@@ -92,14 +92,14 @@ test('confirming after the last level starts a new campaign for the same number 
   const flow = new ScreenFlow({
     createCampaign: (playerCount) => {
       requested.push(playerCount);
-      return new Campaign([{ ...level, map: '1E', diamondsNeeded: 0 }]);
+      return new Campaign([{ ...level, map: playerCount === 2 ? '1E2' : '1E', diamondsNeeded: 0 }]);
     },
     createMenu,
     eraseProgress: () => {},
   });
   flow.start(2);
   const finished = flow.campaign;
-  finished.tick(['right']);
+  finished.tick(['right', 'left']);
   expect(finished.status).toBe('completed');
   flow.confirm();
   expect(flow.campaign).not.toBe(finished);

@@ -83,8 +83,8 @@ export class ScreenFlow {
   }
 
   private play(playerCount: PlayerCount, caveId?: string): void {
-    this.playerCount = playerCount;
     this.campaign = this.actions.createCampaign(playerCount, caveId);
+    this.playerCount = this.campaign.game.players.length === 2 ? 2 : 1;
     this.menu = undefined;
     this.mode = 'playing';
   }

@@ -1,19 +1,23 @@
 import { NO_PROGRESS, type Progress } from '../../state/series/progress';
 
-const KEY = 'diamond-dig-progress';
 const VERSION = 1;
 
-export function loadProgress(): Progress {
+export const storageFor = (key: string) => ({
+  load: () => loadProgress(key),
+  save: (progress: Progress) => saveProgress(key, progress),
+});
+
+function loadProgress(key: string): Progress {
   try {
-    return parseProgress(localStorage.getItem(KEY));
+    return parseProgress(localStorage.getItem(key));
   } catch {
     return NO_PROGRESS;
   }
 }
 
-export function saveProgress(progress: Progress): void {
+function saveProgress(key: string, progress: Progress): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ version: VERSION, ...progress }));
+    localStorage.setItem(key, JSON.stringify({ version: VERSION, ...progress }));
   } catch {
     // Storage can be blocked. Progress then lasts until the page is closed.
   }

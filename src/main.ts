@@ -3,8 +3,7 @@ import { Online } from './online/online';
 import { Campaign } from './state/campaign';
 import { TICKS_PER_SECOND } from './state/constants';
 import { LEVELS, type LevelName, isLevelName } from './state/levels';
-import { CO_OP_LEVELS } from './state/levels/coop';
-import { SERIES } from './state/series';
+import { CO_OP_SERIES, SERIES } from './state/series';
 import type { Command } from './state/types';
 import { TickClock } from './view/clock';
 import { resize } from './view/drawing/canvas';
@@ -14,7 +13,7 @@ import { Controls } from './view/input/controls';
 import { SINGLE_PLAYER_KEYS } from './view/input/keys';
 import { listen } from './view/input/listen';
 import { PlayerProgress } from './view/progress/player';
-import { loadProgress, saveProgress } from './view/progress/storage';
+import { storageFor } from './view/progress/storage';
 import { CaveMenu } from './view/screens/caveMenu';
 import { ConnectScreen } from './view/screens/connectScreen';
 import { type ScreenContent, connectionContent, screenContent } from './view/screens/content';
@@ -30,13 +29,14 @@ if (!canvas || !ctx) throw new Error('Canvas is not available');
 
 const requested = new URLSearchParams(location.search).get('level') ?? '';
 
-const progress = new PlayerProgress(SERIES, { load: loadProgress, save: saveProgress });
+const progress = new PlayerProgress(SERIES, storageFor('diamond-dig-progress'));
+const coopProgress = new PlayerProgress(CO_OP_SERIES, storageFor('diamond-dig-coop-progress'));
 
 function createCampaign(playerCount: PlayerCount, caveId?: string): Campaign {
   const seed = Math.floor(Math.random() * 2 ** 32);
-  if (caveId) return progress.createCampaign(seed, caveId);
+  if (caveId) return (coopProgress.has(caveId) ? coopProgress : progress).createCampaign(seed, caveId);
   if (isLevelName(requested) && canOpenDirectly(requested)) return new Campaign([LEVELS[requested]], { seed });
-  return playerCount === 1 ? progress.createCampaign(seed) : new Campaign(CO_OP_LEVELS, { seed });
+  return (playerCount === 1 ? progress : coopProgress).createCampaign(seed);
 }
 
 // Players of the published game must not skip locked caves by changing the address.
@@ -46,8 +46,14 @@ function canOpenDirectly(name: LevelName): boolean {
 
 const flow = new ScreenFlow({
   createCampaign,
-  createMenu: () => new CaveMenu(SERIES, progress.current),
-  eraseProgress: () => progress.erase(),
+  createMenu: () => new CaveMenu([...SERIES, ...CO_OP_SERIES], {
+    bestScores: { ...progress.current.bestScores, ...coopProgress.current.bestScores },
+    lastWon: progress.current.lastWon,
+  }),
+  eraseProgress: () => {
+    progress.erase();
+    coopProgress.erase();
+  },
 });
 const controls = new Controls();
 const sound = new Sound();
@@ -148,7 +154,12 @@ function content(): ScreenContent | undefined {
   const problem = status && connectionContent(status, !guest || guest.campaign !== undefined);
   if (problem) return problem;
   if (guest?.campaign) return screenContent(guest.mode, guest.campaign);
-  return screenContent(flow.mode, flow.campaign, progress.summary);
+  return screenContent(flow.mode, flow.campaign, progressSummary());
+}
+
+function progressSummary(): string {
+  const coop = coopProgress.summary && `Two players: ${coopProgress.summary}`;
+  return [progress.summary, coop].filter(Boolean).join('\n');
 }
 
 function frame(now: number): void {

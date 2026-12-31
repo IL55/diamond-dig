@@ -9,6 +9,6 @@ test.each(Object.entries(LEVELS))('level %s is valid and has an exit', (_, level
 });
 
 test('every co-op level has two players', () => {
-  expect(CO_OP_LEVELS.length).toBeGreaterThanOrEqual(3);
-  for (const level of CO_OP_LEVELS) expect(new Game(level).players).toHaveLength(2);
+  expect(Object.keys(CO_OP_LEVELS).length).toBe(12);
+  for (const level of Object.values(CO_OP_LEVELS)) expect(new Game(level).players).toHaveLength(2);
 });
