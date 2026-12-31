@@ -37,18 +37,23 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) flow.pause();
 });
 
-function tick(): void {
-  // Read even when not playing, so a key tapped during a pause has no effect later.
-  const command = keyboard.next();
-  if (flow.mode !== 'playing') return;
-  campaign.tick([command]);
-  sound.play(campaign.game.events);
+function advance(now: number): void {
+  if (flow.mode !== 'playing') {
+    clock.skip(now);
+    // Without this, a key tapped during a pause would move the player afterwards.
+    keyboard.next();
+    return;
+  }
+  for (let ticks = clock.advance(now); ticks > 0; ticks--) {
+    campaign.tick([keyboard.next()]);
+    sound.play(campaign.game.events);
+  }
 }
 
 function frame(now: number): void {
-  for (let ticks = clock.advance(now); ticks > 0; ticks--) tick();
+  advance(now);
   resize(canvas!);
-  render(ctx!, campaign, 0);
+  render(ctx!, campaign, 0, clock.progress);
   updateHud(campaign, sound.muted);
   showScreen(screenContent(flow.mode, campaign));
   requestAnimationFrame(frame);

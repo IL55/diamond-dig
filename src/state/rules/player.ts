@@ -38,8 +38,9 @@ export function movePlayer(world: World, index: number, command: Command): void 
       return;
   }
 
-  world.clear(player.x, player.y);
+  const from = { x: player.x, y: player.y };
+  if (player.status === 'exited') world.clear(from.x, from.y);
+  else world.move(from, { x, y }, { kind: 'player', player: index });
   player.x = x;
   player.y = y;
-  if (player.status === 'playing') world.set(x, y, { kind: 'player', player: index });
 }

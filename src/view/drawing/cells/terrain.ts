@@ -14,8 +14,9 @@ export function drawWall(ctx: CanvasRenderingContext2D): void {
   drawBricks(ctx, '#b5523b', '#5c2018');
 }
 
-export function drawMagicWall(ctx: CanvasRenderingContext2D, active: boolean): void {
-  drawBricks(ctx, active ? '#e0a3ff' : '#8e5aa8', active ? '#ffffff' : '#46265a');
+export function drawMagicWall(ctx: CanvasRenderingContext2D, active: boolean, time: number): void {
+  const bright = active && Math.floor(time / 2) % 2 === 0;
+  drawBricks(ctx, active ? '#e0a3ff' : '#8e5aa8', bright ? '#ffffff' : '#46265a');
 }
 
 export function drawSteel(ctx: CanvasRenderingContext2D): void {

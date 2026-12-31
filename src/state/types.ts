@@ -42,6 +42,7 @@ export interface GameState {
   readonly players: readonly PlayerState[];
   readonly events: readonly GameEvent[];
   cellAt(x: number, y: number): Cell;
+  movedFrom(x: number, y: number): Position | undefined;
 }
 
 export type CampaignStatus = 'playing' | 'levelWon' | 'lifeLost' | 'gameOver' | 'completed';

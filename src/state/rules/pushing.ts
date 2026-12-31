@@ -20,7 +20,7 @@ export function pushBoulder(
     player.push = { direction, ticks };
     return false;
   }
-  world.set(behind, y, boulder);
+  world.move({ x, y }, { x: behind, y }, boulder);
   world.events.push('push');
   return true;
 }

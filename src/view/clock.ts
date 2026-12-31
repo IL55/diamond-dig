@@ -8,6 +8,10 @@ export class TickClock {
     private readonly maxTicks = 2,
   ) {}
 
+  get progress(): number {
+    return this.pending / this.tickMs;
+  }
+
   advance(nowMs: number): number {
     this.pending += nowMs - (this.last ?? nowMs);
     this.last = nowMs;
@@ -18,5 +22,9 @@ export class TickClock {
     }
     this.pending -= ticks * this.tickMs;
     return ticks;
+  }
+
+  skip(nowMs: number): void {
+    this.last = nowMs;
   }
 }

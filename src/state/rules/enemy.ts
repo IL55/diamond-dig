@@ -26,8 +26,7 @@ export function updateEnemy(world: World, x: number, y: number, enemy: Enemy): v
   for (const direction of [turn(enemy.direction, follows), enemy.direction]) {
     const step = STEPS[direction];
     if (world.cellAt(x + step.x, y + step.y).kind === 'empty') {
-      world.clear(x, y);
-      world.setUpdated(x + step.x, y + step.y, { ...enemy, direction });
+      world.moveUpdated({ x, y }, { x: x + step.x, y: y + step.y }, { ...enemy, direction });
       return;
     }
   }

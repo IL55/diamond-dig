@@ -53,6 +53,5 @@ function canRoll(world: World, x: number, y: number, side: -1 | 1): boolean {
 }
 
 function move(world: World, x: number, y: number, target: Position, cell: Falling): void {
-  world.clear(x, y);
-  world.setUpdated(target.x, target.y, { ...cell, falling: true, looseTicks: 0 });
+  world.moveUpdated({ x, y }, target, { ...cell, falling: true, looseTicks: 0 });
 }

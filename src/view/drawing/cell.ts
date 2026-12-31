@@ -1,12 +1,22 @@
 import type { Cell } from '../../state/cave/cell';
 import type { GameState } from '../../state/types';
-import { drawAmoeba, drawButterfly, drawFirefly } from './cells/enemies';
+import { drawAmoeba } from './cells/amoeba';
+import { drawBoulder } from './cells/boulder';
+import { drawDiamond } from './cells/diamond';
+import { drawButterfly, drawFirefly } from './cells/enemies';
 import { drawExit, exitLook } from './cells/exit';
-import { drawBoulder, drawDiamond, drawExplosion } from './cells/objects';
+import { drawExplosion } from './cells/explosion';
 import { drawPlayer } from './cells/player';
 import { drawDirt, drawMagicWall, drawSteel, drawWall } from './cells/terrain';
+import type { Motion } from './motion';
 
-export function drawCell(ctx: CanvasRenderingContext2D, cell: Cell, state: GameState): void {
+export interface Scene {
+  readonly game: GameState;
+  readonly timeInTicks: number;
+  readonly motion: Motion;
+}
+
+export function drawCell(ctx: CanvasRenderingContext2D, cell: Cell, { game, timeInTicks: time, motion }: Scene): void {
   switch (cell.kind) {
     case 'empty':
       return;
@@ -17,25 +27,25 @@ export function drawCell(ctx: CanvasRenderingContext2D, cell: Cell, state: GameS
     case 'steel':
       return drawSteel(ctx);
     case 'magicWall':
-      return drawMagicWall(ctx, state.magicWallActive);
+      return drawMagicWall(ctx, game.magicWallActive, time);
     case 'exit':
-      return drawExit(ctx, exitLook(state));
+      return drawExit(ctx, exitLook(game));
     case 'boulder':
       shake(ctx, cell.looseTicks);
-      return drawBoulder(ctx);
+      return drawBoulder(ctx, motion);
     case 'diamond':
       shake(ctx, cell.looseTicks);
-      return drawDiamond(ctx);
+      return drawDiamond(ctx, motion, time);
     case 'player':
-      return drawPlayer(ctx, cell.player);
+      return drawPlayer(ctx, cell.player, motion, time);
     case 'firefly':
-      return drawFirefly(ctx);
+      return drawFirefly(ctx, time);
     case 'butterfly':
-      return drawButterfly(ctx);
+      return drawButterfly(ctx, time);
     case 'amoeba':
-      return drawAmoeba(ctx);
+      return drawAmoeba(ctx, motion, time);
     case 'explosion':
-      return drawExplosion(ctx, cell.ticksLeft);
+      return drawExplosion(ctx, cell.ticksLeft - (time % 1));
   }
 }
 

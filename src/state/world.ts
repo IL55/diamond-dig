@@ -1,4 +1,4 @@
-import { type Cell, EMPTY, STEEL } from './cave/cell';
+import { type Cell, EMPTY, type Position, STEEL } from './cave/cell';
 import { parseCave } from './cave/parse';
 import { Random } from './random';
 import type { Command, GameEvent, GameState, Level, LevelStatus, PlayerStatus } from './types';
@@ -29,6 +29,7 @@ export class World implements GameState {
 
   private readonly cells: Cell[];
   private readonly updated = new Set<number>();
+  private readonly origins = new Map<number, Position>();
 
   constructor(level: Level, seed = 1) {
     const cave = parseCave(level.map);
@@ -54,6 +55,7 @@ export class World implements GameState {
     this.ticks++;
     this.events = [];
     this.updated.clear();
+    this.origins.clear();
   }
 
   finish(status: 'won' | 'lost'): void {
@@ -69,6 +71,17 @@ export class World implements GameState {
 
   set(x: number, y: number, cell: Cell): void {
     this.cells[y * this.width + x] = cell;
+    this.origins.delete(y * this.width + x);
+  }
+
+  move(from: Position, to: Position, cell: Cell): void {
+    this.clear(from.x, from.y);
+    this.set(to.x, to.y, cell);
+    this.origins.set(to.y * this.width + to.x, from);
+  }
+
+  movedFrom(x: number, y: number): Position | undefined {
+    return this.origins.get(y * this.width + x);
   }
 
   clear(x: number, y: number): void {
@@ -79,6 +92,11 @@ export class World implements GameState {
   setUpdated(x: number, y: number, cell: Cell): void {
     this.set(x, y, cell);
     this.updated.add(y * this.width + x);
+  }
+
+  moveUpdated(from: Position, to: Position, cell: Cell): void {
+    this.move(from, to, cell);
+    this.updated.add(to.y * this.width + to.x);
   }
 
   isUpdated(x: number, y: number): boolean {

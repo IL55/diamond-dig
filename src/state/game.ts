@@ -9,11 +9,8 @@ import { World } from './world';
 
 export class Game extends World {
   tick(commands: readonly Command[]): void {
-    if (this.status === 'won') {
-      this.events = [];
-      return;
-    }
     this.startTick();
+    if (this.status === 'won') return;
 
     if (this.status === 'playing') {
       this.players.forEach((_, i) => movePlayer(this, i, commands[i] ?? 'none'));

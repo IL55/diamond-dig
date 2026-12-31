@@ -66,7 +66,7 @@ It contains no game rules and never changes the game state directly, only by sen
 ### Boundary
 
 - **View to game state:** a command for the next tick, and the call to advance one tick.
-- **Game state to view:** read-only access to the current state, and a list of what happened in the latest tick, such as "diamond collected". The view uses the list to play sounds.
+- **Game state to view:** read-only access to the current state, and a list of what happened in the latest tick, such as "diamond collected". The view uses the list to play sounds. The state also tells where each moving thing came from, so the view can slide it between cells.
 
 ## Game loop
 

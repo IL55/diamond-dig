@@ -1,22 +1,20 @@
-import { circle, fill, polygon } from '../shapes';
+import { polygon } from '../shapes';
 
-export function drawFirefly(ctx: CanvasRenderingContext2D): void {
-  for (const [inset, colour] of [[2, '#e53935'], [7, '#ffeb3b'], [12, '#1e1e1e']] as const) {
-    ctx.fillStyle = colour;
+const FIREFLY_COLOURS = ['#e53935', '#ffeb3b', '#ff9800', '#1e1e1e'];
+
+export function drawFirefly(ctx: CanvasRenderingContext2D, time: number): void {
+  const shift = Math.floor(time / 2);
+  FIREFLY_COLOURS.forEach((_, ring) => {
+    const inset = 2 + ring * 4;
+    ctx.fillStyle = FIREFLY_COLOURS[(ring + shift) % FIREFLY_COLOURS.length]!;
     ctx.fillRect(inset, inset, 32 - inset * 2, 32 - inset * 2);
-  }
+  });
 }
 
-export function drawButterfly(ctx: CanvasRenderingContext2D): void {
-  polygon(ctx, [[2, 3], [16, 16], [2, 29]], '#ff5fa2');
-  polygon(ctx, [[30, 3], [16, 16], [30, 29]], '#ff5fa2');
+export function drawButterfly(ctx: CanvasRenderingContext2D, time: number): void {
+  const wing = 9 + 5 * Math.abs(Math.cos(time * 1.2));
+  polygon(ctx, [[16 - wing, 3], [16, 16], [16 - wing, 29]], '#ff5fa2');
+  polygon(ctx, [[16 + wing, 3], [16, 16], [16 + wing, 29]], '#ff5fa2');
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(14, 6, 4, 20);
-}
-
-export function drawAmoeba(ctx: CanvasRenderingContext2D): void {
-  fill(ctx, '#1f7a34');
-  circle(ctx, 9, 10, 6, '#43c463');
-  circle(ctx, 23, 13, 5, '#43c463');
-  circle(ctx, 14, 24, 6, '#43c463');
 }

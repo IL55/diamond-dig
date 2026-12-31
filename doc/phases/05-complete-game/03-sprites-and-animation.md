@@ -8,11 +8,11 @@ Replace the placeholder shapes.
 
 ## Scope
 
-- Original or freely licensed sprites, with the licence recorded
+- Original sprites, drawn in code
 - Smooth movement between cells
 - Animated player, diamonds, enemies and explosions
 
 ## Acceptance criteria
 
-- [ ] Animation needs no changes to the rules
-- [ ] The final position always matches the game state
+- [x] Animation needs no changes to the rules
+- [x] The final position always matches the game state

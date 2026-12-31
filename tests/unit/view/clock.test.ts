@@ -17,4 +17,21 @@ describe('clock', () => {
     expect(clock.advance(60_000)).toBe(2);
     expect(clock.advance(60_016)).toBe(0);
   });
+
+  test('reports how much of the current tick has passed', () => {
+    const clock = new TickClock(100);
+    clock.advance(0);
+    clock.advance(130);
+    expect(clock.progress).toBeCloseTo(0.3);
+  });
+
+  test('skipped time does not count', () => {
+    const clock = new TickClock(100);
+    clock.advance(0);
+    clock.advance(50);
+    clock.skip(5000);
+    expect(clock.progress).toBeCloseTo(0.5);
+    expect(clock.advance(5040)).toBe(0);
+    expect(clock.advance(5060)).toBe(1);
+  });
 });
