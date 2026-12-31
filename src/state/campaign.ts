@@ -10,6 +10,7 @@ export class Campaign implements CampaignState {
   status: CampaignStatus = 'playing';
 
   ticksSinceExtraLife: number | undefined;
+  ticksSinceDeath: number | undefined;
 
   private completedScore = 0;
   private nextExtraLifeScore = EXTRA_LIFE_POINTS;
@@ -32,12 +33,16 @@ export class Campaign implements CampaignState {
   }
 
   tick(commands: readonly Command[]): void {
-    this.game.tick(commands);
+    this.game.tick(this.status === 'playing' ? commands : []);
     if (this.ticksSinceExtraLife !== undefined) this.ticksSinceExtraLife++;
+    if (this.ticksSinceDeath !== undefined) this.ticksSinceDeath++;
     if (this.status !== 'playing') return;
     this.awardExtraLives();
     if (this.game.status === 'won') this.status = this.levelNumber < this.levelCount ? 'levelWon' : 'completed';
-    if (this.game.status === 'lost') this.loseLife();
+    if (this.game.status === 'lost') {
+      this.ticksSinceDeath = 0;
+      this.loseLife();
+    }
   }
 
   giveUp(): void {
@@ -62,6 +67,7 @@ export class Campaign implements CampaignState {
     }
     this.status = 'playing';
     this.ticksSinceExtraLife = undefined;
+    this.ticksSinceDeath = undefined;
     this.game = this.createGame();
   }
 

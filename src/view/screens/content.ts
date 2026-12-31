@@ -1,6 +1,8 @@
 import type { CampaignState } from '../../state/types';
 import type { ScreenFlow } from './flow';
 
+export const DEATH_SCREEN_DELAY_TICKS = 8;
+
 export interface ScreenContent {
   readonly title: string;
   readonly message: string;
@@ -10,6 +12,7 @@ export interface ScreenContent {
 export function screenContent(mode: ScreenFlow['mode'], campaign: CampaignState): ScreenContent | undefined {
   if (mode === 'title') return { title: 'Boulder Dash', message: 'Press Space to start.', showControls: true };
   if (mode === 'paused') return { title: 'Paused', message: 'Press Space to continue.', showControls: true };
+  if (campaign.ticksSinceDeath !== undefined && campaign.ticksSinceDeath < DEATH_SCREEN_DELAY_TICKS) return undefined;
   const ending = levelEnding(campaign);
   return ending && { ...ending, showControls: false };
 }

@@ -50,6 +50,13 @@ test('one death costs one life, however long the player waits', () => {
   expect(campaign).toMatchObject({ status: 'lifeLost', lives: START_LIVES - 1 });
 });
 
+test('the player cannot move after giving up', () => {
+  const campaign = new Campaign([level('1 ')]);
+  campaign.giveUp();
+  campaign.tick(['right']);
+  expect(campaign.game.players[0]).toMatchObject({ x: 0 });
+});
+
 test('giving up after winning costs nothing', () => {
   const campaign = new Campaign(LEVELS);
   win(campaign);

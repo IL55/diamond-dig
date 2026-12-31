@@ -23,7 +23,9 @@ test('a player has time to step away from a loosened boulder', async ({ page }) 
 
 test('a loosened boulder kills a player who stays below it', async ({ page }) => {
   await loosenBoulderAbovePlayer(page);
+  await page.clock.runFor(6 * TICK_MS);
+  await expect(page.locator('#lives')).toHaveText('2');
+  await expect(page.locator('#screen')).toBeHidden();
   await page.clock.runFor(10 * TICK_MS);
   await expect(page.locator('#screen')).toContainText('You lost a life');
-  await expect(page.locator('#lives')).toHaveText('2');
 });

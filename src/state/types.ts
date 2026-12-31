@@ -54,5 +54,6 @@ export interface CampaignState {
   readonly levelCount: number;
   readonly lives: number;
   readonly ticksSinceExtraLife: number | undefined;
+  readonly ticksSinceDeath: number | undefined;
   readonly score: number;
 }
