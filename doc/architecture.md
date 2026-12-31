@@ -1,0 +1,91 @@
+# Architecture
+
+## Overview
+
+A Boulder Dash style game that runs in the browser, played with the keyboard. There is no server: the game is a set of static files.
+
+## Tech stack
+
+- **TypeScript** for both layers
+- **Canvas 2D** for drawing, with no game engine: the game is a simple tile grid
+- **Vite** for the dev server and build
+- **Vitest** for tests
+
+Code layout: `src/state/` for the game state, `src/view/` for the view, `src/main.ts` to connect them.
+
+## Layers
+
+The game has two layers. The view depends on the game state; the game state knows nothing about the view.
+
+```
+player input --> View -- commands --> Game state
+                 View <-- reads ----- Game state
+```
+
+### Game state
+
+Holds all the data and rules of the game:
+
+- the cave grid and what is in each cell (dirt, wall, boulder, diamond, player, enemy, exit)
+- the rules: movement, digging, falling and rolling, collecting, collisions, explosions
+- score, diamonds collected, time left, lives, and whether the level is won or lost
+
+It has no drawing, sound, keyboard or real-time clock code, so it can run and be tested without a screen.
+
+### View
+
+Handles everything the player sees, hears and presses:
+
+- draws the current game state, including the score and time display
+- plays animations and sound
+- turns key presses into commands such as "move left"
+
+It contains no game rules and never changes the game state directly, only by sending commands.
+
+### Boundary
+
+- **View to game state:** a command for the next tick, and the call to advance one tick.
+- **Game state to view:** read-only access to the current state.
+
+## Game loop
+
+1. The view collects input and turns it into a command.
+2. The game state advances one fixed tick using that command.
+3. The view draws the new state.
+
+Drawing may run more often than ticks, so animation can be smooth without affecting the rules.
+
+## Two players
+
+Both players cooperate in the same cave, with a shared score and diamond goal. The level is won when both reach the exit, and lost if either dies.
+
+One browser is the host and runs the game state. The guest sends commands and draws the updates it receives. A small connection module, `src/net/`, carries these messages; the game state does not know about it.
+
+Several public STUN services are listed, without relying on Google's, because some may be blocked. There is no relay server, so some networks may not be able to connect.
+
+## Publishing
+
+The game is published on GitHub Pages. It is also built as a single HTML file that can be sent directly to a player who cannot open `github.io`.
+
+## Data and assets
+
+Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. The game state parses level text; it does not load files. Sprites and sounds belong to the view.
+
+## Testing
+
+Game state rules have unit tests: start from a small text map, run some ticks, compare the resulting map. The view is checked by playing the game in the browser.
+
+## Decisions
+
+| Date | Decision | Reason |
+|------|----------|--------|
+| 2026-12-31 | Two layers: view and game state | Keeps the rules separate from drawing and input, so they can be tested on their own |
+| 2026-12-31 | Browser game | Project requirement |
+| 2026-12-31 | TypeScript, Canvas 2D, Vite, Vitest | A simple tile grid does not need a game engine |
+| 2026-12-31 | Classic rules, without copying the original's exact timing | Keeps the feel of the game with less detail to reproduce |
+| 2026-12-31 | Two players cooperate in one cave; browsers connect directly (WebRTC) using copied codes | No server of ours that could be blocked |
+| 2026-12-31 | GitHub Pages plus a single-file build | Free static hosting, with a fallback if `github.io` is blocked |
+
+## Open questions
+
+- Can the two real locations connect directly? Both use home internet. See the connection test in phase 01.

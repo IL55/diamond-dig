@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection test</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; background: #fff; }
+  section { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  h2 { margin-top: 0; font-size: 1.15rem; }
+  textarea { width: 100%; height: 6rem; box-sizing: border-box; font: 12px monospace; }
+  button { font: inherit; padding: .4rem .9rem; margin: .3rem .3rem .3rem 0; }
+  #status { font-weight: bold; white-space: pre-line; }
+  .ok { color: #08702c; } .bad { color: #b00020; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Connection test</h1>
+<p>Checks whether two browsers can connect directly. Both players open this page, preferably in Chrome, with any VPN turned off.
+The codes contain your internet address, so send them only to each other.</p>
+
+<section>
+  <h2>1. Address services (STUN)</h2>
+  <p>At least one must work on each side.</p>
+  <ul id="stun"></ul>
+</section>
+
+<section id="choose">
+  <h2>2. Connect</h2>
+  <button id="host">I start (create invite code)</button>
+  <button id="guest">I have an invite code</button>
+</section>
+
+<section id="hostBox" hidden>
+  <h2>You are the host</h2>
+  <p>Send this invite code to your friend:</p>
+  <textarea id="invite" readonly placeholder="Creating code, up to 10 seconds..."></textarea>
+  <button data-copy="invite">Copy</button>
+  <p>Paste the reply code from your friend:</p>
+  <textarea id="replyIn"></textarea>
+  <button id="connect" disabled>Connect</button>
+</section>
+
+<section id="guestBox" hidden>
+  <h2>You are the guest</h2>
+  <p>Paste the invite code from your friend:</p>
+  <textarea id="inviteIn"></textarea>
+  <button id="makeReply">Create reply code</button>
+  <p>Send this reply code back within 5 minutes, and keep this page open:</p>
+  <textarea id="reply" readonly></textarea>
+  <button data-copy="reply">Copy</button>
+</section>
+
+<section>
+  <h2>Result</h2>
+  <div id="status">Not connected yet.</div>
+  <div id="chat" hidden>
+    <input id="msg" placeholder="Test message"> <button id="send">Send</button>
+    <ul id="log"></ul>
+  </div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const SERVERS = ['stun.rtc.yandex.net:3478', 'stun.nextcloud.com:3478', 'stun.sonetel.com:3478', 'stun.telnyx.com:3478'];
+const CHECK_ONLY = ['stun.l.google.com:19302'];
+const WAIT_MS = 5 * 60 * 1000;
+let pc, channel, deadline = 0, connected = false;
+
+function status(text, cls = '') { $('status').textContent = text; $('status').className = cls; }
+
+// --- STUN check: a server works if it tells us our public address ---
+async function checkStun(server) {
+  const li = document.createElement('li');
+  li.textContent = server + ': checking...';
+  $('stun').append(li);
+  const test = new RTCPeerConnection({ iceServers: [{ urls: 'stun:' + server }] });
+  test.createDataChannel('t');
+  const start = performance.now();
+  const ok = await new Promise(resolve => {
+    setTimeout(() => resolve(false), 10000);
+    test.onicecandidate = e => { if (e.candidate && / typ srflx /.test(e.candidate.candidate)) resolve(true); };
+    test.createOffer().then(o => test.setLocalDescription(o));
+  });
+  test.close();
+  li.textContent = server + ': ' + (ok ? 'works (' + Math.round(performance.now() - start) + ' ms)' : 'no answer');
+  li.className = ok ? 'ok' : 'bad';
+}
+
+// --- Codes ---
+const encode = d => 'BDTEST-' + btoa(JSON.stringify({ type: d.type, sdp: d.sdp }));
+function decode(text, type) {
+  let d;
+  try { d = JSON.parse(atob(text.replace(/\s/g, '').replace(/^BDTEST-/, ''))); }
+  catch { throw new Error('This code is damaged or incomplete. Copy it again.'); }
+  if (d.type !== type) throw new Error('This is the wrong code: expected the ' + (type === 'offer' ? 'invite' : 'reply') + ' code.');
+  return d;
+}
+function gathered(p) {
+  return new Promise(resolve => {
+    if (p.iceGatheringState === 'complete') return resolve();
+    setTimeout(resolve, 10000);
+    p.addEventListener('icegatheringstatechange', () => { if (p.iceGatheringState === 'complete') resolve(); });
+  });
+}
+function hasPublicAddress() { return / typ srflx /.test(pc.localDescription.sdp); }
+
+// --- Connection ---
+function createPeer() {
+  pc = new RTCPeerConnection({ iceServers: SERVERS.map(s => ({ urls: 'stun:' + s })) });
+  pc.onconnectionstatechange = () => {
+    if (connected && ['disconnected', 'failed', 'closed'].includes(pc.connectionState)) status('Connection lost.', 'bad');
+    if (connected && pc.connectionState === 'connected') showConnected();
+  };
+}
+// Browsers stop trying after a short time, but people need minutes to swap codes.
+// Offering the other side's addresses again makes the browser keep trying.
+async function keepTrying(remote) {
+  const candidates = remote.sdp.split(/\r?\n/).filter(l => l.startsWith('a=candidate:')).map(l => l.slice(2));
+  deadline = Date.now() + WAIT_MS;
+  while (!connected && Date.now() < deadline) {
+    await new Promise(r => setTimeout(r, 4000));
+    if (connected) return;
+    for (const candidate of candidates) {
+      try { await pc.addIceCandidate({ candidate, sdpMLineIndex: 0 }); } catch (e) { console.warn(e); }
+    }
+  }
+  if (!connected) status('FAILED: no direct connection.\nReload the page on both sides and try once more. If it fails again, note which address services worked on each side.', 'bad');
+}
+function useChannel(c) {
+  channel = c;
+  c.onopen = () => {
+    connected = true;
+    $('chat').hidden = false;
+    showConnected();
+    setInterval(() => { if (c.readyState === 'open') c.send(JSON.stringify({ ping: performance.now() })); }, 1000);
+  };
+  c.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.ping !== undefined) c.send(JSON.stringify({ pong: m.ping }));
+    else if (m.pong !== undefined) showConnected(Math.round(performance.now() - m.pong));
+    else if (m.text !== undefined) log('Friend: ' + m.text);
+  };
+  c.onclose = () => status('Connection closed.', 'bad');
+}
+function showConnected(ms) {
+  status('CONNECTED directly.' + (ms === undefined ? '' : '\nRound trip: ' + ms + ' ms'), 'ok');
+}
+function log(text) { const li = document.createElement('li'); li.textContent = text; $('log').append(li); }
+const noAddress = 'Warning: no address service answered, so a connection over the internet will probably fail.';
+
+$('host').onclick = async () => {
+  $('choose').hidden = true; $('hostBox').hidden = false;
+  createPeer();
+  useChannel(pc.createDataChannel('test'));
+  await pc.setLocalDescription(await pc.createOffer());
+  await gathered(pc);
+  $('invite').value = encode(pc.localDescription);
+  $('connect').disabled = false;
+  status(hasPublicAddress() ? 'Waiting for the reply code.' : noAddress, hasPublicAddress() ? '' : 'bad');
+};
+$('connect').onclick = async () => {
+  try {
+    const answer = decode($('replyIn').value, 'answer');
+    await pc.setRemoteDescription(answer);
+    $('connect').disabled = true;
+    status('Connecting... this can take up to a minute.');
+    keepTrying(answer);
+  } catch (e) { status(e.message, 'bad'); }
+};
+$('guest').onclick = () => { $('choose').hidden = true; $('guestBox').hidden = false; };
+$('makeReply').onclick = async () => {
+  try {
+    const offer = decode($('inviteIn').value, 'offer');
+    $('makeReply').disabled = true;
+    status('Creating reply code, up to 10 seconds...');
+    createPeer();
+    pc.ondatachannel = e => useChannel(e.channel);
+    await pc.setRemoteDescription(offer);
+    await pc.setLocalDescription(await pc.createAnswer());
+    await gathered(pc);
+    $('reply').value = encode(pc.localDescription);
+    if (!connected) status(hasPublicAddress() ? 'Send the reply code. Waiting for your friend to connect...' : noAddress, hasPublicAddress() ? '' : 'bad');
+    keepTrying(offer);
+  } catch (e) { $('makeReply').disabled = false; status(e.message, 'bad'); }
+};
+$('send').onclick = () => {
+  const text = $('msg').value.trim();
+  if (!text || !channel || channel.readyState !== 'open') return;
+  channel.send(JSON.stringify({ text })); log('You: ' + text); $('msg').value = '';
+};
+$('msg').onkeydown = e => { if (e.key === 'Enter') $('send').click(); };
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+  const t = $(b.dataset.copy); t.select();
+  try { await navigator.clipboard.writeText(t.value); } catch { document.execCommand('copy'); }
+  b.textContent = 'Copied';
+});
+[...SERVERS, ...CHECK_ONLY].forEach(checkStun);
+</script>
+</body>
+</html>
