@@ -1,5 +1,6 @@
 import { LEVELS } from '../levels';
 import { BUILDERS_CAVES_LEVELS } from '../levels/buildersCaves';
+import { CO_OP_LEVELS } from '../levels/coop';
 import { OLD_MINE_LEVELS } from '../levels/oldMine';
 import { SLIME_WORKS_LEVELS } from '../levels/slimeWorks';
 import { STAR_MINE_LEVELS } from '../levels/starMine';
@@ -18,3 +19,5 @@ export const SERIES: readonly Series[] = [
   { name: 'The Star Mine', caves: caves(STAR_MINE_LEVELS) },
   { name: 'The Builder’s Caves', caves: caves(BUILDERS_CAVES_LEVELS) },
 ];
+
+export const CO_OP_SERIES: readonly Series[] = [{ name: 'Two Players: Better Together', caves: caves(CO_OP_LEVELS) }];

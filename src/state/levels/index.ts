@@ -2,6 +2,7 @@ import type { Level } from '../types';
 import { amoeba } from './amoeba';
 import { BUILDERS_CAVES_LEVELS } from './buildersCaves';
 import { butterflies } from './butterflies';
+import { CO_OP_LEVELS } from './coop';
 import { finale } from './finale';
 import { fireflies } from './fireflies';
 import { first } from './first';
@@ -25,6 +26,7 @@ export const LEVELS = {
   ...SLIME_WORKS_LEVELS,
   ...STAR_MINE_LEVELS,
   ...BUILDERS_CAVES_LEVELS,
+  ...CO_OP_LEVELS,
   test,
   testCoop,
   testElements,

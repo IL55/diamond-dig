@@ -20,7 +20,7 @@ test('two players win only when both reach the exit', async ({ page }) => {
 test('pressing 2 starts the co-op levels, with both players in view', async ({ page }) => {
   await page.setViewportSize({ width: 600, height: 400 });
   await startLevel(page, undefined, 2);
-  await expect(page.locator('#level')).toHaveText('1/3');
+  await expect(page.locator('#level')).toHaveText('1/12');
   await expect.poll(() => countPixels(page, YELLOW)).toBeGreaterThan(40);
   await expect.poll(() => countPixels(page, BLUE)).toBeGreaterThan(40);
 });

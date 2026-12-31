@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { SERIES } from '../../../src/state/series';
+import { CO_OP_SERIES, SERIES } from '../../../src/state/series';
 import { NO_PROGRESS, isCompleted, isUnlocked, nextCave, withWin } from '../../../src/state/series/progress';
 import type { Cave, Series } from '../../../src/state/series/types';
 
@@ -49,6 +49,6 @@ test('unknown caves are locked', () => {
 });
 
 test('cave ids are unique', () => {
-  const ids = SERIES.flatMap(({ caves }) => caves.map(({ id }) => id));
+  const ids = [...SERIES, ...CO_OP_SERIES].flatMap(({ caves }) => caves.map(({ id }) => id));
   expect(new Set(ids).size).toBe(ids.length);
 });

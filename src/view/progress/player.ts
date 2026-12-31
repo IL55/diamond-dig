@@ -29,6 +29,10 @@ export class PlayerProgress {
     return `Continue with cave ${current.caves.indexOf(cave) + 1} of ${current.caves.length}: ${current.name}.`;
   }
 
+  has(caveId: string): boolean {
+    return this.series.some(({ caves }) => caves.some(({ id }) => id === caveId));
+  }
+
   createCampaign(seed: number, caveId = nextCave(this.series, this.progress)?.id): Campaign {
     const { caves } = this.seriesWith(caveId);
     const index = caves.findIndex(({ id }) => id === caveId);
