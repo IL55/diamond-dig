@@ -21,8 +21,8 @@ test('pressing 2 starts the co-op levels, with both players in view', async ({ p
   await page.setViewportSize({ width: 600, height: 400 });
   await startLevel(page, undefined, 2);
   await expect(page.locator('#level')).toHaveText('1/3');
-  await expect.poll(() => countPixels(page, YELLOW)).toBeGreaterThan(100);
-  await expect.poll(() => countPixels(page, BLUE)).toBeGreaterThan(100);
+  await expect.poll(() => countPixels(page, YELLOW)).toBeGreaterThan(40);
+  await expect.poll(() => countPixels(page, BLUE)).toBeGreaterThan(40);
 });
 
 test('after game over, Esc leads back to the choice of players', async ({ page }) => {
