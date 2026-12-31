@@ -19,5 +19,5 @@ Turn key presses into commands.
 
 ## Acceptance criteria
 
-- [ ] The latest key pressed wins when several are held
-- [ ] Held keys are released when the window loses focus
+- [x] The latest key pressed wins when several are held
+- [x] Held keys are released when the window loses focus

@@ -1,20 +1,62 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+
+const message = (page: Page) => page.locator('#message');
+
+async function winTestLevel(page: Page): Promise<void> {
+  await page.keyboard.down('ArrowRight');
+  await expect(message(page)).toContainText('You won');
+  await page.keyboard.up('ArrowRight');
+}
 
 test('the game page loads without errors and draws the cave', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  page.on('console', (message) => {
+  page.on('console', (entry) => {
     // Browsers ask for an icon by default; the game does not have one yet.
-    if (message.type() === 'error' && !message.location().url.endsWith('/favicon.ico')) errors.push(message.text());
+    if (entry.type() === 'error' && !entry.location().url.endsWith('/favicon.ico')) errors.push(entry.text());
   });
 
   await page.goto('/');
 
-  const drawnPixels = () =>
+  const colours = () =>
     page.locator('#game').evaluate((canvas: HTMLCanvasElement) => {
-      const data = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data;
-      return data.filter((value, i) => i % 4 === 3 && value > 0).length;
+      const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+      return new Set(new Uint32Array(data.buffer)).size;
     });
-  await expect.poll(drawnPixels).toBeGreaterThan(100);
+  await expect.poll(colours).toBeGreaterThan(10);
+  await expect(page.locator('#diamonds')).toHaveText('0/12');
   expect(errors).toEqual([]);
+});
+
+test('win a level with the keyboard, then restart', async ({ page }) => {
+  await page.goto('/?level=test');
+  await expect(page.locator('#diamonds')).toHaveText('0/1');
+  await winTestLevel(page);
+  await expect(page.locator('#diamonds')).toHaveText('1/1');
+  await expect(page.locator('#score')).toHaveText('10');
+
+  await page.keyboard.press('r');
+  await expect(message(page)).toBeEmpty();
+  await expect(page.locator('#diamonds')).toHaveText('0/1');
+  await expect(page.locator('#score')).toHaveText('0');
+  await winTestLevel(page);
+});
+
+test('lose a level under a falling boulder', async ({ page }) => {
+  await page.goto('/?level=test');
+  await expect(page.locator('#diamonds')).toHaveText('0/1');
+  // Dig out the dirt that holds the boulder, then step back down below it.
+  await page.keyboard.press('ArrowUp');
+  await page.waitForTimeout(400); // About three ticks.
+  await expect(message(page)).toBeEmpty();
+  await page.keyboard.press('ArrowDown');
+  await expect(message(page)).toContainText('You lost');
+});
+
+test('the canvas follows the window size', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [1000, 600]) {
+    await page.setViewportSize({ width, height: 500 });
+    await expect.poll(() => page.locator('#game').evaluate((c: HTMLCanvasElement) => c.width / devicePixelRatio)).toBe(width);
+  }
 });

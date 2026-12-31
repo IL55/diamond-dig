@@ -8,7 +8,7 @@ Install dependencies once with `npm install`, then:
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Start the dev server |
+| `npm run dev` | Start the game at http://localhost:5199 |
 | `npm test` | Run the unit tests |
 | `npm run test:integration` | Run the integration tests (needs Google Chrome) |
 | `npm run typecheck` | Check types and the layer boundary |

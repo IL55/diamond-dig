@@ -14,5 +14,5 @@ Connect input, ticks and drawing.
 
 ## Acceptance criteria
 
-- [ ] Game speed is the same on 60 Hz and 120 Hz screens
-- [ ] Returning to the tab does not make the game jump ahead
+- [x] Game speed is the same on 60 Hz and 120 Hz screens
+- [x] Returning to the tab does not make the game jump ahead

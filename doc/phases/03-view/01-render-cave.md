@@ -17,5 +17,5 @@ Draw the current game state on the canvas.
 
 ## Acceptance criteria
 
-- [ ] Every cell type can be told apart
-- [ ] Drawing does not change the game state
+- [x] Every cell type can be told apart
+- [x] Drawing does not change the game state

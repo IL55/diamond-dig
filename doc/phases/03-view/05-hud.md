@@ -18,5 +18,5 @@ Show the player how the level is going.
 
 ## Acceptance criteria
 
-- [ ] Values always match the game state
-- [ ] Restart gives a fresh level
+- [x] Values always match the game state
+- [x] Restart gives a fresh level

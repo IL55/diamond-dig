@@ -92,6 +92,7 @@ How the game looks and feels is checked by playing it.
 | 2026-12-31 | GitHub Pages plus a single-file build | Free static hosting, with a fallback if `github.io` is blocked |
 | 2026-12-31 | A boulder moves after 3 ticks of pushing | Pushing feels heavy, as in the original, but without its randomness |
 | 2026-12-31 | Integration tests with Playwright in Chrome | Checks the real pages, including connections between two browsers |
+| 2026-12-31 | 8 ticks per second | Starting speed; adjust after playing |
 
 ## Open questions
 

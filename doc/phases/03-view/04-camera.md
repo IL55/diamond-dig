@@ -14,5 +14,5 @@ Follow the player when the cave is larger than the screen.
 
 ## Acceptance criteria
 
-- [ ] The player is always visible
-- [ ] Nothing outside the cave is shown when the cave is larger than the screen
+- [x] The player is always visible
+- [x] Nothing outside the cave is shown when the cave is larger than the screen
