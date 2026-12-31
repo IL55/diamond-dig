@@ -1,4 +1,3 @@
-/** Makes the canvas match its size on the page, using every pixel of high-density screens. */
 export function resize(canvas: HTMLCanvasElement): void {
   const width = Math.round(canvas.clientWidth * devicePixelRatio);
   const height = Math.round(canvas.clientHeight * devicePixelRatio);

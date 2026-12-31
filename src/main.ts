@@ -13,17 +13,17 @@ const canvas = document.querySelector<HTMLCanvasElement>('#game');
 const ctx = canvas?.getContext('2d');
 if (!canvas || !ctx) throw new Error('Canvas is not available');
 
-// A level can be chosen in the address, for example ?level=test
 const requested = new URLSearchParams(location.search).get('level') ?? '';
 const level = LEVELS[isLevelName(requested) ? requested : 'first'];
 
-let game = new Game(level);
+const newGame = () => new Game(level, Math.floor(Math.random() * 2 ** 32));
+let game = newGame();
 const keyboard = new Keyboard();
 const sound = new Sound();
 const clock = new TickClock(1000 / TICKS_PER_SECOND);
 
 function restart(): void {
-  game = new Game(level);
+  game = newGame();
   keyboard.releaseAll();
 }
 

@@ -13,7 +13,6 @@ function setText(id: string, text: string): void {
   if (element.textContent !== text) element.textContent = text;
 }
 
-/** Shows score, diamonds and time above the cave, and a message when the level ends. */
 export function updateHud(state: GameState, muted: boolean): void {
   setText('diamonds', `${state.diamondsCollected}/${state.diamondsNeeded}`);
   setText('score', String(state.score));

@@ -10,7 +10,7 @@ export class Sound {
     return this.isMuted;
   }
 
-  /** Must be called from a key press: browsers block sound before that. */
+  // Browsers block sound until a key is pressed.
   unlock(): void {
     this.audio ??= new AudioContext();
     if (this.audio.state === 'suspended') void this.audio.resume();
@@ -21,7 +21,6 @@ export class Sound {
     saveMuted(this.isMuted);
   }
 
-  /** Several events of the same kind in one tick make one sound. */
   play(events: readonly GameEvent[]): void {
     if (this.isMuted || !this.audio) return;
     for (const event of new Set(events)) playSound(this.audio, event);

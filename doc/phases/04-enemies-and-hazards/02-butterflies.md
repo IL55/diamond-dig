@@ -14,5 +14,5 @@ Add an enemy that turns into diamonds.
 
 ## Acceptance criteria
 
-- [ ] Its path is tested
-- [ ] Diamonds from the explosion can be collected
+- [x] Its path is tested
+- [x] Diamonds from the explosion can be collected

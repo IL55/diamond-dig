@@ -26,7 +26,7 @@ export const first: Level = {
 %. ... ........o....oo.o***o..... ..o..%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 `,
-  timeLimit: 150 * TICKS_PER_SECOND,
+  timeLimitTicks: 150 * TICKS_PER_SECOND,
   diamondsNeeded: 12,
   pointsPerDiamond: 10,
 };

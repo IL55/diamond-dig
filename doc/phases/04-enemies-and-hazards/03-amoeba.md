@@ -16,5 +16,5 @@ Add a growing hazard.
 
 ## Acceptance criteria
 
-- [ ] The same seed gives the same growth
-- [ ] Both conversions are tested
+- [x] The same seed gives the same growth
+- [x] Both conversions are tested

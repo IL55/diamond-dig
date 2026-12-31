@@ -1,15 +1,13 @@
-/** Turns real time into a whole number of game ticks, whatever the screen refresh rate. */
 export class TickClock {
   private last: number | undefined;
   private pending = 0;
 
   constructor(
     private readonly tickMs: number,
-    /** Time beyond this many ticks is dropped, for example after the tab was hidden. */
+    // Browsers pause hidden tabs, which would otherwise cause a burst of ticks on return.
     private readonly maxTicks = 2,
   ) {}
 
-  /** Returns how many ticks to run now. */
   advance(nowMs: number): number {
     this.pending += nowMs - (this.last ?? nowMs);
     this.last = nowMs;

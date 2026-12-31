@@ -1,7 +1,6 @@
 import type { GameEvent } from '../../state/types';
 import { type Noise, SOUNDS, type Tone } from './sounds';
 
-/** Schedules the sound for one event. Works with a live or an offline audio context. */
 export function playSound(audio: BaseAudioContext, event: GameEvent): void {
   for (const part of SOUNDS[event]) {
     if (part.type === 'noise') playNoise(audio, part);
@@ -27,15 +26,15 @@ function playNoise(audio: BaseAudioContext, noise: Noise): void {
   source.buffer = createNoise(audio, noise.length);
   const filter = audio.createBiquadFilter();
   filter.type = 'lowpass';
-  filter.frequency.value = noise.below;
+  filter.frequency.value = noise.lowpassHz;
   source.connect(filter).connect(createFade(audio, noise.volume, start, start + noise.length));
   source.start(start);
 }
 
-/** Volume that fades to silence, which avoids clicks. */
 function createFade(audio: BaseAudioContext, volume: number, start: number, end: number): GainNode {
   const gain = audio.createGain();
   gain.gain.setValueAtTime(volume, start);
+  // Stopping at full volume would click.
   gain.gain.exponentialRampToValueAtTime(0.001, end);
   gain.connect(audio.destination);
   return gain;

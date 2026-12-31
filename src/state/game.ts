@@ -1,16 +1,13 @@
+import { updateAmoeba } from './rules/amoeba';
+import { updateEnemy } from './rules/enemy';
 import { updateExplosion } from './rules/explosion';
 import { updateFalling } from './rules/falling';
+import { updateMagicWalls } from './rules/magicWall';
 import { movePlayer } from './rules/player';
 import type { Command } from './types';
 import { World } from './world';
 
-/** Runs a level: decides the order in which the rules are applied. */
 export class Game extends World {
-  /**
-   * Advances one step, with one command per player. Players move first, in order,
-   * then the cave is updated row by row from the top left.
-   * After a loss the cave keeps moving, so explosions can finish, but players do not.
-   */
   tick(commands: readonly Command[]): void {
     if (this.status === 'won') {
       this.events = [];
@@ -26,11 +23,15 @@ export class Game extends World {
       }
     }
 
+    // Also runs after a loss, so explosions can finish.
     for (let y = 0; y < this.height; y++) {
       for (let x = 0; x < this.width; x++) {
         if (!this.isUpdated(x, y)) this.updateCell(x, y);
       }
     }
+
+    updateAmoeba(this);
+    updateMagicWalls(this);
 
     if (this.status === 'playing') {
       this.timeLeft--;
@@ -44,6 +45,9 @@ export class Game extends World {
       case 'boulder':
       case 'diamond':
         return updateFalling(this, x, y, cell);
+      case 'firefly':
+      case 'butterfly':
+        return updateEnemy(this, x, y, cell);
       case 'explosion':
         return updateExplosion(this, x, y, cell);
     }

@@ -15,5 +15,5 @@ Add an enemy that follows walls and explodes.
 
 ## Acceptance criteria
 
-- [ ] Its path around a room and an obstacle is tested
-- [ ] Its explosion follows the phase 02 explosion rules
+- [x] Its path around a room and an obstacle is tested
+- [x] Its explosion follows the phase 02 explosion rules

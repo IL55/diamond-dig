@@ -30,7 +30,7 @@ describe('diamonds, exit and time', () => {
   });
 
   test('running out of time loses the level', () => {
-    const g = play(game(['1 '], { timeLimit: 2 }), 'none');
+    const g = play(game(['1 '], { timeLimitTicks: 2 }), 'none');
     expect(g).toMatchObject({ status: 'playing', timeLeft: 1 });
     play(g, 'none');
     expect(g).toMatchObject({ status: 'lost', timeLeft: 0 });

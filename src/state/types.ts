@@ -1,15 +1,23 @@
 import type { Cell, Position } from './cave/cell';
+import type { Direction } from './directions';
 
-export type Command = 'up' | 'down' | 'left' | 'right' | 'none';
+export type Command = Direction | 'none';
 export type LevelStatus = 'playing' | 'won' | 'lost';
-/** Something that happened during a tick, so the view can react to it, for example with sound. */
-export type GameEvent = 'dig' | 'collect' | 'push' | 'land' | 'explode' | 'exitOpen' | 'won' | 'lost';
+export type GameEvent =
+  | 'dig'
+  | 'collect'
+  | 'push'
+  | 'land'
+  | 'explode'
+  | 'magic'
+  | 'exitOpen'
+  | 'won'
+  | 'lost';
 export type PlayerStatus = 'playing' | 'exited' | 'dead';
 
 export interface Level {
   readonly map: string;
-  /** In ticks. */
-  readonly timeLimit: number;
+  readonly timeLimitTicks: number;
   readonly diamondsNeeded: number;
   readonly pointsPerDiamond: number;
 }
@@ -18,7 +26,6 @@ export interface PlayerState extends Position {
   readonly status: PlayerStatus;
 }
 
-/** Everything the view may read. */
 export interface GameState {
   readonly width: number;
   readonly height: number;
@@ -28,10 +35,9 @@ export interface GameState {
   readonly diamondsCollected: number;
   readonly diamondsNeeded: number;
   readonly exitOpen: boolean;
+  readonly magicWallActive: boolean;
   readonly status: LevelStatus;
   readonly players: readonly PlayerState[];
-  /** What happened in the latest tick. */
   readonly events: readonly GameEvent[];
-  /** Anything outside the cave is steel wall. */
   cellAt(x: number, y: number): Cell;
 }

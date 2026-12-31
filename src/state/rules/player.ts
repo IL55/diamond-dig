@@ -1,15 +1,8 @@
-import type { Position } from '../cave/cell';
+import { STEPS } from '../directions';
 import type { Command } from '../types';
 import { type World, noPush } from '../world';
 import { collectDiamond } from './diamonds';
 import { pushBoulder } from './pushing';
-
-const STEPS: Readonly<Record<Exclude<Command, 'none'>, Position>> = {
-  up: { x: 0, y: -1 },
-  down: { x: 0, y: 1 },
-  left: { x: -1, y: 0 },
-  right: { x: 1, y: 0 },
-};
 
 export function movePlayer(world: World, index: number, command: Command): void {
   const player = world.players[index];

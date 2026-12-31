@@ -1,6 +1,5 @@
 import type { Keyboard } from './keyboard';
 
-/** Connects the browser's keyboard. `actions` are for keys that do something once, such as restart. */
 export function listen(
   keyboard: Keyboard,
   actions: Readonly<Record<string, () => void>>,

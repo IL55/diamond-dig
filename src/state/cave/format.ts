@@ -1,7 +1,6 @@
 import type { Cell } from './cell';
 import { charFor } from './characters';
 
-/** Turns a cave back into text, for tests and debugging. */
 export function formatCave(cave: {
   readonly width: number;
   readonly height: number;

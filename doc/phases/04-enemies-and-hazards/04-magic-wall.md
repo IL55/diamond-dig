@@ -14,5 +14,5 @@ Add a wall that swaps boulders and diamonds.
 
 ## Acceptance criteria
 
-- [ ] Objects vanish when the cell below the wall is blocked
-- [ ] After its time runs out, objects no longer pass
+- [x] Objects vanish when the cell below the wall is blocked
+- [x] After its time runs out, objects no longer pass

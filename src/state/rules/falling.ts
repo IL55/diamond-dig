@@ -1,16 +1,21 @@
-import type { Cell } from '../cave/cell';
+import type { Cell, CellOf } from '../cave/cell';
 import type { World } from '../world';
+import { explodeEnemy } from './enemy';
 import { explode } from './explosion';
+import { enterMagicWall } from './magicWall';
 
-type Falling = Extract<Cell, { readonly falling: boolean }>;
+type Falling = CellOf<'boulder' | 'diamond'>;
 
-/** Boulders and diamonds fall, roll off round things, and kill players they fall on. */
 export function updateFalling(world: World, x: number, y: number, cell: Falling): void {
   const below = world.cellAt(x, y + 1);
   if (below.kind === 'empty') {
     drop(world, x, y, x, y + 1, cell);
   } else if (cell.falling && below.kind === 'player') {
-    explode(world, x, y + 1);
+    explode(world, x, y + 1, 'empty');
+  } else if (cell.falling && (below.kind === 'firefly' || below.kind === 'butterfly')) {
+    explodeEnemy(world, x, y + 1, below);
+  } else if (cell.falling && below.kind === 'magicWall') {
+    enterMagicWall(world, x, y, cell);
   } else if (isRounded(below) && canRoll(world, x, y, -1)) {
     drop(world, x, y, x - 1, y, cell);
   } else if (isRounded(below) && canRoll(world, x, y, 1)) {
@@ -21,7 +26,6 @@ export function updateFalling(world: World, x: number, y: number, cell: Falling)
   }
 }
 
-/** Objects roll off these cells, but not off something that is still falling. */
 function isRounded(cell: Cell): boolean {
   return cell.kind === 'wall' || ((cell.kind === 'boulder' || cell.kind === 'diamond') && !cell.falling);
 }

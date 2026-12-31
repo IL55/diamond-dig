@@ -4,13 +4,10 @@ import { CELLS } from './characters';
 export interface Cave {
   readonly width: number;
   readonly height: number;
-  /** Row by row, from the top left. */
   readonly cells: Cell[];
-  /** Start positions: player 1, then player 2 if there is one. */
   readonly players: readonly Position[];
 }
 
-/** Creates a cave from a text map. A line break before the first row or after the last is ignored. */
 export function parseCave(map: string): Cave {
   const rows = map.replace(/^\r?\n|\r?\n$/g, '').split(/\r?\n/);
   const width = rows[0]?.length ?? 0;

@@ -17,7 +17,7 @@ describe('events', () => {
   });
 
   test('running out of time is reported once', () => {
-    const g = play(game(['1'], { timeLimit: 1 }), 'none');
+    const g = play(game(['1'], { timeLimitTicks: 1 }), 'none');
     expect(g.events).toEqual(['lost']);
     expect(play(g, 'none').events).toEqual([]);
   });

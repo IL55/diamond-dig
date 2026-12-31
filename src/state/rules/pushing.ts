@@ -3,7 +3,6 @@ import { PUSH_TICKS } from '../constants';
 import type { Command } from '../types';
 import type { Player, World } from '../world';
 
-/** Pushes a boulder sideways. Returns whether it moved, which takes a few ticks of pushing. */
 export function pushBoulder(
   world: World,
   player: Player,

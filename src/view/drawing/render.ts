@@ -3,7 +3,6 @@ import { cameraOffset } from './camera';
 import { drawCell } from './cell';
 import { TILE } from './tile';
 
-/** Draws the part of the cave around the given player. */
 export function render(ctx: CanvasRenderingContext2D, state: GameState, playerIndex: number): void {
   const { canvas } = ctx;
   const width = canvas.clientWidth;
@@ -23,7 +22,7 @@ export function render(ctx: CanvasRenderingContext2D, state: GameState, playerIn
     for (let x = firstX; x <= lastX; x++) {
       ctx.save();
       ctx.translate(x * TILE - left, y * TILE - top);
-      drawCell(ctx, state.cellAt(x, y), state.exitOpen);
+      drawCell(ctx, state.cellAt(x, y), state);
       ctx.restore();
     }
   }

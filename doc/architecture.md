@@ -72,7 +72,7 @@ It contains no game rules and never changes the game state directly, only by sen
 2. The game state advances one fixed tick using that command.
 3. The view draws the new state.
 
-Within a tick, players move first, in order, then the cave is updated row by row from the top left. Each object moves at most once per tick.
+Within a tick, players move first, in order, then the cave is updated row by row from the top left, then the amoeba and magic walls. Each object moves at most once per tick.
 
 Drawing may run more often than ticks, so animation can be smooth without affecting the rules.
 
@@ -90,7 +90,7 @@ The game is published on GitHub Pages. It is also built as a single HTML file th
 
 ## Data and assets
 
-Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. The game state parses level text; it does not load files. Map characters: space empty, `.` dirt, `#` wall, `%` steel wall, `o` boulder, `*` diamond, `E` exit, `1` and `2` players. Sprites and sounds belong to the view. Sounds are generated in code with Web Audio, so there are no sound files.
+Levels are text maps, one character per cell, plus settings such as time limit and diamonds needed. The game state parses level text; it does not load files. Map characters: space empty, `.` dirt, `#` wall, `%` steel wall, `o` boulder, `*` diamond, `E` exit, `m` magic wall, `a` amoeba, `f` firefly, `b` butterfly, `1` and `2` players. Any level can be opened by name, for example `?level=fireflies`. Sprites and sounds belong to the view. Sounds are generated in code with Web Audio, so there are no sound files.
 
 ## Testing
 

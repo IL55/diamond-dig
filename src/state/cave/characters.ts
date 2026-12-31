@@ -1,6 +1,5 @@
 import { type Cell, EMPTY, STEEL } from './cell';
 
-/** The map character for each cell a level can contain. */
 export const CELLS: ReadonlyMap<string, Cell> = new Map<string, Cell>([
   [' ', EMPTY],
   ['.', { kind: 'dirt' }],
@@ -9,6 +8,10 @@ export const CELLS: ReadonlyMap<string, Cell> = new Map<string, Cell>([
   ['o', { kind: 'boulder', falling: false }],
   ['*', { kind: 'diamond', falling: false }],
   ['E', { kind: 'exit' }],
+  ['m', { kind: 'magicWall' }],
+  ['a', { kind: 'amoeba' }],
+  ['f', { kind: 'firefly', direction: 'left' }],
+  ['b', { kind: 'butterfly', direction: 'down' }],
   ['1', { kind: 'player', player: 0 }],
   ['2', { kind: 'player', player: 1 }],
 ]);

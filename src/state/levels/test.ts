@@ -1,7 +1,6 @@
 import { TICKS_PER_SECOND } from '../constants';
 import type { Level } from '../types';
 
-/** Used by the integration tests. */
 export const test: Level = {
   map: `
 %%%%%%%%
@@ -10,7 +9,7 @@ export const test: Level = {
 %  1*E.%
 %%%%%%%%
 `,
-  timeLimit: 60 * TICKS_PER_SECOND,
+  timeLimitTicks: 60 * TICKS_PER_SECOND,
   diamondsNeeded: 1,
   pointsPerDiamond: 10,
 };

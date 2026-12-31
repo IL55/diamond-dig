@@ -1,13 +1,17 @@
-/** What a cave cell contains. Cells are never changed in place, only replaced. */
+import type { Direction } from '../directions';
+
 export type Cell =
-  | { readonly kind: 'empty' | 'dirt' | 'wall' | 'steel' | 'exit' }
+  | { readonly kind: 'empty' | 'dirt' | 'wall' | 'steel' | 'exit' | 'magicWall' | 'amoeba' }
   | { readonly kind: 'boulder'; readonly falling: boolean }
   | { readonly kind: 'diamond'; readonly falling: boolean }
   | { readonly kind: 'player'; readonly player: number }
-  | { readonly kind: 'explosion'; readonly ticksLeft: number };
+  | { readonly kind: 'firefly'; readonly direction: Direction }
+  | { readonly kind: 'butterfly'; readonly direction: Direction }
+  | { readonly kind: 'explosion'; readonly ticksLeft: number; readonly leaves: ExplosionLeaves };
 
-/** A cell of the given kind, for example CellOf<'boulder'>. */
-export type CellOf<K extends Cell['kind']> = Extract<Cell, { readonly kind: K }>;
+export type ExplosionLeaves = 'empty' | 'diamond';
+
+export type CellOf<K extends Cell['kind']> = Cell & { readonly kind: K };
 
 export interface Position {
   readonly x: number;

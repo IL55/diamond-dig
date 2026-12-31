@@ -1,6 +1,5 @@
 import { TILE } from './tile';
 
-/** Fills the whole cell. */
 export function fill(ctx: CanvasRenderingContext2D, colour: string): void {
   ctx.fillStyle = colour;
   ctx.fillRect(0, 0, TILE, TILE);

@@ -1,47 +1,53 @@
 import { type Cell, EMPTY, STEEL } from './cave/cell';
 import { parseCave } from './cave/parse';
+import { Random } from './random';
 import type { Command, GameEvent, GameState, Level, LevelStatus, PlayerStatus } from './types';
 
 export interface Player {
   x: number;
   y: number;
   status: PlayerStatus;
-  /** How long the player has been pushing a boulder, and which way. */
   push: { direction: Command; ticks: number };
 }
 
 export const noPush = (): Player['push'] => ({ direction: 'none', ticks: 0 });
 
-/** All the data of a running level. The files in rules/ change it; the view only sees GameState. */
 export class World implements GameState {
   readonly width: number;
   readonly height: number;
   readonly diamondsNeeded: number;
   readonly pointsPerDiamond: number;
   readonly players: Player[];
+  readonly random: Random;
   ticks = 0;
   timeLeft: number;
   score = 0;
   diamondsCollected = 0;
   status: LevelStatus = 'playing';
   events: GameEvent[] = [];
+  magicWallTicksLeft: number | undefined;
 
   private readonly cells: Cell[];
   private readonly updated = new Set<number>();
 
-  constructor(level: Level) {
+  constructor(level: Level, seed = 1) {
     const cave = parseCave(level.map);
     this.width = cave.width;
     this.height = cave.height;
     this.cells = cave.cells;
     this.players = cave.players.map((p) => ({ ...p, status: 'playing', push: noPush() }));
-    this.timeLeft = level.timeLimit;
+    this.random = new Random(seed);
+    this.timeLeft = level.timeLimitTicks;
     this.diamondsNeeded = level.diamondsNeeded;
     this.pointsPerDiamond = level.pointsPerDiamond;
   }
 
   get exitOpen(): boolean {
     return this.diamondsCollected >= this.diamondsNeeded;
+  }
+
+  get magicWallActive(): boolean {
+    return (this.magicWallTicksLeft ?? 0) > 0;
   }
 
   startTick(): void {
@@ -69,7 +75,7 @@ export class World implements GameState {
     this.set(x, y, EMPTY);
   }
 
-  /** Sets a cell that must not be updated again in this tick, so nothing moves twice. */
+  // Without this, an object that moved down or right would move again in the same scan.
   setUpdated(x: number, y: number, cell: Cell): void {
     this.set(x, y, cell);
     this.updated.add(y * this.width + x);

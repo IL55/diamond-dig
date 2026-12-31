@@ -11,12 +11,10 @@ const KEYS: Readonly<Record<string, Command>> = {
   KeyD: 'right',
 };
 
-/** Remembers which movement keys are held. The latest key pressed wins. */
 export class Keyboard {
   private held: string[] = [];
   private tapped: Command | undefined;
 
-  /** Returns whether this is a movement key. */
   press(code: string): boolean {
     const command = KEYS[code];
     if (!command) return false;
@@ -36,7 +34,6 @@ export class Keyboard {
     this.tapped = undefined;
   }
 
-  /** The command for the next tick. Includes a key pressed and released since the last tick. */
   next(): Command {
     const command = this.tapped ?? KEYS[this.held.at(-1) ?? ''] ?? 'none';
     this.tapped = undefined;
