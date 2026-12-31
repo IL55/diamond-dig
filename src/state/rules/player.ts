@@ -2,6 +2,7 @@ import { STEPS } from '../directions';
 import type { Command } from '../types';
 import { type World, noPush } from '../world';
 import { collectDiamond } from './diamonds';
+import { grab, isGrab } from './grabbing';
 import { pushBoulder } from './pushing';
 
 export function movePlayer(world: World, index: number, command: Command): void {
@@ -10,6 +11,7 @@ export function movePlayer(world: World, index: number, command: Command): void 
   const previousPush = player.push;
   player.push = noPush();
   if (player.status !== 'playing' || command === 'none') return;
+  if (isGrab(command)) return grab(world, player, command);
 
   const step = STEPS[command];
   const x = player.x + step.x;

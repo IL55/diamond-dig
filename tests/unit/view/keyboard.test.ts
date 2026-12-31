@@ -34,6 +34,32 @@ describe('keyboard', () => {
     expect(keys.next()).toBe('none');
   });
 
+  test.each(['ShiftLeft', 'ShiftRight'])('%s with a direction grabs', (shift) => {
+    const keys = new Keyboard();
+    keys.press(shift);
+    expect(keys.next()).toBe('none');
+    keys.press('ArrowLeft');
+    expect([keys.next(), keys.next()]).toEqual(['grab-left', 'grab-left']);
+    keys.release(shift);
+    expect(keys.next()).toBe('left');
+  });
+
+  test('grabs when Shift is pressed just after the direction', () => {
+    const keys = new Keyboard();
+    keys.press('ArrowLeft');
+    keys.press('ShiftLeft');
+    expect(keys.next()).toBe('grab-left');
+  });
+
+  test('a quick Shift tap between ticks still grabs', () => {
+    const keys = new Keyboard();
+    keys.press('ShiftLeft');
+    keys.press('ArrowLeft');
+    keys.release('ArrowLeft');
+    keys.release('ShiftLeft');
+    expect([keys.next(), keys.next()]).toEqual(['grab-left', 'none']);
+  });
+
   test('ignores other keys', () => {
     expect(new Keyboard().press('KeyQ')).toBe(false);
   });

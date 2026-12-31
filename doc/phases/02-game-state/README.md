@@ -12,6 +12,7 @@ The core rules work and are tested without a screen.
 - [x] [04 Pushing boulders](04-pushing-boulders.md)
 - [x] [05 Diamonds, exit, score and time](05-diamonds-exit-time.md)
 - [x] [06 Death and explosions](06-death-and-explosions.md)
+- [x] [07 Grabbing](07-grabbing.md)
 
 ## Done when
 

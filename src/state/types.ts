@@ -1,7 +1,8 @@
 import type { Cell, Position } from './cave/cell';
 import type { Direction } from './directions';
 
-export type Command = Direction | 'none';
+export type GrabCommand = `grab-${Direction}`;
+export type Command = Direction | GrabCommand | 'none';
 export type LevelStatus = 'playing' | 'won' | 'lost';
 export type GameEvent =
   | 'dig'

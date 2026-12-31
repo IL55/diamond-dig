@@ -57,7 +57,7 @@ Handles everything the player sees, hears and presses:
 
 - draws the current game state, including the score and time display
 - plays animations and sound
-- turns key presses into commands such as "move left"
+- turns key presses into commands such as "move left" or "grab left"
 
 It contains no game rules and never changes the game state directly, only by sending commands.
 

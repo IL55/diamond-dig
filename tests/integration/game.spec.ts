@@ -37,6 +37,18 @@ test('win a level with the keyboard, then restart', async ({ page }) => {
   await winTestLevel(page);
 });
 
+test('grab a diamond with Shift without moving', async ({ page }) => {
+  await page.goto('/?level=test');
+  await expect(page.locator('#diamonds')).toHaveText('0/1');
+  await page.keyboard.down('Shift');
+  await page.keyboard.down('ArrowRight');
+  await expect(page.locator('#diamonds')).toHaveText('1/1');
+  await page.waitForTimeout(400); // Long enough to reach the exit if the player were moving.
+  await expect(message(page)).toBeEmpty();
+  await page.keyboard.up('Shift');
+  await expect(message(page)).toContainText('You won');
+});
+
 test('lose a level under a falling boulder', async ({ page }) => {
   await page.goto('/?level=test');
   await expect(page.locator('#diamonds')).toHaveText('0/1');
