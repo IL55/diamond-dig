@@ -4,8 +4,8 @@ import type { Level } from '../types';
 export const fireflies: Level = {
   map: `
 %%%%%%%%%%%%%%%%
-%1....    ...o.%
-%.....  f ...*.%
+%1....  f ...o.%
+%.....    ...*.%
 %..o..    .....%
 %..*...........%
 %....   *  ..o.%

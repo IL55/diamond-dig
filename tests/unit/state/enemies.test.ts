@@ -18,9 +18,24 @@ describe.each([
     const corners = cells.filter((p) => p.x !== 2 && p.y !== 2).map((p) => `${p.x},${p.y}`);
     const order = [...new Set(corners)];
     expect(order).toEqual(
-      kind === 'firefly' ? ['1,3', '1,1', '3,1', '3,3'] : ['1,3', '3,3', '3,1', '1,1'],
+      kind === 'firefly' ? ['1,1', '3,1', '3,3', '1,3'] : ['3,3', '3,1', '1,1', '1,3'],
     );
     expect(cells.some((p) => p.x === 2 && p.y === 2)).toBe(false);
+  });
+
+  test.each([
+    ['top left', 1, 1],
+    ['top right', 4, 1],
+    ['bottom left', 1, 4],
+    ['bottom right', 4, 4],
+    ['top side', 2, 1],
+    ['right side', 4, 2],
+    ['bottom side', 3, 4],
+    ['left side', 1, 3],
+  ])('goes round the whole room when it starts at the %s', (_, x, y) => {
+    const map = ['%%%%%%', '%    %', '%    %', '%    %', '%    %', '%%%%%%', '1%%%%%'];
+    map[y] = map[y]!.slice(0, x) + char + map[y]!.slice(x + 1);
+    expect(new Set(path(map, 16).map((p) => `${p.x},${p.y}`)).size).toBe(12);
   });
 
   test('goes round an obstacle', () => {

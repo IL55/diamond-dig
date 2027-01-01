@@ -1,5 +1,6 @@
 import type { Cell, Position } from './cell';
 import { CELLS } from './characters';
+import { faceAlongWalls } from './facing';
 
 export interface Cave {
   readonly width: number;
@@ -30,5 +31,10 @@ export function parseCave(map: string): Cave {
   });
 
   if (!starts[0]) throw new Error('The map has no player 1');
-  return { width, height: rows.length, cells, players: starts.filter((p) => p !== undefined) };
+  return {
+    width,
+    height: rows.length,
+    cells: faceAlongWalls(cells, width),
+    players: starts.filter((p) => p !== undefined),
+  };
 }
