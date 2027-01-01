@@ -26,5 +26,6 @@ export const staircase: Level = {
 `,
   timeLimitTicks: 110 * TICKS_PER_SECOND,
   diamondsNeeded: 21,
+  maxDiamondsNeeded: 32,
   pointsPerDiamond: 10,
 };

@@ -26,5 +26,6 @@ export const crossfire: Level = {
 `,
   timeLimitTicks: 160 * TICKS_PER_SECOND,
   diamondsNeeded: 14,
+  maxDiamondsNeeded: 22,
   pointsPerDiamond: 10,
 };

@@ -26,6 +26,7 @@ export const orbits: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 39,
+  maxDiamondsNeeded: 55,
   pointsPerDiamond: 10,
   theme: 'space',
 };

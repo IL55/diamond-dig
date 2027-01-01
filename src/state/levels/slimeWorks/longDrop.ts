@@ -28,6 +28,6 @@ export const longDrop: Level = {
 `,
   timeLimitTicks: 170 * TICKS_PER_SECOND,
   diamondsNeeded: 32,
-  maxDiamondsNeeded: 33,
+  maxDiamondsNeeded: 34,
   pointsPerDiamond: 10,
 };

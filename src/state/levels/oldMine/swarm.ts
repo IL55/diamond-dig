@@ -19,5 +19,6 @@ export const swarm: Level = {
 `,
   timeLimitTicks: 70 * TICKS_PER_SECOND,
   diamondsNeeded: 6,
+  maxDiamondsNeeded: 12,
   pointsPerDiamond: 10,
 };

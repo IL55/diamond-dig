@@ -27,5 +27,6 @@ export const clockwork: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 16,
+  maxDiamondsNeeded: 24,
   pointsPerDiamond: 10,
 };

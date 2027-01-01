@@ -20,6 +20,5 @@ export const lastDrop: Level = {
 `,
   timeLimitTicks: 70 * TICKS_PER_SECOND,
   diamondsNeeded: 9,
-  maxDiamondsNeeded: 9,
   pointsPerDiamond: 10,
 };

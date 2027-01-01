@@ -28,5 +28,6 @@ export const grandTour: Level = {
 `,
   timeLimitTicks: 200 * TICKS_PER_SECOND,
   diamondsNeeded: 20,
+  maxDiamondsNeeded: 28,
   pointsPerDiamond: 10,
 };

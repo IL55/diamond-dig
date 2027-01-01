@@ -26,6 +26,7 @@ export const alienNest: Level = {
 `,
   timeLimitTicks: 90 * TICKS_PER_SECOND,
   diamondsNeeded: 20,
+  maxDiamondsNeeded: 37,
   pointsPerDiamond: 10,
   theme: 'space',
 };

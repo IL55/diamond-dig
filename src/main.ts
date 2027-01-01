@@ -1,7 +1,7 @@
 import type { GuestAction } from './net/messages';
 import { Online } from './online/online';
 import { Campaign } from './state/campaign';
-import { tickMs } from './state/difficulty';
+import { TICKS_PER_SECOND } from './state/constants';
 import type { Direction } from './state/directions';
 import { LEVELS, type LevelName, isLevelName } from './state/levels';
 import { CO_OP_SERIES, SERIES } from './state/series';
@@ -63,7 +63,7 @@ const flow = new ScreenFlow({
 const controls = new Controls();
 const sound = new Sound();
 const wholeCave = new SavedSwitch('diamond-dig-whole-cave');
-const clock = new TickClock(tickMs(savedDifficulty.current));
+const clock = new TickClock(1000 / TICKS_PER_SECOND);
 
 const online = new Online(flow);
 const connectScreen = new ConnectScreen((role, channel) => online.start(role, channel));
@@ -144,7 +144,6 @@ function advance(now: number): void {
   online.host?.checkConnection();
   const { campaign } = flow;
   const playerCount = campaign.game.players.length;
-  clock.tickMs = tickMs(campaign.difficulty);
   if (flow.mode !== 'playing') {
     clock.skip(now);
     // Without this, a key tapped during a pause would move a player afterwards.

@@ -1,4 +1,3 @@
-// Seconds as shown in the game. They pass faster at higher difficulties.
 export const TICKS_PER_SECOND = 7;
 export const START_LIVES = 3;
 export const EXTRA_LIFE_POINTS = 200;

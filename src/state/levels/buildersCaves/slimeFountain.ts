@@ -25,6 +25,7 @@ export const slimeFountain: Level = {
 `,
   timeLimitTicks: 110 * TICKS_PER_SECOND,
   diamondsNeeded: 29,
+  maxDiamondsNeeded: 41,
   pointsPerDiamond: 10,
   settings: { slimeChance: 1 / 12 },
 };

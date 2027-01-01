@@ -26,5 +26,6 @@ export const castle: Level = {
 `,
   timeLimitTicks: 230 * TICKS_PER_SECOND,
   diamondsNeeded: 28,
+  maxDiamondsNeeded: 43,
   pointsPerDiamond: 10,
 };

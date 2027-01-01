@@ -26,5 +26,6 @@ export const guards: Level = {
 `,
   timeLimitTicks: 150 * TICKS_PER_SECOND,
   diamondsNeeded: 9,
+  maxDiamondsNeeded: 14,
   pointsPerDiamond: 10,
 };

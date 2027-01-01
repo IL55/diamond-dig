@@ -21,5 +21,6 @@ export const dig: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 12,
+  maxDiamondsNeeded: 18,
   pointsPerDiamond: 10,
 };

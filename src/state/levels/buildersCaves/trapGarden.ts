@@ -26,5 +26,6 @@ export const trapGarden: Level = {
 `,
   timeLimitTicks: 90 * TICKS_PER_SECOND,
   diamondsNeeded: 29,
+  maxDiamondsNeeded: 44,
   pointsPerDiamond: 10,
 };

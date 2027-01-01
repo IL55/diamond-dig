@@ -22,6 +22,7 @@ export const dripNest: Level = {
 `,
   timeLimitTicks: 140 * TICKS_PER_SECOND,
   diamondsNeeded: 13,
+  maxDiamondsNeeded: 21,
   pointsPerDiamond: 10,
   settings: { slimeChance: 1 / 24 },
 };

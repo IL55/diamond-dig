@@ -3,17 +3,16 @@ import type { Level } from './types';
 export type Difficulty = 1 | 2 | 3 | 4 | 5;
 
 interface DifficultySettings {
-  readonly ticksPerSecond: number;
   readonly timePercent: number;
-  readonly diamondsPercent: number;
+  diamondsNeeded(normal: number, most: number): number;
 }
 
 const SETTINGS: Readonly<Record<Difficulty, DifficultySettings>> = {
-  1: { ticksPerSecond: 7, timePercent: 100, diamondsPercent: 100 },
-  2: { ticksPerSecond: 8, timePercent: 90, diamondsPercent: 100 },
-  3: { ticksPerSecond: 9, timePercent: 80, diamondsPercent: 110 },
-  4: { ticksPerSecond: 10, timePercent: 70, diamondsPercent: 120 },
-  5: { ticksPerSecond: 11, timePercent: 60, diamondsPercent: 130 },
+  1: { timePercent: 100, diamondsNeeded: (normal) => normal * 0.75 },
+  2: { timePercent: 90, diamondsNeeded: (normal) => normal * 0.875 },
+  3: { timePercent: 80, diamondsNeeded: (normal) => normal },
+  4: { timePercent: 70, diamondsNeeded: (normal, most) => (normal + most) / 2 },
+  5: { timePercent: 60, diamondsNeeded: (_, most) => most },
 };
 
 export const EASIEST: Difficulty = 1;
@@ -23,16 +22,11 @@ export function isDifficulty(value: number): value is Difficulty {
   return Object.hasOwn(SETTINGS, value);
 }
 
-export function tickMs(difficulty: Difficulty): number {
-  return 1000 / SETTINGS[difficulty].ticksPerSecond;
-}
-
 export function atDifficulty(level: Level, difficulty: Difficulty): Level {
-  const { timePercent, diamondsPercent } = SETTINGS[difficulty];
-  const wanted = Math.ceil((level.diamondsNeeded * diamondsPercent) / 100);
+  const { timePercent, diamondsNeeded } = SETTINGS[difficulty];
   return {
     ...level,
     timeLimitTicks: Math.round((level.timeLimitTicks * timePercent) / 100),
-    diamondsNeeded: Math.min(wanted, level.maxDiamondsNeeded ?? wanted),
+    diamondsNeeded: Math.round(diamondsNeeded(level.diamondsNeeded, level.maxDiamondsNeeded ?? level.diamondsNeeded)),
   };
 }

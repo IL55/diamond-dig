@@ -26,6 +26,7 @@ export const acidLake: Level = {
 `,
   timeLimitTicks: 170 * TICKS_PER_SECOND,
   diamondsNeeded: 33,
+  maxDiamondsNeeded: 55,
   pointsPerDiamond: 10,
   settings: { slimeChance: 1 / 8 },
 };

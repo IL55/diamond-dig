@@ -22,5 +22,6 @@ export const drizzle: Level = {
 `,
   timeLimitTicks: 130 * TICKS_PER_SECOND,
   diamondsNeeded: 16,
+  maxDiamondsNeeded: 22,
   pointsPerDiamond: 10,
 };

@@ -24,6 +24,6 @@ export const rockfall: Level = {
 `,
   timeLimitTicks: 130 * TICKS_PER_SECOND,
   diamondsNeeded: 12,
-  maxDiamondsNeeded: 13,
+  maxDiamondsNeeded: 14,
   pointsPerDiamond: 10,
 };

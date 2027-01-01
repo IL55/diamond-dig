@@ -20,7 +20,6 @@ export const shortFuse: Level = {
 `,
   timeLimitTicks: 100 * TICKS_PER_SECOND,
   diamondsNeeded: 7,
-  maxDiamondsNeeded: 7,
   pointsPerDiamond: 10,
   settings: { magicWallTicks: 10 * TICKS_PER_SECOND },
 };

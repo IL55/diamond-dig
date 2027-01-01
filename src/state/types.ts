@@ -26,7 +26,7 @@ export interface Level {
   readonly map: string;
   readonly timeLimitTicks: number;
   readonly diamondsNeeded: number;
-  // For caves that cannot give the extra diamonds of the harder difficulties.
+  // Needed at the hardest difficulty: as many as a solver could collect. Left out when the cave gives no more.
   readonly maxDiamondsNeeded?: number;
   readonly pointsPerDiamond: number;
   readonly settings?: Partial<CaveSettings>;

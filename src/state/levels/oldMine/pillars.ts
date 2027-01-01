@@ -24,5 +24,6 @@ export const pillars: Level = {
 `,
   timeLimitTicks: 140 * TICKS_PER_SECOND,
   diamondsNeeded: 13,
+  maxDiamondsNeeded: 27,
   pointsPerDiamond: 10,
 };

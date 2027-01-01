@@ -28,5 +28,6 @@ export const butterflies: Level = {
 `,
   timeLimitTicks: 200 * TICKS_PER_SECOND,
   diamondsNeeded: 20,
+  maxDiamondsNeeded: 51,
   pointsPerDiamond: 10,
 };

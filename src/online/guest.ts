@@ -3,7 +3,6 @@ import type { GuestAction, GuestMessage, HostMessage } from '../net/messages';
 import { Playback } from '../net/playback';
 import { RemoteGame, remoteCampaign } from '../net/remoteGame';
 import type { SharedMode, Snapshot } from '../net/snapshot';
-import { EASIEST, tickMs } from '../state/difficulty';
 import type { CampaignState, GameEvent } from '../state/types';
 import { SINGLE_PLAYER_KEYS, isKeyOf } from '../view/input/keys';
 
@@ -14,9 +13,13 @@ export class Guest {
   private game: RemoteGame | undefined;
   private gameNumber = 0;
   private readonly held = new Set<string>();
-  private readonly playback = new Playback(tickMs(EASIEST));
+  private readonly playback: Playback;
 
-  constructor(private readonly connection: Connection<GuestMessage, HostMessage>) {
+  constructor(
+    private readonly connection: Connection<GuestMessage, HostMessage>,
+    tickMs: number,
+  ) {
+    this.playback = new Playback(tickMs);
     connection.onMessage = (snapshot) => this.playback.add(snapshot);
   }
 
@@ -63,7 +66,6 @@ export class Guest {
     else this.game = new RemoteGame(snapshot);
     this.gameNumber = snapshot.gameNumber;
     this.mode = snapshot.mode;
-    this.playback.tickMs = tickMs(snapshot.campaign.difficulty);
     this.campaign = remoteCampaign(snapshot, this.game);
     return isNewTick ? snapshot.game.events : [];
   }

@@ -8,7 +8,7 @@ export class Playback {
   private shown: Snapshot | undefined;
   private shownAt = 0;
 
-  constructor(public tickMs: number) {}
+  constructor(private readonly tickMs: number) {}
 
   add(snapshot: Snapshot): void {
     this.waiting.push(snapshot);

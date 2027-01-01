@@ -20,5 +20,6 @@ export const openDoor: Level = {
 `,
   timeLimitTicks: 150 * TICKS_PER_SECOND,
   diamondsNeeded: 14,
+  maxDiamondsNeeded: 21,
   pointsPerDiamond: 10,
 };

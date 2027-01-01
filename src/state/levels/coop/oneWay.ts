@@ -26,6 +26,6 @@ export const oneWay: Level = {
 `,
   timeLimitTicks: 200 * TICKS_PER_SECOND,
   diamondsNeeded: 26,
-  maxDiamondsNeeded: 28,
+  maxDiamondsNeeded: 31,
   pointsPerDiamond: 10,
 };

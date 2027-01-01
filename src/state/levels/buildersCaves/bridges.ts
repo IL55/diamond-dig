@@ -26,5 +26,6 @@ export const bridges: Level = {
 `,
   timeLimitTicks: 110 * TICKS_PER_SECOND,
   diamondsNeeded: 22,
+  maxDiamondsNeeded: 34,
   pointsPerDiamond: 10,
 };

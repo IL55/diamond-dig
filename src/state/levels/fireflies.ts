@@ -15,6 +15,5 @@ export const fireflies: Level = {
 `,
   timeLimitTicks: 90 * TICKS_PER_SECOND,
   diamondsNeeded: 4,
-  maxDiamondsNeeded: 4,
   pointsPerDiamond: 10,
 };

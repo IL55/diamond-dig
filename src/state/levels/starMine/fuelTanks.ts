@@ -26,7 +26,7 @@ export const fuelTanks: Level = {
 `,
   timeLimitTicks: 170 * TICKS_PER_SECOND,
   diamondsNeeded: 25,
-  maxDiamondsNeeded: 26,
+  maxDiamondsNeeded: 27,
   pointsPerDiamond: 10,
   theme: 'space',
   settings: { slimeChance: 1 / 10 },

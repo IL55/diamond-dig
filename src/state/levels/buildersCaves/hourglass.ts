@@ -25,5 +25,6 @@ export const hourglass: Level = {
 `,
   timeLimitTicks: 110 * TICKS_PER_SECOND,
   diamondsNeeded: 20,
+  maxDiamondsNeeded: 28,
   pointsPerDiamond: 10,
 };

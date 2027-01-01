@@ -19,6 +19,5 @@ export const quickNest: Level = {
 `,
   timeLimitTicks: 60 * TICKS_PER_SECOND,
   diamondsNeeded: 9,
-  maxDiamondsNeeded: 9,
   pointsPerDiamond: 10,
 };
