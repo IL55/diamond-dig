@@ -6,9 +6,9 @@ import { drawDiamond } from './cells/diamond';
 import { drawButterfly, drawFirefly } from './cells/enemies';
 import { drawExit, exitLook } from './cells/exit';
 import { drawExplosion } from './cells/explosion';
+import { drawMagicWall } from './cells/magicWall';
 import { drawPlayer } from './cells/player/player';
 import { drawSlime } from './cells/slime';
-import { drawMagicWall } from './cells/terrain';
 import { THEMES } from './cells/themes';
 import type { Motion } from './motion';
 
