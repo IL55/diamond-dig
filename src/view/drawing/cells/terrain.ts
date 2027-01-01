@@ -18,18 +18,13 @@ export function drawGrowingWall(ctx: CanvasRenderingContext2D): void {
   drawBricks(ctx, '#c98a3a', '#5a3a12');
 }
 
-export function drawMagicWall(ctx: CanvasRenderingContext2D, active: boolean, time: number): void {
-  const bright = active && Math.floor(time / 2) % 2 === 0;
-  drawBricks(ctx, active ? '#e0a3ff' : '#8e5aa8', bright ? '#ffffff' : '#46265a');
-}
-
 export function drawSteel(ctx: CanvasRenderingContext2D): void {
   fill(ctx, '#4a5560');
   ctx.fillStyle = '#7d8a96';
   ctx.fillRect(3, 3, TILE - 6, TILE - 6);
 }
 
-function drawBricks(ctx: CanvasRenderingContext2D, brick: string, mortar: string): void {
+export function drawBricks(ctx: CanvasRenderingContext2D, brick: string, mortar: string): void {
   fill(ctx, mortar);
   ctx.fillStyle = brick;
   for (const [x, y, width] of BRICKS) ctx.fillRect(x, y, width, 8);
