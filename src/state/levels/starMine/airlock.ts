@@ -24,6 +24,7 @@ export const airlock: Level = {
 `,
   timeLimitTicks: 90 * TICKS_PER_SECOND,
   diamondsNeeded: 24,
+  maxDiamondsNeeded: 27,
   pointsPerDiamond: 10,
   theme: 'space',
 };

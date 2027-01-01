@@ -28,6 +28,7 @@ export const hullBreach: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 25,
+  maxDiamondsNeeded: 26,
   pointsPerDiamond: 10,
   theme: 'space',
 };

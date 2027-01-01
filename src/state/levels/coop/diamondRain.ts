@@ -24,5 +24,6 @@ export const diamondRain: Level = {
 `,
   timeLimitTicks: 150 * TICKS_PER_SECOND,
   diamondsNeeded: 10,
+  maxDiamondsNeeded: 11,
   pointsPerDiamond: 10,
 };

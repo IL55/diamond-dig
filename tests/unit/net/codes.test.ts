@@ -29,7 +29,7 @@ describe('codes', () => {
     ['empty', () => ''],
     ['cut off', (code: string) => code.slice(0, 80)],
     ['missing its end', (code: string) => code.slice(0, -1)],
-    ['changed', (code: string) => code.replace(/^(DD1\..{20})./, (_, start) => `${start}${code[start.length] === 'x' ? 'y' : 'x'}`)],
+    ['changed', (code: string) => code.replace(/^(DD\d+\..{20})./, (_, start) => `${start}${code[start.length] === 'x' ? 'y' : 'x'}`)],
   ])('a code that is %s is reported as damaged', (_, damage) => {
     expect(() => decodeCode(damage(encodeCode(offer)), 'offer')).toThrow('damaged or incomplete');
   });

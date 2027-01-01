@@ -26,6 +26,7 @@ export const antennas: Level = {
 `,
   timeLimitTicks: 110 * TICKS_PER_SECOND,
   diamondsNeeded: 23,
+  maxDiamondsNeeded: 25,
   pointsPerDiamond: 10,
   theme: 'space',
 };

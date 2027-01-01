@@ -28,5 +28,6 @@ export const switchbacks: Level = {
 `,
   timeLimitTicks: 170 * TICKS_PER_SECOND,
   diamondsNeeded: 14,
+  maxDiamondsNeeded: 15,
   pointsPerDiamond: 10,
 };

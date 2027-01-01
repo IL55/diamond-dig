@@ -20,5 +20,6 @@ export const quickMill: Level = {
 `,
   timeLimitTicks: 70 * TICKS_PER_SECOND,
   diamondsNeeded: 3,
+  maxDiamondsNeeded: 3,
   pointsPerDiamond: 10,
 };

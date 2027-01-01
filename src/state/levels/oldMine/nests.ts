@@ -18,5 +18,6 @@ export const nests: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 9,
+  maxDiamondsNeeded: 9,
   pointsPerDiamond: 10,
 };

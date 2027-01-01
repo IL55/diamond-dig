@@ -26,5 +26,6 @@ export const lockedRooms: Level = {
 `,
   timeLimitTicks: 170 * TICKS_PER_SECOND,
   diamondsNeeded: 24,
+  maxDiamondsNeeded: 26,
   pointsPerDiamond: 10,
 };

@@ -1,5 +1,4 @@
 import { Connection, type ConnectionStatus } from '../net/connection';
-import { TICKS_PER_SECOND } from '../state/constants';
 import type { ScreenFlow } from '../view/screens/flow';
 import { Guest } from './guest';
 import { Host } from './host';
@@ -26,7 +25,7 @@ export class Online {
     this.disconnect();
     if (!continued) this.flow.showTitle();
     if (role === 'host') this.host = new Host(new Connection(channel), this.flow);
-    else this.guest = new Guest(new Connection(channel), 1000 / TICKS_PER_SECOND);
+    else this.guest = new Guest(new Connection(channel));
   }
 
   leave(): void {

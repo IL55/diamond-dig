@@ -24,6 +24,7 @@ export const engineRoom: Level = {
 `,
   timeLimitTicks: 180 * TICKS_PER_SECOND,
   diamondsNeeded: 9,
+  maxDiamondsNeeded: 9,
   pointsPerDiamond: 10,
   theme: 'space',
   settings: { magicWallTicks: 15 * TICKS_PER_SECOND },

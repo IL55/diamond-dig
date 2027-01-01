@@ -3,12 +3,13 @@ import type { GuestMessage, HostMessage } from '../../../src/net/messages';
 import { Guest } from '../../../src/online/guest';
 import { Host } from '../../../src/online/host';
 import { Campaign } from '../../../src/state/campaign';
+import { tickMs } from '../../../src/state/difficulty';
 import { LEVELS } from '../../../src/state/levels';
 import { CaveMenu } from '../../../src/view/screens/caveMenu';
 import { ScreenFlow } from '../../../src/view/screens/flow';
 import { connectedPair } from '../net/pair';
 
-const TICK = 100;
+const TICK = tickMs(4);
 
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());
@@ -16,11 +17,11 @@ afterEach(() => void vi.useRealTimers());
 function setup() {
   const { left, right, cable } = connectedPair<HostMessage, GuestMessage>();
   const flow = new ScreenFlow({
-    createCampaign: () => new Campaign([LEVELS.testCoop, LEVELS.testCoop]),
+    createCampaign: () => new Campaign([LEVELS.testCoop, LEVELS.testCoop], { difficulty: 4 }),
     createMenu: () => new CaveMenu([], { bestScores: {} }),
     eraseProgress: () => {},
   });
-  const guest = new Guest(right, TICK);
+  const guest = new Guest(right);
   const host = new Host(left, flow);
   let now = 0;
   const tick = () => {
@@ -38,6 +39,22 @@ test('the host starts a game that the guest sees', () => {
   expect(flow.mode).toBe('playing');
   expect(guest.campaign).toMatchObject({ lives: 3, levelNumber: 1 });
   expect(guest.campaign!.game.players).toHaveLength(2);
+});
+
+test('the guest plays at the speed of the host', () => {
+  const { flow, guest, host } = setup();
+  for (let i = 0; i < 2; i++) {
+    flow.campaign.tick([]);
+    host.publish();
+  }
+  const ticksSeen = () => guest.campaign!.game.ticks;
+  expect(guest.campaign!.difficulty).toBe(4);
+  guest.advance(TICK);
+  expect(ticksSeen()).toBe(1);
+  guest.advance(2 * TICK - 1);
+  expect(ticksSeen()).toBe(1);
+  guest.advance(2 * TICK);
+  expect(ticksSeen()).toBe(2);
 });
 
 test('the guest moves the second player and hears what happens', () => {

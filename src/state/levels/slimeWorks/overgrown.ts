@@ -24,6 +24,7 @@ export const overgrown: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 23,
+  maxDiamondsNeeded: 25,
   pointsPerDiamond: 10,
   settings: { amoebaGrowthChance: 1 / 14, amoebaMaxCells: 120 },
 };

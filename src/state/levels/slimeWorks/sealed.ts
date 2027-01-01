@@ -18,5 +18,6 @@ export const sealed: Level = {
 `,
   timeLimitTicks: 60 * TICKS_PER_SECOND,
   diamondsNeeded: 12,
+  maxDiamondsNeeded: 12,
   pointsPerDiamond: 10,
 };

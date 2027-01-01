@@ -35,3 +35,4 @@ Phases 06 and 07 do not depend on each other; the others are done in order. "Dep
 5. [Complete game](phases/05-complete-game/README.md)
 6. [Two players](phases/06-two-players/README.md)
 7. [Cave series](phases/07-cave-series/README.md)
+8. [Difficulty](phases/08-difficulty/README.md)

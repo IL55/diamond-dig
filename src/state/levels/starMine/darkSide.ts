@@ -28,6 +28,7 @@ export const darkSide: Level = {
 `,
   timeLimitTicks: 140 * TICKS_PER_SECOND,
   diamondsNeeded: 34,
+  maxDiamondsNeeded: 38,
   pointsPerDiamond: 10,
   theme: 'space',
   settings: { amoebaGrowthChance: 1 / 22, amoebaMaxCells: 160 },

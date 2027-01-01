@@ -3,7 +3,7 @@ export class TickClock {
   private pending = 0;
 
   constructor(
-    private readonly tickMs: number,
+    public tickMs: number,
     // Browsers pause hidden tabs, which would otherwise cause a burst of ticks on return.
     private readonly maxTicks = 2,
   ) {}
