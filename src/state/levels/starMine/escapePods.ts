@@ -26,6 +26,7 @@ export const escapePods: Level = {
 `,
   timeLimitTicks: 90 * TICKS_PER_SECOND,
   diamondsNeeded: 15,
+  maxDiamondsNeeded: 17,
   pointsPerDiamond: 10,
   theme: 'space',
 };

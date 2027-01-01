@@ -28,6 +28,7 @@ export const together: Level = {
 `,
   timeLimitTicks: 140 * TICKS_PER_SECOND,
   diamondsNeeded: 27,
+  maxDiamondsNeeded: 28,
   pointsPerDiamond: 10,
   settings: { slimeChance: 1 / 8 },
 };

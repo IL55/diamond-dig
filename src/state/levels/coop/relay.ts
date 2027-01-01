@@ -26,5 +26,6 @@ export const relay: Level = {
 `,
   timeLimitTicks: 200 * TICKS_PER_SECOND,
   diamondsNeeded: 22,
+  maxDiamondsNeeded: 34,
   pointsPerDiamond: 10,
 };

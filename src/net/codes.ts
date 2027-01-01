@@ -1,7 +1,7 @@
 import type { Address, Description } from './sdp';
 
 // Raise this whenever codes or messages change, so that different versions of the game do not connect.
-const VERSION = 1;
+const VERSION = 2;
 const PATTERN = /DD(\d+)\.([\w-]+)\.([0-9a-z]+)/;
 const DAMAGED = 'This code is damaged or incomplete. Copy it again.';
 

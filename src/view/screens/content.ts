@@ -1,4 +1,5 @@
 import type { ConnectionStatus } from '../../net/connection';
+import { type Difficulty, HARDEST } from '../../state/difficulty';
 import type { CampaignState } from '../../state/types';
 import type { ScreenFlow } from './flow';
 
@@ -17,7 +18,7 @@ export function screenContent(
 ): ScreenContent | undefined {
   switch (mode) {
     case 'title':
-      return { title: 'Diamond Dig', message: titleMessage(progressSummary), showControls: true };
+      return { title: 'Diamond Dig', message: titleMessage(progressSummary, campaign.difficulty), showControls: true };
     case 'choosingCave':
       return {
         title: 'Choose a cave',
@@ -55,9 +56,10 @@ export function connectionContent(status: ConnectionStatus, started: boolean): S
   return started ? undefined : { title: 'Connected', message: 'Waiting for the game to start...', showControls: false };
 }
 
-function titleMessage(progressSummary: string): string {
+function titleMessage(progressSummary: string, difficulty: Difficulty): string {
   const start = 'Press 1 for one player or 2 for two players.\nPress O to play online with a friend.\nPress C to choose a cave.';
-  return progressSummary ? `${progressSummary}\n${start}\nPress E to erase progress.` : start;
+  const choice = `Difficulty ${difficulty} of ${HARDEST}: press ← or → to change it.`;
+  return progressSummary ? `${progressSummary}\n${start}\nPress E to erase progress.\n${choice}` : `${start}\n${choice}`;
 }
 
 function endingContent(campaign: CampaignState): ScreenContent | undefined {

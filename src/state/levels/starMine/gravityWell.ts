@@ -26,6 +26,7 @@ export const gravityWell: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 29,
+  maxDiamondsNeeded: 41,
   pointsPerDiamond: 10,
   theme: 'space',
   settings: { slimeChance: 1 / 6 },

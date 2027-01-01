@@ -26,5 +26,6 @@ export const overgrowth: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 12,
+  maxDiamondsNeeded: 32,
   pointsPerDiamond: 10,
 };

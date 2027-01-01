@@ -1,4 +1,5 @@
 import { Campaign } from '../../state/campaign';
+import type { Difficulty } from '../../state/difficulty';
 import { NO_PROGRESS, type Progress, nextCave, withWin } from '../../state/series/progress';
 import type { Series } from '../../state/series/types';
 
@@ -33,13 +34,18 @@ export class PlayerProgress {
     return this.series.some(({ caves }) => caves.some(({ id }) => id === caveId));
   }
 
-  createCampaign(seed: number, caveId = nextCave(this.series, this.progress)?.id): Campaign {
+  createCampaign(
+    seed: number,
+    difficulty: Difficulty,
+    caveId = nextCave(this.series, this.progress)?.id,
+  ): Campaign {
     const { caves } = this.seriesWith(caveId);
     const index = caves.findIndex(({ id }) => id === caveId);
     return new Campaign(
       caves.map(({ level }) => level),
       {
         seed,
+        difficulty,
         startAt: Math.max(index, 0) + 1,
         onLevelWon: (levelNumber, score) => this.recordWin(caves[levelNumber - 1]!.id, score),
       },

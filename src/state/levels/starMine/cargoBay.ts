@@ -26,6 +26,7 @@ export const cargoBay: Level = {
 `,
   timeLimitTicks: 150 * TICKS_PER_SECOND,
   diamondsNeeded: 20,
+  maxDiamondsNeeded: 26,
   pointsPerDiamond: 10,
   theme: 'space',
 };

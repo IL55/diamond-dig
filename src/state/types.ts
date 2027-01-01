@@ -1,4 +1,5 @@
 import type { Cell, Position } from './cave/cell';
+import type { Difficulty } from './difficulty';
 import type { Direction } from './directions';
 import type { CaveSettings } from './settings';
 
@@ -25,6 +26,8 @@ export interface Level {
   readonly map: string;
   readonly timeLimitTicks: number;
   readonly diamondsNeeded: number;
+  // Needed at the hardest difficulty: as many as a solver could collect. Left out when the cave gives no more.
+  readonly maxDiamondsNeeded?: number;
   readonly pointsPerDiamond: number;
   readonly settings?: Partial<CaveSettings>;
   readonly theme?: CaveTheme;
@@ -56,6 +59,7 @@ export type CampaignStatus = 'playing' | 'levelWon' | 'lifeLost' | 'gameOver' | 
 
 export interface CampaignState {
   readonly game: GameState;
+  readonly difficulty: Difficulty;
   readonly status: CampaignStatus;
   readonly levelNumber: number;
   readonly levelCount: number;

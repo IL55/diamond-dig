@@ -24,5 +24,6 @@ export const sprouts: Level = {
 `,
   timeLimitTicks: 140 * TICKS_PER_SECOND,
   diamondsNeeded: 19,
+  maxDiamondsNeeded: 31,
   pointsPerDiamond: 10,
 };

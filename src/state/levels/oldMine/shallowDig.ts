@@ -22,5 +22,6 @@ export const shallowDig: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 10,
+  maxDiamondsNeeded: 18,
   pointsPerDiamond: 10,
 };

@@ -26,5 +26,6 @@ export const sentries: Level = {
 `,
   timeLimitTicks: 160 * TICKS_PER_SECOND,
   diamondsNeeded: 15,
+  maxDiamondsNeeded: 25,
   pointsPerDiamond: 10,
 };

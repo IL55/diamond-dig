@@ -26,6 +26,7 @@ export const reactor: Level = {
 `,
   timeLimitTicks: 90 * TICKS_PER_SECOND,
   diamondsNeeded: 26,
+  maxDiamondsNeeded: 36,
   pointsPerDiamond: 10,
   theme: 'space',
   settings: { amoebaGrowthChance: 1 / 16, amoebaMaxCells: 130 },

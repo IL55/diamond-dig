@@ -22,5 +22,6 @@ export const yourTurn: Level = {
 `,
   timeLimitTicks: 150 * TICKS_PER_SECOND,
   diamondsNeeded: 20,
+  maxDiamondsNeeded: 24,
   pointsPerDiamond: 10,
 };

@@ -19,7 +19,7 @@ test('the game page loads without errors and draws the cave', async ({ page }) =
       return new Set(new Uint32Array(data.buffer)).size;
     });
   await expect.poll(colours).toBeGreaterThan(10);
-  await expect(page.locator('#diamonds')).toHaveText('0/12');
+  await expect(page.locator('#diamonds')).toHaveText('0/9');
   expect(errors).toEqual([]);
 });
 

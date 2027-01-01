@@ -16,7 +16,7 @@ afterEach(() => void vi.useRealTimers());
 function setup() {
   const { left, right, cable } = connectedPair<HostMessage, GuestMessage>();
   const flow = new ScreenFlow({
-    createCampaign: () => new Campaign([LEVELS.testCoop, LEVELS.testCoop]),
+    createCampaign: () => new Campaign([LEVELS.testCoop, LEVELS.testCoop], { difficulty: 4 }),
     createMenu: () => new CaveMenu([], { bestScores: {} }),
     eraseProgress: () => {},
   });
@@ -36,7 +36,7 @@ function setup() {
 test('the host starts a game that the guest sees', () => {
   const { flow, guest } = setup();
   expect(flow.mode).toBe('playing');
-  expect(guest.campaign).toMatchObject({ lives: 3, levelNumber: 1 });
+  expect(guest.campaign).toMatchObject({ lives: 3, levelNumber: 1, difficulty: 4 });
   expect(guest.campaign!.game.players).toHaveLength(2);
 });
 

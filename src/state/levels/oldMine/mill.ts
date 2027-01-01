@@ -20,5 +20,6 @@ export const mill: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 13,
+  maxDiamondsNeeded: 14,
   pointsPerDiamond: 10,
 };

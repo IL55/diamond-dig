@@ -26,5 +26,6 @@ export const shelves: Level = {
 `,
   timeLimitTicks: 160 * TICKS_PER_SECOND,
   diamondsNeeded: 20,
+  maxDiamondsNeeded: 33,
   pointsPerDiamond: 10,
 };

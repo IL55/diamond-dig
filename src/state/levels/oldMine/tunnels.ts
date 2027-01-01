@@ -28,5 +28,6 @@ export const tunnels: Level = {
 `,
   timeLimitTicks: 160 * TICKS_PER_SECOND,
   diamondsNeeded: 14,
+  maxDiamondsNeeded: 39,
   pointsPerDiamond: 10,
 };

@@ -19,7 +19,7 @@ function setup(saved: Progress = NO_PROGRESS) {
 
 test('finishing a series leads to the first cave of the next one', () => {
   const { progress, saves } = setup({ bestScores: { a: 0 } });
-  const campaign = progress.createCampaign(1);
+  const campaign = progress.createCampaign(1, 1);
   expect([campaign.levelNumber, campaign.levelCount]).toEqual([2, 2]);
 
   campaign.tick(['right']);
@@ -27,19 +27,28 @@ test('finishing a series leads to the first cave of the next one', () => {
   expect(Object.keys(saves.at(-1)!.bestScores)).toEqual(['a', 'b']);
   expect(progress.summary).toBe('Continue with cave 1 of 3: Two.');
 
-  const next = progress.createCampaign(1);
+  const next = progress.createCampaign(1, 1);
   expect([next.levelNumber, next.levelCount]).toEqual([1, 3]);
 });
 
 test('starts from the first series again when every cave is completed', () => {
   const { progress } = setup({ bestScores: { a: 0, b: 0, c: 0, d: 0, e: 0 } });
   expect(progress.summary).toBe('You have completed every cave.');
-  const campaign = progress.createCampaign(1);
+  const campaign = progress.createCampaign(1, 1);
   expect([campaign.levelNumber, campaign.levelCount]).toEqual([1, 2]);
 });
 
 test('can start at a chosen cave', () => {
   const { progress } = setup({ bestScores: { a: 0, b: 0, c: 0 } });
-  const campaign = progress.createCampaign(1, 'b');
+  const campaign = progress.createCampaign(1, 1, 'b');
   expect([campaign.levelNumber, campaign.levelCount]).toEqual([2, 2]);
+});
+
+test('a cave passed at any difficulty opens the next one at every difficulty', () => {
+  const { progress } = setup();
+  progress.createCampaign(1, 1).tick(['right']);
+  const harder = progress.createCampaign(1, 5);
+  expect(harder).toMatchObject({ levelNumber: 2, difficulty: 5 });
+  harder.tick(['right']);
+  expect(progress.createCampaign(1, 2)).toMatchObject({ levelNumber: 1, levelCount: 3, difficulty: 2 });
 });

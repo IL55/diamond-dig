@@ -27,5 +27,6 @@ export const labyrinth: Level = {
 `,
   timeLimitTicks: 180 * TICKS_PER_SECOND,
   diamondsNeeded: 14,
+  maxDiamondsNeeded: 21,
   pointsPerDiamond: 10,
 };

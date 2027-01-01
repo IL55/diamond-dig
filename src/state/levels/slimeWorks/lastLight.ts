@@ -20,5 +20,6 @@ export const lastLight: Level = {
 `,
   timeLimitTicks: 60 * TICKS_PER_SECOND,
   diamondsNeeded: 8,
+  maxDiamondsNeeded: 10,
   pointsPerDiamond: 10,
 };

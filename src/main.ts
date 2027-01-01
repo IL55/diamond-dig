@@ -2,6 +2,7 @@ import type { GuestAction } from './net/messages';
 import { Online } from './online/online';
 import { Campaign } from './state/campaign';
 import { TICKS_PER_SECOND } from './state/constants';
+import type { Direction } from './state/directions';
 import { LEVELS, type LevelName, isLevelName } from './state/levels';
 import { CO_OP_SERIES, SERIES } from './state/series';
 import type { Command } from './state/types';
@@ -19,6 +20,7 @@ import { ConnectScreen } from './view/screens/connectScreen';
 import { type ScreenContent, connectionContent, screenContent } from './view/screens/content';
 import { type PlayerCount, ScreenFlow } from './view/screens/flow';
 import { showScreen } from './view/screens/show';
+import { SavedDifficulty } from './view/savedDifficulty';
 import { SavedSwitch } from './view/savedSwitch';
 import { showCaveMenu } from './view/screens/showCaveMenu';
 import { Sound } from './view/sound/sound';
@@ -32,11 +34,14 @@ const requested = new URLSearchParams(location.search).get('level') ?? '';
 const progress = new PlayerProgress(SERIES, storageFor('diamond-dig-progress'));
 const coopProgress = new PlayerProgress(CO_OP_SERIES, storageFor('diamond-dig-coop-progress'));
 
+const savedDifficulty = new SavedDifficulty();
+
 function createCampaign(playerCount: PlayerCount, caveId?: string): Campaign {
   const seed = Math.floor(Math.random() * 2 ** 32);
-  if (caveId) return (coopProgress.has(caveId) ? coopProgress : progress).createCampaign(seed, caveId);
-  if (isLevelName(requested) && canOpenDirectly(requested)) return new Campaign([LEVELS[requested]], { seed });
-  return (playerCount === 1 ? progress : coopProgress).createCampaign(seed);
+  const difficulty = savedDifficulty.current;
+  if (caveId) return (coopProgress.has(caveId) ? coopProgress : progress).createCampaign(seed, difficulty, caveId);
+  if (isLevelName(requested) && canOpenDirectly(requested)) return new Campaign([LEVELS[requested]], { seed, difficulty });
+  return (playerCount === 1 ? progress : coopProgress).createCampaign(seed, difficulty);
 }
 
 // Players of the published game must not skip locked caves by changing the address.
@@ -122,9 +127,17 @@ function quit(): void {
 
 function navigateMenu(code: string): boolean {
   const direction = SINGLE_PLAYER_KEYS.directions[code];
-  if (flow.mode !== 'choosingCave' || !direction) return false;
-  flow.moveSelection(direction);
+  if (!direction || connectScreen.isOpen || online.active) return false;
+  if (flow.mode === 'choosingCave') flow.moveSelection(direction);
+  else if (flow.mode === 'title') changeDifficulty(direction);
+  else return false;
   return true;
+}
+
+function changeDifficulty(direction: Direction): void {
+  if (direction !== 'left' && direction !== 'right') return;
+  savedDifficulty.change(direction === 'right' ? 1 : -1);
+  flow.showTitle();
 }
 
 function advance(now: number): void {

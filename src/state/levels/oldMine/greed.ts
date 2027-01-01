@@ -28,5 +28,6 @@ export const greed: Level = {
 `,
   timeLimitTicks: 170 * TICKS_PER_SECOND,
   diamondsNeeded: 45,
+  maxDiamondsNeeded: 100,
   pointsPerDiamond: 10,
 };

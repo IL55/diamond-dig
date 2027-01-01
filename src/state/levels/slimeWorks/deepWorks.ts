@@ -28,5 +28,6 @@ export const deepWorks: Level = {
 `,
   timeLimitTicks: 200 * TICKS_PER_SECOND,
   diamondsNeeded: 24,
+  maxDiamondsNeeded: 36,
   pointsPerDiamond: 10,
 };

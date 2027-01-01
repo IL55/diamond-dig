@@ -24,5 +24,6 @@ export const keyhole: Level = {
 `,
   timeLimitTicks: 90 * TICKS_PER_SECOND,
   diamondsNeeded: 20,
+  maxDiamondsNeeded: 31,
   pointsPerDiamond: 10,
 };

@@ -23,5 +23,6 @@ export const checkerboard: Level = {
 `,
   timeLimitTicks: 90 * TICKS_PER_SECOND,
   diamondsNeeded: 20,
+  maxDiamondsNeeded: 30,
   pointsPerDiamond: 10,
 };

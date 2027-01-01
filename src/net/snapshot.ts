@@ -19,11 +19,11 @@ export interface Snapshot {
 const FIRST_CHAR = 0x30;
 
 export function takeSnapshot(campaign: CampaignState, mode: SharedMode, gameNumber: number): Snapshot {
-  const { status, levelNumber, levelCount, lives, score, ticksSinceExtraLife, ticksSinceDeath, game } = campaign;
+  const { difficulty, status, levelNumber, levelCount, lives, score, ticksSinceExtraLife, ticksSinceDeath, game } = campaign;
   return {
     mode,
     gameNumber,
-    campaign: { status, levelNumber, levelCount, lives, score, ticksSinceExtraLife, ticksSinceDeath },
+    campaign: { difficulty, status, levelNumber, levelCount, lives, score, ticksSinceExtraLife, ticksSinceDeath },
     game: fieldsOf(game),
     ...cellsOf(game),
   };

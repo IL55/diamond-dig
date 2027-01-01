@@ -13,5 +13,6 @@ export const amoeba: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 8,
+  maxDiamondsNeeded: 12,
   pointsPerDiamond: 10,
 };

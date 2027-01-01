@@ -26,6 +26,7 @@ export const solarPanels: Level = {
 `,
   timeLimitTicks: 140 * TICKS_PER_SECOND,
   diamondsNeeded: 23,
+  maxDiamondsNeeded: 33,
   pointsPerDiamond: 10,
   theme: 'space',
 };

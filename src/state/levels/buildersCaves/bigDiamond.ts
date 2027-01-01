@@ -27,5 +27,6 @@ export const bigDiamond: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 24,
+  maxDiamondsNeeded: 37,
   pointsPerDiamond: 10,
 };

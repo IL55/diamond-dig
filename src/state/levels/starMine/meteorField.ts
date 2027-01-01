@@ -26,6 +26,7 @@ export const meteorField: Level = {
 `,
   timeLimitTicks: 120 * TICKS_PER_SECOND,
   diamondsNeeded: 25,
+  maxDiamondsNeeded: 35,
   pointsPerDiamond: 10,
   theme: 'space',
 };

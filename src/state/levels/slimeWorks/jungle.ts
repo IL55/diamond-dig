@@ -26,6 +26,7 @@ export const jungle: Level = {
 `,
   timeLimitTicks: 150 * TICKS_PER_SECOND,
   diamondsNeeded: 26,
+  maxDiamondsNeeded: 30,
   pointsPerDiamond: 10,
   settings: { amoebaGrowthChance: 1 / 20, amoebaMaxCells: 150 },
 };

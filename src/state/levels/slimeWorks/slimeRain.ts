@@ -19,6 +19,7 @@ export const slimeRain: Level = {
 `,
   timeLimitTicks: 60 * TICKS_PER_SECOND,
   diamondsNeeded: 8,
+  maxDiamondsNeeded: 9,
   pointsPerDiamond: 10,
   settings: { slimeChance: 1 / 20 },
 };

@@ -1,4 +1,5 @@
 import { EXTRA_LIFE_POINTS, START_LIVES } from './constants';
+import { type Difficulty, EASIEST, atDifficulty } from './difficulty';
 import { Game } from './game';
 import { Random } from './random';
 import type { CampaignState, CampaignStatus, Command, Level } from './types';
@@ -6,10 +7,12 @@ import type { CampaignState, CampaignStatus, Command, Level } from './types';
 export interface CampaignOptions {
   readonly seed?: number;
   readonly startAt?: number;
+  readonly difficulty?: Difficulty;
   readonly onLevelWon?: (levelNumber: number, score: number) => void;
 }
 
 export class Campaign implements CampaignState {
+  readonly difficulty: Difficulty;
   game: Game;
   levelNumber: number;
   lives = START_LIVES;
@@ -26,6 +29,7 @@ export class Campaign implements CampaignState {
     private readonly levels: readonly Level[],
     private readonly options: CampaignOptions = {},
   ) {
+    this.difficulty = options.difficulty ?? EASIEST;
     this.levelNumber = options.startAt ?? 1;
     this.random = new Random(options.seed ?? 1);
     this.game = this.createGame();
@@ -105,6 +109,6 @@ export class Campaign implements CampaignState {
   private createGame(): Game {
     const level = this.levels[this.levelNumber - 1];
     if (!level) throw new Error(`There is no level ${this.levelNumber}`);
-    return new Game(level, Math.floor(this.random.next() * 2 ** 32));
+    return new Game(atDifficulty(level, this.difficulty), Math.floor(this.random.next() * 2 ** 32));
   }
 }

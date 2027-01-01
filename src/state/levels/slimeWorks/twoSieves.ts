@@ -24,5 +24,6 @@ export const twoSieves: Level = {
 `,
   timeLimitTicks: 160 * TICKS_PER_SECOND,
   diamondsNeeded: 17,
+  maxDiamondsNeeded: 24,
   pointsPerDiamond: 10,
 };
