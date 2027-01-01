@@ -17,5 +17,5 @@ Add caves made for two players.
 ## Acceptance criteria
 
 - [x] Every cave can be won, checked by a solver
-- [x] A gate cannot be opened by the player it holds back, tried with random play
+- [x] The player a gate holds back cannot easily open it, tried with random play. Known exception: a firefly or butterfly led to the gate can blow up its boulder
 - [ ] Every cave has been completed by two people

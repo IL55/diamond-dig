@@ -1,28 +1,19 @@
-import type { CellOf, ExplosionLeaves } from '../cave/cell';
+import type { ExplosionLeaves } from '../cave/cell';
+import { type Enemy, FOLLOWS } from '../cave/facing';
 import { STEPS, turn } from '../directions';
 import type { World } from '../world';
 import { explode } from './explosion';
 
-export type Enemy = CellOf<'firefly' | 'butterfly'>;
-
-interface EnemyType {
-  readonly follows: 'left' | 'right';
-  readonly leaves: ExplosionLeaves;
-}
-
-const TYPES: Readonly<Record<Enemy['kind'], EnemyType>> = {
-  firefly: { follows: 'left', leaves: 'empty' },
-  butterfly: { follows: 'right', leaves: 'diamond' },
-};
+const LEAVES: Readonly<Record<Enemy['kind'], ExplosionLeaves>> = { firefly: 'empty', butterfly: 'diamond' };
 
 export function explodeEnemy(world: World, x: number, y: number, enemy: Enemy): void {
-  explode(world, x, y, TYPES[enemy.kind].leaves);
+  explode(world, x, y, LEAVES[enemy.kind]);
 }
 
 export function updateEnemy(world: World, x: number, y: number, enemy: Enemy): void {
   if (touchesTarget(world, x, y)) return explodeEnemy(world, x, y, enemy);
 
-  const { follows } = TYPES[enemy.kind];
+  const follows = FOLLOWS[enemy.kind];
   for (const direction of [turn(enemy.direction, follows), enemy.direction]) {
     const step = STEPS[direction];
     if (world.cellAt(x + step.x, y + step.y).kind === 'empty') {

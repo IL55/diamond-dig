@@ -9,6 +9,7 @@ Add an enemy that turns into diamonds.
 ## Scope
 
 - Moves like a firefly but follows the opposite side
+- Starts facing so that a wall is on its right; place it next to a wall, or it circles in the open air
 - Its explosion leaves diamonds
 - Draw it in the view
 
