@@ -23,3 +23,9 @@ test('reads the cave won last, unless it is damaged', () => {
   expect(parseProgress(saved('first'))).toEqual({ bestScores: { first: 1 }, lastWon: 'first' });
   expect(parseProgress(saved(5))).toEqual({ bestScores: { first: 1 } });
 });
+
+test('reads the cave played last, unless it is damaged', () => {
+  const saved = (lastPlayed: unknown) => JSON.stringify({ version: 1, bestScores: {}, lastPlayed });
+  expect(parseProgress(saved('first'))).toEqual({ bestScores: {}, lastPlayed: 'first' });
+  expect(parseProgress(saved(5))).toEqual({ bestScores: {} });
+});

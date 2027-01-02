@@ -3,6 +3,8 @@ import type { Cave, Series } from './types';
 export interface Progress {
   readonly bestScores: Readonly<Record<string, number>>;
   readonly lastWon?: string | undefined;
+  // The cave to return to. It is cleared by a win, so that the next cave follows.
+  readonly lastPlayed?: string | undefined;
 }
 
 export const NO_PROGRESS: Progress = { bestScores: {} };
@@ -19,8 +21,14 @@ export function isUnlocked(series: readonly Series[], progress: Progress, id: st
 
 export function nextCave(series: readonly Series[], progress: Progress): Cave | undefined {
   const caves = series.flatMap((one) => one.caves);
+  const unfinished = caves.find(({ id }) => id === progress.lastPlayed);
+  if (unfinished && isUnlocked(series, progress, unfinished.id)) return unfinished;
   const start = caves.findIndex((cave) => cave.id === progress.lastWon) + 1;
   return [...caves.slice(start), ...caves.slice(0, start)].find((cave) => !isCompleted(progress, cave.id));
+}
+
+export function withStart(progress: Progress, id: string): Progress {
+  return { ...progress, lastPlayed: id };
 }
 
 export function withWin(progress: Progress, id: string, score: number): Progress {

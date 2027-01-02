@@ -82,3 +82,28 @@ test('the game works when storage is blocked', async ({ page }) => {
   await page.keyboard.press('1');
   await expect(page.locator('#screen')).toBeHidden();
 });
+
+test('after game over, a new game starts at the same cave, also after a reload', async ({ page }) => {
+  await openWith(page, JSON.stringify({ version: 1, bestScores: { first: 120, fireflies: 40 }, lastWon: 'fireflies' }));
+  await page.keyboard.press('c');
+  await expect(page.locator('#screen-title')).toHaveText('Choose a cave');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('Space');
+  await expect(page.locator('#level')).toHaveText('2/6');
+  const timeLimit = await page.locator('#time').innerText();
+  await expect(page.locator('#time')).not.toHaveText(timeLimit);
+  for (let life = 3; life > 0; life--) {
+    await expect(page.locator('#screen')).toBeHidden();
+    await page.keyboard.press('r');
+    await expect(page.locator('#screen')).toBeVisible();
+    if (life > 1) await page.keyboard.press('Space');
+  }
+  await expect(page.locator('#screen-title')).toHaveText('Game over');
+  await page.keyboard.press('0');
+  await expect(page.locator('#screen')).toContainText('Continue with cave 2 of 6');
+
+  await page.reload();
+  await expect(page.locator('#screen')).toContainText('Continue with cave 2 of 6');
+  await page.keyboard.press('1');
+  await expect(page.locator('#level')).toHaveText('2/6');
+});

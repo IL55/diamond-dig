@@ -54,6 +54,7 @@ const flow = new ScreenFlow({
   createMenu: () => new CaveMenu([...SERIES, ...CO_OP_SERIES], {
     bestScores: { ...progress.current.bestScores, ...coopProgress.current.bestScores },
     lastWon: progress.current.lastWon,
+    lastPlayed: progress.current.lastPlayed,
   }),
   eraseProgress: () => {
     progress.erase();

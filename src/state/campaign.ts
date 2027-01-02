@@ -8,6 +8,7 @@ export interface CampaignOptions {
   readonly seed?: number;
   readonly startAt?: number;
   readonly difficulty?: Difficulty;
+  readonly onLevelStarted?: (levelNumber: number) => void;
   readonly onLevelWon?: (levelNumber: number, score: number) => void;
 }
 
@@ -44,6 +45,8 @@ export class Campaign implements CampaignState {
   }
 
   tick(commands: readonly Command[]): void {
+    // Not in createGame, because the title screen shows a cave without playing it.
+    if (this.game.ticks === 0) this.options.onLevelStarted?.(this.levelNumber);
     this.game.tick(this.status === 'playing' ? commands : []);
     if (this.ticksSinceExtraLife !== undefined) this.ticksSinceExtraLife++;
     if (this.ticksSinceDeath !== undefined) this.ticksSinceDeath++;

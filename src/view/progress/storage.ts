@@ -30,9 +30,10 @@ export function parseProgress(text: string | null): Progress {
   const valid = Object.entries(data.bestScores).filter(
     (entry): entry is [string, number] => typeof entry[1] === 'number' && entry[1] >= 0,
   );
-  const lastWon = typeof data.lastWon === 'string' ? data.lastWon : undefined;
-  return { bestScores: Object.fromEntries(valid), lastWon };
+  return { bestScores: Object.fromEntries(valid), lastWon: textIn(data.lastWon), lastPlayed: textIn(data.lastPlayed) };
 }
+
+const textIn = (value: unknown): string | undefined => (typeof value === 'string' ? value : undefined);
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

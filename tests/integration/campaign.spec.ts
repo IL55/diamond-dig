@@ -15,7 +15,7 @@ test('losing every life ends the game, and Space starts a new one', async ({ pag
   for (const left of ['2', '1']) {
     await expect(screen).toBeHidden();
     await page.keyboard.press('r');
-    await expect(screen).toContainText(`${left} left`);
+    await expect(screen).toContainText(`Lives left: ${left}`);
     await expect(lives).toHaveText(left);
     await page.keyboard.press('Space');
   }
