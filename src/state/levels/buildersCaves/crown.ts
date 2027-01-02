@@ -24,6 +24,6 @@ export const crown: Level = {
 `,
   timeLimitTicks: 90 * TICKS_PER_SECOND,
   diamondsNeeded: 18,
-  maxDiamondsNeeded: 28,
+  maxDiamondsNeeded: 27,
   pointsPerDiamond: 10,
 };

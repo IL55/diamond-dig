@@ -25,6 +25,6 @@ export const butterflyGarden: Level = {
 `,
   timeLimitTicks: 140 * TICKS_PER_SECOND,
   diamondsNeeded: 20,
-  maxDiamondsNeeded: 35,
+  maxDiamondsNeeded: 44,
   pointsPerDiamond: 10,
 };

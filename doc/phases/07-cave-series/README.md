@@ -13,6 +13,7 @@ Several series of caves, unlocked one after another, with progress saved in the 
 - [ ] [05 Series 1](05-series-1.md)
 - [ ] [06 Series 2](06-series-2.md)
 - [ ] [07 Series 3 and 4](07-series-3-and-4.md)
+- [ ] [08 Balance and traps](08-balance-and-traps.md)
 
 ## Done when
 

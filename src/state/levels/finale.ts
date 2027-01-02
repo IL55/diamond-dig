@@ -28,6 +28,6 @@ export const finale: Level = {
 `,
   timeLimitTicks: 180 * TICKS_PER_SECOND,
   diamondsNeeded: 15,
-  maxDiamondsNeeded: 21,
+  maxDiamondsNeeded: 39,
   pointsPerDiamond: 10,
 };

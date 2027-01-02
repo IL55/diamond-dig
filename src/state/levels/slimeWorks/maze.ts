@@ -26,6 +26,6 @@ export const maze: Level = {
 `,
   timeLimitTicks: 170 * TICKS_PER_SECOND,
   diamondsNeeded: 25,
-  maxDiamondsNeeded: 37,
+  maxDiamondsNeeded: 42,
   pointsPerDiamond: 10,
 };

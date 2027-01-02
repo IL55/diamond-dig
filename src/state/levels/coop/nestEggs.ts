@@ -25,6 +25,6 @@ export const nestEggs: Level = {
 `,
   timeLimitTicks: 200 * TICKS_PER_SECOND,
   diamondsNeeded: 11,
-  maxDiamondsNeeded: 16,
+  maxDiamondsNeeded: 17,
   pointsPerDiamond: 10,
 };

@@ -132,6 +132,8 @@ How the game looks and feels is checked by playing it.
 | 2026-12-31 | The view shows about 20 by 12 cells, and scrolls only when the player gets near an edge; V switches to the whole cave | As in the original; on large screens the whole cave was visible, and very small |
 | 2027-01-01 | Five difficulties share one progress | A player who is stuck can pass a cave at an easier difficulty, then go back to a harder one |
 | 2027-01-01 | Difficulty does not change the speed | Faster levels did not feel good to play |
+| 2027-01-02 | Loose boulders wait 2 ticks, and 1 tick at difficulties 4 and 5 | 3 ticks left so much time that boulders were hardly a danger |
+| 2027-01-02 | Some caves have passages that close behind the player | The order of the rooms then matters, and a wrong order cannot be undone |
 
 ## Open questions
 

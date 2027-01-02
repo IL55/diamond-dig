@@ -28,7 +28,7 @@ export const lastOrbit: Level = {
 `,
   timeLimitTicks: 150 * TICKS_PER_SECOND,
   diamondsNeeded: 26,
-  maxDiamondsNeeded: 36,
+  maxDiamondsNeeded: 33,
   pointsPerDiamond: 10,
   theme: 'space',
 };
