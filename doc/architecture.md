@@ -135,6 +135,7 @@ How the game looks and feels is checked by playing it.
 | 2027-01-02 | Loose boulders wait 2 ticks, and 1 tick at difficulties 4 and 5 | 3 ticks left so much time that boulders were hardly a danger |
 | 2027-01-02 | Some caves have passages that close behind the player | The order of the rooms then matters, and a wrong order cannot be undone |
 | 2027-01-02 | An extra life every 500 points (50 diamonds) | 200 points gave about one extra life per cave |
+| 2027-01-02 | A beep every 2 seconds in the last 20 seconds | The player looks at the cave, not at the clock |
 
 ## Open questions
 

@@ -1,3 +1,4 @@
+import { LOW_TIME_TICKS, LOW_TIME_WARNING_TICKS } from './constants';
 import { updateAmoeba } from './rules/amoeba';
 import { updateEnemy } from './rules/enemy';
 import { updateExplosion } from './rules/explosion';
@@ -34,6 +35,7 @@ export class Game extends World {
     if (this.status === 'playing') {
       this.timeLeft--;
       if (this.timeLeft <= 0) this.finish('lost');
+      else if (this.timeLeft <= LOW_TIME_TICKS && this.timeLeft % LOW_TIME_WARNING_TICKS === 0) this.events.push('lowTime');
     }
   }
 
