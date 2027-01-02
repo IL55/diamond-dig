@@ -16,6 +16,7 @@ export type GameEvent =
   | 'grow'
   | 'exitOpen'
   | 'extraLife'
+  | 'lowTime'
   | 'won'
   | 'lost';
 export type PlayerStatus = 'playing' | 'exited' | 'dead';

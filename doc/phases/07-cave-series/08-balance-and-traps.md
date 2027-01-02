@@ -10,14 +10,16 @@ Caves reward planning, and get harder through a series.
 
 - Replace caves that can be won without looking at boulders or enemies
 - A few caves have single-use passages: a boulder falls behind the player and closes the way, so diamonds left behind are lost
+- Some caves are decorated: mirrored halves, pictures, and digits made of stones
 - Put the caves of a series in order of difficulty
 
 ## Acceptance criteria
 
 - [x] The Old Mine: ten caves replaced, and all twenty reordered
-- [ ] The Slime Works
-- [ ] The Star Mine
-- [ ] The Builder's Caves
+- [x] The Slime Works: 14 caves replaced
+- [x] The Star Mine: 10 caves replaced
+- [x] The Builder's Caves: 11 caves replaced
+- [x] Some caves are mirrored, or show a picture or digits made of stones
 - [x] A solver can win every cave at every difficulty
 - [ ] A person finds the order of the caves fair
 

@@ -58,7 +58,7 @@ test('every sound can be heard and is not distorted', async ({ page }) => {
     const path = '/src/view/sound/play.ts';
     const { playSound } = await import(path);
     const result: Record<string, number> = {};
-    for (const event of ['dig', 'collect', 'push', 'land', 'explode', 'magic', 'exitOpen', 'extraLife', 'won', 'lost']) {
+    for (const event of ['dig', 'collect', 'push', 'land', 'explode', 'magic', 'exitOpen', 'extraLife', 'lowTime', 'won', 'lost']) {
       const audio = new OfflineAudioContext(1, 44100, 44100);
       playSound(audio, event);
       const samples = (await audio.startRendering()).getChannelData(0);
