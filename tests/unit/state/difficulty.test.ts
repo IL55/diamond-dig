@@ -17,6 +17,14 @@ test('each step needs more diamonds, up to all that can be collected', () => {
   expect(at({ ...level, maxDiamondsNeeded: 20 }).map((l) => l.diamondsNeeded)).toEqual([8, 9, 10, 15, 20]);
 });
 
+test('loose boulders fall sooner at the two hardest steps', () => {
+  expect(at(level).map((l) => l.settings?.fallDelayTicks)).toEqual([2, 2, 2, 1, 1]);
+});
+
+test('a cave keeps its own settings', () => {
+  expect(atDifficulty({ ...level, settings: { slimeChance: 1 } }, 5).settings).toEqual({ slimeChance: 1, fallDelayTicks: 1 });
+});
+
 test('a cave without spare diamonds needs no more than the normal number', () => {
   expect(at(level).map((l) => l.diamondsNeeded)).toEqual([8, 9, 10, 10, 10]);
 });

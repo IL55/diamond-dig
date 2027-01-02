@@ -10,6 +10,7 @@ Make every cave harder in five steps, without new maps.
 
 - Each step has less time and needs more diamonds: about half at 1, the normal number at 3, as many as can be collected at 5
 - The number of lives is the same at every difficulty
+- Loose boulders wait for less time at 4 and 5
 - The speed is the same at every difficulty
 - Left and right on the title screen choose the difficulty, and the choice is saved
 - Progress and best scores are shared: a cave passed at any difficulty counts for all of them

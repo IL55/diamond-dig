@@ -27,6 +27,6 @@ export const millAndNest: Level = {
 `,
   timeLimitTicks: 90 * TICKS_PER_SECOND,
   diamondsNeeded: 20,
-  maxDiamondsNeeded: 35,
+  maxDiamondsNeeded: 28,
   pointsPerDiamond: 10,
 };

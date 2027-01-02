@@ -28,6 +28,6 @@ export const masterpiece: Level = {
 `,
   timeLimitTicks: 180 * TICKS_PER_SECOND,
   diamondsNeeded: 22,
-  maxDiamondsNeeded: 30,
+  maxDiamondsNeeded: 31,
   pointsPerDiamond: 10,
 };

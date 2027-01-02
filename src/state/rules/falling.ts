@@ -1,5 +1,4 @@
 import type { Cell, CellOf, Position } from '../cave/cell';
-import { FALL_DELAY_TICKS } from '../constants';
 import type { World } from '../world';
 import { explodeEnemy } from './enemy';
 import { explode } from './explosion';
@@ -11,7 +10,7 @@ type Falling = CellOf<'boulder' | 'diamond'>;
 export function updateFalling(world: World, x: number, y: number, cell: Falling): void {
   const target = nextPosition(world, x, y);
   if (target) {
-    if (cell.falling || cell.looseTicks >= FALL_DELAY_TICKS) move(world, x, y, target, cell);
+    if (cell.falling || cell.looseTicks >= world.settings.fallDelayTicks) move(world, x, y, target, cell);
     else world.setUpdated(x, y, { ...cell, looseTicks: cell.looseTicks + 1 });
   } else if (cell.falling) {
     hit(world, x, y, cell);

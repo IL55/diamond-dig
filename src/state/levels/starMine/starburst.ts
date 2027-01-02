@@ -26,7 +26,7 @@ export const starburst: Level = {
 `,
   timeLimitTicks: 140 * TICKS_PER_SECOND,
   diamondsNeeded: 29,
-  maxDiamondsNeeded: 47,
+  maxDiamondsNeeded: 50,
   pointsPerDiamond: 10,
   theme: 'space',
 };

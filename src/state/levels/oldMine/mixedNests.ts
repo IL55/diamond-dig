@@ -28,6 +28,6 @@ export const mixedNests: Level = {
 `,
   timeLimitTicks: 170 * TICKS_PER_SECOND,
   diamondsNeeded: 14,
-  maxDiamondsNeeded: 31,
+  maxDiamondsNeeded: 23,
   pointsPerDiamond: 10,
 };

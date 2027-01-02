@@ -22,7 +22,7 @@ export const breakout: Level = {
 `,
   timeLimitTicks: 150 * TICKS_PER_SECOND,
   diamondsNeeded: 20,
-  maxDiamondsNeeded: 29,
+  maxDiamondsNeeded: 27,
   pointsPerDiamond: 10,
   settings: { slimeChance: 1 / 8 },
 };

@@ -25,7 +25,6 @@ export const honeycomb: Level = {
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 `,
   timeLimitTicks: 170 * TICKS_PER_SECOND,
-  diamondsNeeded: 26,
-  maxDiamondsNeeded: 38,
+  diamondsNeeded: 24,
   pointsPerDiamond: 10,
 };

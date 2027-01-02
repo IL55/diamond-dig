@@ -24,6 +24,6 @@ export const trapdoors: Level = {
 `,
   timeLimitTicks: 140 * TICKS_PER_SECOND,
   diamondsNeeded: 16,
-  maxDiamondsNeeded: 24,
+  maxDiamondsNeeded: 26,
   pointsPerDiamond: 10,
 };

@@ -24,6 +24,6 @@ export const spiral: Level = {
 `,
   timeLimitTicks: 150 * TICKS_PER_SECOND,
   diamondsNeeded: 12,
-  maxDiamondsNeeded: 15,
+  maxDiamondsNeeded: 19,
   pointsPerDiamond: 10,
 };
