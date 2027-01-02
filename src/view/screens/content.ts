@@ -74,9 +74,9 @@ function levelEnding(campaign: CampaignState): Pick<ScreenContent, 'title' | 'me
     case 'playing':
       return undefined;
     case 'levelWon':
-      return { title: 'Level complete!', message: 'Press Space for the next level or 0 for the main menu.' };
+      return { title: 'Level complete!', message: `Score: ${score}.\nPress Space for the next level or 0 for the main menu.` };
     case 'lifeLost':
-      return { title: 'You lost a life', message: `${lives} left. Press Space to try again or 0 for the main menu.` };
+      return { title: 'You lost a life', message: `Score: ${score}. Lives left: ${lives}.\nPress Space to try again or 0 for the main menu.` };
     case 'gameOver':
       return {
         title: 'Game over',

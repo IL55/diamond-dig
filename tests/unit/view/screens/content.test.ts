@@ -21,3 +21,17 @@ test('does not wait after giving up', () => {
   campaign.giveUp();
   expect(screenContent('playing', campaign)?.title).toBe('You lost a life');
 });
+
+test('shows the score after a win and after a lost life', () => {
+  const level = { map: '1*E', timeLimitTicks: 100, diamondsNeeded: 1, pointsPerDiamond: 10 };
+  const won = new Campaign([level, level]);
+  won.tick(['right']);
+  won.tick(['right']);
+  expect(won.status).toBe('levelWon');
+  expect(screenContent('playing', won)?.message).toContain('Score: 10.');
+
+  const lost = new Campaign([level]);
+  lost.tick(['right']);
+  lost.giveUp();
+  expect(screenContent('playing', lost)?.message).toContain('Score: 10. Lives left: 2.');
+});

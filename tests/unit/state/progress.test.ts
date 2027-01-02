@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { CO_OP_SERIES, SERIES } from '../../../src/state/series';
-import { NO_PROGRESS, isCompleted, isUnlocked, nextCave, withWin } from '../../../src/state/series/progress';
+import { NO_PROGRESS, isCompleted, isUnlocked, nextCave, withStart, withWin } from '../../../src/state/series/progress';
 import type { Cave, Series } from '../../../src/state/series/types';
 
 const cave = (id: string): Cave => ({ id, level: SERIES[0]!.caves[0]!.level });
@@ -28,6 +28,17 @@ test('continues in the series played last, then returns to caves left out', () =
   expect(unlocked(afterC)).toEqual(['a', 'c', 'd']);
   expect(nextCave(series, afterC)?.id).toBe('d');
   expect(nextCave(series, withWin(afterC, 'd', 10))?.id).toBe('a');
+});
+
+test('returns to the cave played last until it is won', () => {
+  const won = withWin(withWin(NO_PROGRESS, 'a', 10), 'b', 10);
+  const replaying = withStart(won, 'a');
+  expect(nextCave(series, replaying)?.id).toBe('a');
+  expect(nextCave(series, withWin(replaying, 'a', 20))?.id).toBe('c');
+});
+
+test('does not return to a cave that is locked or gone', () => {
+  for (const id of ['b', 'x']) expect(nextCave(series, withStart(NO_PROGRESS, id))?.id).toBe('a');
 });
 
 test('there is no next cave when all are completed', () => {

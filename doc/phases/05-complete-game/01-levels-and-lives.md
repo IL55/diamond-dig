@@ -19,6 +19,6 @@ Turn single levels into a full game.
 ## Acceptance criteria
 
 - [x] Losing a life restarts the level; losing the last ends the game
-- [x] Every 200 points earn an extra life, shown by a flood in the empty cells
+- [x] Every 500 points earn an extra life, shown by a flood in the empty cells
 - [x] Every level can be won, checked by a solver
 - [ ] Every level has been completed by a person

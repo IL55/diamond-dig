@@ -9,6 +9,7 @@ Keep progress when the browser is closed.
 ## Scope
 
 - Save unlocked caves and the best score per cave in local storage
+- Return to the cave played last, until it is won
 - A version number in the saved data, so the format can change later
 - A way to erase progress, with a confirmation
 
